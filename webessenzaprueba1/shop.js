@@ -1,0 +1,154 @@
+'use strict';
+const byId=id=>PERFUMES.find(p=>p.id===Number(id));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const asset=key=>ASSETS[key]||key;
+const photo=p=>asset(p.image);
+const el=id=>document.getElementById(id);
+const arrow='';
+const closeIcon='<svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg>';
+const collectionOrder=[2,35,41,30,9,22,17,44,...PERFUMES.map(p=>p.id)].filter((id,i,a)=>a.indexOf(id)===i);
+const ordered=collectionOrder.map(byId);
+const price=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n).replace(/\s/g,'');
+const DUO_FROM=179900, TRIO_PRICE=219000;
+const firstTier=Math.min(...PERFUMES.map(p=>p.price));
+function quote(ids) {
+  const base=Math.max(...ids.map(id=>byId(id).price));
+  if(ids.length===1)return {amount:base,base};
+  if(ids.length===2)return {amount:base===firstTier?DUO_FROM:null,minimum:DUO_FROM,base};
+  if(ids.length===3)return {amount:TRIO_PRICE,base};
+  return {amount:null,base};
+}
+function quoteText(ids,qty=1) {
+  const offer=quote(ids);
+  if(offer.amount!==null)return price(offer.amount*qty)+' COP';
+  return offer.minimum?'Desde '+price(offer.minimum*qty)+' COP · por confirmar':'Precio por confirmar';
+}
+function subtotal(lines) {
+  const known=lines.every(l=>quote(l.ids).amount!==null);
+  return known?price(lines.reduce((sum,l)=>sum+quote(l.ids).amount*l.q,0))+' COP':'Por confirmar con Essenza';
+}
+function packRate(n) {
+  if(n===2)return 'Desde '+price(DUO_FROM);
+  if(n===3)return price(TRIO_PRICE);
+  return 'Cotizar';
+}
+function comboRate(ids=pick) {
+  const offer=quote(ids);
+  const note=ids.length===2 && offer.amount===null
+    ?'<small>La referencia de mayor precio es de '+price(offer.base)+'. Confirmamos el valor del dúo antes del despacho.</small>':'';
+  return '<strong>Subtotal</strong><span>'+quoteText(ids)+'</span>'+note;
+}
+const edit={query:'',brand:'',family:'',order:'original'};
+let currentSlide=0,quantity=1,panelMode='',noticeTimer;
+const storageKey='essenza.seleccion.v2';
+function getBag(){try{const list=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(list)?list.filter(l=>l&&Array.isArray(l.ids)&&l.ids.length>0&&l.ids.length<=4&&l.ids.every(id=>byId(id))&&Number.isSafeInteger(l.q)&&l.q>0).map(l=>({ids:l.ids.map(Number),q:Math.min(99,l.q)})):[]}catch{return []}}
+let bag=getBag();
+function bagUpdate(){try{localStorage.setItem(storageKey,JSON.stringify(bag))}catch{}const n=bag.reduce((v,l)=>v+l.q*l.ids.length,0);el('bagCount').textContent=n;el('bagToggle').setAttribute('aria-label','Abrir mi selección, '+n+' perfumes')}
+function notify(msg){const t=el('toast');t.textContent=msg;t.classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+function add(ids,q){const key=ids.slice().sort((a,b)=>a-b).join('-');const item=bag.find(l=>l.ids.slice().sort((a,b)=>a-b).join('-')===key);if(item)item.q=Math.min(99,item.q+q);else bag.push({ids:[...ids],q});bagUpdate();openBag()}
+const perfumeHref=p=>SHOP.pages?'perfumes/'+p.key+'/index.html':'#perfume/'+p.key;
+function img(p,attrs=''){return '<img referrerpolicy="no-referrer" src="'+esc(photo(p))+'" alt="'+esc(p.name+' de '+p.brand)+'" data-photo="'+p.id+'" '+attrs+'>'}
+function recoverPhoto(e){const tag=e.target;if(!(tag instanceof HTMLImageElement)||!tag.dataset.photo)return;const p=byId(tag.dataset.photo);if(!tag.dataset.retry&&p.backup&&photo(p)!==p.backup){tag.dataset.retry='1';tag.src=p.backup;return}const fallback=document.createElement('span');fallback.className='photoalt';fallback.textContent=p.brand;fallback.setAttribute('aria-label','Fotografía sin cargar de '+p.name);tag.replaceWith(fallback)}
+document.addEventListener('error',recoverPhoto,true);
+function card(p){return '<a class="card" href="'+perfumeHref(p)+'"><div class="bottlebox">'+img(p,'loading="lazy" decoding="async"')+'</div><div class="info"><span class="designer">'+esc(p.brand)+'</span><h3>'+esc(p.name)+'</h3><span class="'+(p.price?'cardprice':'profile')+'">'+esc(p.price?price(p.price)+' COP':p.profile)+'</span></div></a>'}
+function cards(items){return items.map(card).join('')}
+function sectionTitle(s,title,link,href){return '<div class="sectionhead"><div><p class="eyebrow">'+s+'</p><h2>'+title+'</h2></div>'+(link?'<a class="textlink" href="'+href+'">'+link+arrow+'</a>':'')+'</div>'}
+const campaigns=[
+ {id:17,short:'Lovely Cherie',art:'cereza',alt:'Cerezas maduras, una de ellas abierta',headline:'Cereza madura.',finish:'Almendra dulce.'},
+ {id:36,short:'Khamrah Qahwa',art:'cafe',alt:'Espresso sobre una taza oscura',headline:'Café recién molido.',finish:'Especias y un fondo dulce.'},
+ {id:3,short:'Libre',art:'piel',alt:'Retrato en blanco y negro de una mujer oliendo su muñeca',headline:'Lavanda en la piel.',finish:'Un floral con fondo de vainilla.'}
+];
+const topIds=[14,21,31,34];
+const comboDefaults={2:[9,43],3:[8,24,40],4:[6,29,45,17]};
+const comboTitles={2:'El dúo',3:'El trío',4:'El cuarteto'};
+const comboTag={2:'Dos maneras de llevar el día.',3:'Tres perfiles para alternar.',4:'Cuatro fragancias para compartir.'};
+function packLabel(n){return n===1?'Perfume individual':'Combo de '+n}
+function palette(t){return [(['flor','citrico','fruta'].includes(t)?'#F8F6F2':'#E9E2D7'),'#111111']}
+function tint(p){const [bg,ink]=palette(p.tone);return '--tone:'+bg+';--tone-ink:'+ink}
+function scene(t){return asset('assets/ed-'+(t==='fruta'?'flor':t)+'.webp')}
+function campaignPhoto(p){
+ const kind=({3:'piel',17:'cereza',36:'cafe'})[p.id];
+ return kind?asset('assets/camp-'+kind+'.webp'):scene(p.tone)
+}
+function hero(){
+ const c=campaigns[currentSlide],p=byId(c.id);
+ const tabs=campaigns.map((x,i)=>'<button data-slide="'+i+'" aria-pressed="'+(i===currentSlide)+'">'+esc(x.short)+'</button>').join('');
+ return '<section class="cover" aria-label="Fragancia destacada">'+
+ '<div class="cover-scene"><img src="'+asset('assets/camp-'+c.art+'.webp')+'" alt="'+esc(c.alt)+'" fetchpriority="high"></div>'+
+ '<div class="cover-words"><div class="cover-copy"><p class="cover-house">'+esc(p.brand)+'</p><h2>'+esc(c.headline)+'</h2><p class="cover-finish">'+esc(c.finish)+'</p><p class="hero-price">'+price(p.price)+' COP</p><a class="button" href="'+perfumeHref(p)+'">Descubrir '+esc(p.name)+'</a></div><div class="cover-switch" aria-label="Perfumes destacados">'+tabs+'</div></div>'+
+ '<a class="cover-vial" href="'+perfumeHref(p)+'" aria-label="Ver '+esc(p.name)+'"><div>'+img(p,'fetchpriority="high"')+'</div><span>'+esc(p.name)+'</span></a></section>'
+}
+function home(){return '<h1 class="visuallyhidden">Essenza · Perfumería multimarca</h1><div id="heroSlot">'+hero()+'</div><section id="ventas"><div class="sectionhead"><div><p class="eyebrow">La colección Essenza</p><h2>Los más vendidos</h2><p class="sectionnote">Selección inicial según la prioridad del portafolio.</p></div><a class="textlink" href="#coleccion">Ver los 50 perfumes</a></div><div class="productgrid">'+cards(topIds.map(byId))+'</div></section><section class="combo-campaign"><div><p class="eyebrow">Combos Essenza</p><h2>Elige la pareja.<br>O arma el trío.</h2><p>Del primer café a la última copa. Combina dos, tres o cuatro perfumes a tu gusto.</p></div><div class="combo-routes">'+[2,3,4].map(n=>'<a href="#combo/'+n+'"><em>'+comboTitles[n]+'</em><span>'+n+' perfumes · '+packRate(n)+'</span></a>').join('')+'</div></section>'+sectionTitle('Explora por perfil','Otras fragancias','Ver la colección','#coleccion')+'<div class="productgrid">'+cards([42,22,44,20].map(byId))+'</div>'}
+
+function crumbs(parts){return '<div class="crumb"><a href="#inicio">Inicio</a>'+parts.map(([text,href])=>'<span aria-hidden="true">/</span>'+(href?'<a href="'+href+'">'+esc(text)+'</a>':'<span>'+esc(text)+'</span>')).join('')+'</div>'}
+function option(value,label,selected){return '<option value="'+esc(value)+'"'+(value===selected?' selected':'')+'>'+esc(label)+'</option>'}
+function matches(p,q){return norm([p.brand,p.name,p.profile,p.segment,p.group,...p.families].join(' ')).includes(norm(q).trim())}
+function filtered(group){let res=ordered.filter(p=>(!group||p.group===group)&&(!edit.brand||p.brand===edit.brand)&&(!edit.family||p.families.includes(edit.family))&&matches(p,edit.query));if(edit.order!=='original')res.sort((a,b)=>(edit.order==='za'?-1:1)*a.name.localeCompare(b.name,'es'));return res}
+function catalog(group){const brands=[...new Set(PERFUMES.map(p=>p.brand))].sort((a,b)=>a.localeCompare(b,'es'));const families=[...new Set(PERFUMES.flatMap(p=>p.families))].sort();return crumbs([['Colección',group?'#coleccion':''],...(group?[[group,'']]:[])])+'<div class="listing-head"><div><p class="eyebrow">Essenza · Perfumería multimarca</p><h1>'+(group?'Perfumes '+(group==='Unisex'?'unisex':'para '+group.toLowerCase()):'La colección')+'</h1></div><p>$120.000 a $160.000 COP por perfume</p></div><div class="filterline"><div class="facets"><input type="search" id="filterQuery" placeholder="Buscar un perfume" aria-label="Buscar colección" value="'+esc(edit.query)+'"><select id="filterBrand" aria-label="Filtrar por marca">'+option('','Todas las marcas',edit.brand)+brands.map(b=>option(b,b,edit.brand)).join('')+'</select><select id="filterFamily" aria-label="Filtrar por familia">'+option('','Todas las familias',edit.family)+families.map(f=>option(f,f,edit.family)).join('')+'</select><select id="filterOrder" aria-label="Ordenar perfumes">'+option('original','Orden de la colección',edit.order)+option('az','Nombre A–Z',edit.order)+option('za','Nombre Z–A',edit.order)+'</select></div><span class="count" id="resultCount" aria-live="polite"></span></div><div class="productgrid" id="results"></div><div class="gallery-end" id="resultFoot"></div>'}
+function refreshCatalog(group){const list=filtered(group);el('resultCount').textContent=list.length+' de '+PERFUMES.filter(p=>!group||p.group===group).length+' perfumes';el('resultFoot').textContent=list.length?'Fin de la selección · '+list.length+' '+(list.length===1?'perfume':'perfumes'):'';el('results').innerHTML=list.length?cards(list):'<div class="empty"><p>Sin coincidencias para estos filtros.</p><button class="button" data-reset>Limpiar filtros</button></div>'}
+function rate(p){return p.price?'<p class="rate">'+price(p.price)+' COP</p>':'<p class="rate">$120.000 a $160.000 COP<small>Precio de esta referencia por confirmar.</small></p>'}
+function related(p){return ordered.filter(x=>x.id!==p.id&&![11,33].includes(x.id)).map((x,i)=>({x,i,s:x.families.filter(f=>p.families.includes(f)).length*2+Number(x.group===p.group)})).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,4).map(i=>i.x)}
+function styleTitle(title){return '<em>'+esc(title)+'</em>'}
+function elements(p){return p.profile.split(/,|\s+y\s+/i).map(s=>s.trim()).filter(Boolean)}
+function productOffer(p){
+  const n=productPick.length;
+  const sizes=[1,2,3,4].map(size=>'<button type="button" data-offersize="'+size+'" aria-pressed="'+(size===n)+'"><span>'+(['Individual','Dúo','Trío','Cuarteto'][size-1])+'</span><b>'+esc(size===1?price(p.price):packRate(size))+'</b></button>').join('');
+  const selectors=n===1?'':productPick.map((id,i)=>'<label class="duo-field">Perfume '+(i+1)+'<select data-offerindex="'+i+'" aria-label="Perfume '+(i+1)+' del combo">'+comboOptions(id)+'</select></label>').join('');
+  return '<fieldset class="offer"><legend>Elige tu oferta</legend><div class="offer-sizes">'+sizes+'</div>'+selectors+'<div class="combo-total" id="productTotal" aria-live="polite">'+comboRate(productPick)+'</div></fieldset><div class="buy"><button class="button primary" data-cod="'+p.id+'">Pedir contraentrega</button></div><button class="secondary-action" data-add="'+p.id+'">Guardar en mi selección</button><small>El envío se confirma según tu municipio.</small>';
+}
+function selectProductSize(n){
+  const p=PERFUMES.find(x=>x.key===routeParts()[1]);
+  if(!p||![1,2,3,4].includes(n))return;
+  const current=[...productPick];
+  if(n===1)productPick=[p.id];
+  else {
+    while(current.length<n)current.push((related(p).find(x=>!current.includes(x.id))||p).id);
+    productPick=current.slice(0,n);
+  }
+  el('productOffer').innerHTML=productOffer(p);
+  el('stickyOfferPrice').textContent=quoteText(productPick);
+  el('productOffer').querySelector('[data-offersize="'+n+'"]')?.focus({preventScroll:true});
+}
+function detail(p){
+productPick=[p.id];
+const facets=elements(p),others=related(p),mate=others.find(x=>x.brand!==p.brand)||others[0],[base,ink]=palette(p.tone);
+return crumbs([['Colección','#coleccion'],[p.name,'']])+
+'<article class="pd" style="'+tint(p)+'"><div class="pd-open"><div class="pd-art"><div aria-hidden="true" class="pd-ghost">'+esc(p.accord)+'</div>'+img(p,'fetchpriority="high"')+'<span class="specimen">'+esc(p.brand)+' · '+esc(p.segment)+'</span><a class="photo-link" rel="noopener noreferrer" target="_blank" href="'+esc(photo(p))+'" download="'+esc(p.key)+'.png">Descargar foto del frasco</a></div><div class="pd-summary"><p class="eyebrow">'+esc(p.brand)+' &nbsp;/&nbsp; '+esc(p.group)+'</p><h1>'+esc(p.name)+'</h1><p class="pd-scent">'+esc(p.headline)+'.</p><p class="intro">'+esc(p.description)+'</p><p class="accords">'+facets.map(x=>'<span>'+esc(x)+'</span>').join('')+'</p><div class="buy-area" id="productOffer">'+productOffer(p)+'</div></div></div>'+
+'<section class="portrait"><div class="portrait-copy"><p class="eyebrow">Retrato olfativo</p><h2>'+styleTitle(p.headline)+'</h2><p>'+esc(p.occasion)+'</p></div><div class="portrait-image"><img loading="lazy" src="'+campaignPhoto(p)+'" alt="Composición editorial inspirada en su familia olfativa"></div></section>'+
+'<section class="pairing"><div class="paircopy"><p class="eyebrow">Para explorar en pareja</p><h2>Un punto en común.</h2><p>'+esc(mate.name)+' de '+esc(mate.brand)+' comparte '+(p.families.some(f=>mate.families.includes(f))?'el lado '+esc(({Dulces:'dulce',Florales:'floral',Ambarados:'ambarado',Frescos:'fresco',Frutales:'frutal',Amaderados:'amaderado',Especiados:'especiado'})[p.families.find(f=>mate.families.includes(f))])+' de esta selección.':'un lugar en esta selección.')+'</p><button class="textlink" data-pair="'+p.id+','+mate.id+'">Armar este combo</button></div><a class="pair-product" href="'+perfumeHref(mate)+'"><div>'+img(mate,'loading="lazy"')+'</div><span class="designer">'+esc(mate.brand)+'</span><h3>'+esc(mate.name)+'</h3></a></section>'+
+'<section class="faq"><div><p class="eyebrow">Antes de pedir</p><h2>Tu pedido.</h2></div><div><details open><summary>¿Cómo pago contraentrega?</summary><p>Elige la cantidad y prepara tu solicitud. Confirma con Essenza el valor completo y la disponibilidad de entrega en tu ciudad. Pagas al recibir el pedido confirmado.</p></details><details><summary>¿Cuánto cuesta el envío?</summary><p>El flete y el plazo dependen del destino. Se confirman con tu municipio antes del despacho.</p></details><details><summary>¿Puedo incluir '+esc(p.name)+' en un combo?</summary><p>Sí. Puedes combinarlo con otras referencias en grupos de dos, tres o cuatro. <button class="secondary-action" data-startcombo="'+p.id+'">Crear un combo con este perfume</button></p></details></div></section></article>'+
+sectionTitle('La colección','Sigue explorando','Ver las 50','#coleccion')+'<div class="productgrid">'+cards(others)+'</div><div class="mobile-buy"><span>'+esc(p.name)+'<b class="sticky-price" id="stickyOfferPrice">'+price(p.price)+' COP</b></span><button class="button primary" data-cod="'+p.id+'">Pedir contraentrega</button></div>'}
+function comboCards(){return [2,3,4].map(n=>'<a class="combo-tile" href="#combo/'+n+'"><div class="combo-bottles">'+comboDefaults[n].map(id=>img(byId(id),'loading="lazy"')).join('')+'</div><div><h2>'+comboTitles[n]+'</h2><span>'+n+' perfumes · '+packRate(n)+'</span></div></a>').join('')}
+function comboIndex(){return crumbs([['Combos','']])+'<section class="combo-index"><p class="eyebrow">Combos Essenza</p><h1>Arma tu combo.</h1><p>Elige el tamaño del combo y combina cualquiera de las 50 referencias.</p></section><div class="combo-tiles">'+comboCards()+'</div>'}
+let pick=[...comboDefaults[2]],pendingPick=null;
+let productPick=[];
+function comboOptions(id){return PERFUMES.map(p=>option(p.id,p.brand+' · '+p.name+' · '+price(p.price),id)).join('')}
+function comboGallery(){return pick.map(id=>{const p=byId(id);return '<figure>'+img(p)+'<figcaption>'+esc(p.name)+'</figcaption></figure>'}).join('')}
+function comboPage(n){return crumbs([['Combos','#combos'],[comboTitles[n],'']])+'<section class="mix"><div><p class="eyebrow">Combo de '+n+' perfumes</p><h1>'+comboTitles[n]+'</h1><p>'+comboTag[n]+'</p><div class="mixshots n'+n+'" id="mixshots">'+comboGallery()+'</div></div><div class="mix-form"><p class="eyebrow">Elige tus referencias</p><h2>Arma tu selección.</h2><div class="size-switch">'+[2,3,4].map(i=>'<a href="#combo/'+i+'" '+(i===n?'aria-current="page"':'')+'>'+i+' perfumes</a>').join('')+'</div>'+pick.map((id,i)=>'<label class="duo-field">Perfume '+(i+1)+'<select data-mix="'+i+'">'+comboOptions(id)+'</select></label>').join('')+'<p class="combo-total" id="mixTotal">'+comboRate()+'</p><p class="fine">El envío se confirma según tu municipio.</p><button class="button primary" data-combocod>Pedir combo contraentrega</button><button class="secondary-action" data-addcombo>Guardar este combo</button></div></section>'}
+
+function openPanel(mode,title,body){const panel=el('panel');panelMode=mode;el('panelContent').innerHTML='<div class="panelhead"><h2 id="panelTitle">'+title+'</h2><button class="close" data-close aria-label="Cerrar">'+closeIcon+'</button></div>'+body;if(!panel.open)panel.showModal();document.body.style.overflow='hidden'}
+function bagMessage(){return 'Hola, Essenza. Quisiera confirmar precio y disponibilidad de esta selección:\n\n'+bag.map(l=>l.q+' × '+(l.ids.length>1?packLabel(l.ids.length)+' · ':'')+l.ids.map(id=>byId(id).brand+' '+byId(id).name).join(' + ')+' · '+quoteText(l.ids,l.q)+'').join('\n')}
+function openBag(){let body;if(!bag.length)body='<div class="empty"><p>Tu selección está vacía.</p><a class="button" data-close href="#coleccion">Explorar la colección</a></div>';else{body='<div class="panel-list">'+bag.map((l,i)=>{const prods=l.ids.map(byId);return '<div class="row"><div class="panelthumb">'+img(prods[0])+'</div><div><small>'+esc(l.ids.length>1?packLabel(l.ids.length):prods[0].brand)+'</small><h3>'+esc(prods.map(p=>p.name).join(' + '))+'</h3><b class="line-price">'+quoteText(l.ids,l.q)+'</b><button class="remove" data-remove="'+i+'">Quitar</button></div><div class="qty"><button aria-label="Restar cantidad" data-line="'+i+'" data-delta="-1">−</button><span>'+l.q+'</span><button aria-label="Sumar cantidad" data-line="'+i+'" data-delta="1">+</button></div></div>'}).join('')+'</div><p class="fine">'+(SHOP.whatsapp?'Envía la selección a Essenza para confirmar valor y disponibilidad.':'Copia la selección o compártela con tu asesor para confirmar valor y disponibilidad.')+'</p><div class="panelactions"><button class="button primary" data-bagcod>Pedir contraentrega</button><a class="button" href="https://wa.me/'+(SHOP.whatsapp||'')+'?text='+encodeURIComponent(bagMessage())+'" target="_blank" rel="noopener">'+(SHOP.whatsapp?'Consultar con Essenza':'Compartir por WhatsApp')+arrow+'</a><button class="button" data-copy>Copiar solicitud</button></div>'}openPanel('bag','Mi selección',body)}
+async function copyBag(){if(!bag.length)return;try{await navigator.clipboard.writeText(bagMessage());notify('Solicitud copiada')}catch{const t=document.createElement('textarea');t.value=bagMessage();el('panelContent').append(t);t.focus();t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(ok){t.remove();notify('Solicitud copiada')}else{t.setAttribute('aria-label','Solicitud para copiar');notify('Selecciona el texto y copia tu solicitud')}}}
+function searchResults(q){const list=ordered.filter(p=>matches(p,q));el('quickResults').innerHTML='<p class="fine">'+(q.trim()?list.length+' coincidencias':'Explora la colección')+'</p>'+list.map(p=>'<a class="row" href="'+perfumeHref(p)+'" data-close><div class="panelthumb">'+img(p,'loading="lazy"')+'</div><div><small>'+esc(p.brand)+'</small><h3>'+esc(p.name)+'</h3><b class="line-price">'+price(p.price)+' COP</b></div></a>').join('')}
+function openSearch(){openPanel('search','Buscar perfume','<input type="search" class="query" id="quickQuery" aria-label="Nombre, marca o nota" placeholder="Nombre, marca o nota"><div id="quickResults"></div>');searchResults('');el('quickQuery').focus()}
+let checkoutLines=[],lastRequest='',lastCustomer=null;
+function checkout(lines,customer=null){checkoutLines=lines.map(l=>({ids:[...l.ids],q:l.q}));const name=customer?.name||'',city=customer?.city||'',phone=customer?.phone||'',address=customer?.address||'';const f=(key,label,value,ac,extra='')=>'<label>'+label+'<input required maxlength="150" name="'+key+'" value="'+esc(value)+'" autocomplete="'+ac+'" '+extra+'></label>';const contents=checkoutLines.map(l=>'<li><span>'+l.q+' × '+packLabel(l.ids.length)+'</span><strong>'+esc(l.ids.map(id=>byId(id).name).join(' + '))+'</strong><b class="line-price">'+quoteText(l.ids,l.q)+'</b></li>').join('');openPanel('checkout','Pago contraentrega','<ul class="checkout-items">'+contents+'</ul><p class="combo-total"><strong>Subtotal</strong><span>'+subtotal(checkoutLines)+'</span></p><p class="fine">El envío depende de la cobertura en tu ciudad. Essenza te confirma valor, envío y fecha antes de despachar.</p><form id="codForm" class="cod-form">'+f('name','Nombre de quien recibe',name,'name')+f('phone','Celular para confirmar la entrega',phone,'tel','type="tel" inputmode="tel" minlength="10" maxlength="20"')+f('city','Ciudad o municipio y departamento',city,'address-level2')+f('address','Dirección de entrega',address,'street-address')+'<button class="button primary" type="submit">Revisar solicitud</button></form>');}
+function writeRequest(c,lines){return 'Hola, Essenza. Quisiera pedir contraentrega y confirmar el valor completo.\n\n'+lines.map(l=>l.q+' × '+packLabel(l.ids.length)+' · '+l.ids.map(id=>byId(id).brand+' '+byId(id).name).join(' + ')+' · '+quoteText(l.ids,l.q)+'').join('\n')+'\nSubtotal: '+subtotal(lines)+'\n\nRecibe: '+c.name+'\nCelular: '+c.phone+'\nDestino: '+c.city+'\nDirección: '+c.address+'\n\nPor favor confirmen disponibilidad, flete y total antes del despacho.'}
+function reviewOrder(customer){lastCustomer=customer;lastRequest=writeRequest(customer,checkoutLines);openPanel('review','Revisa tu solicitud','<p class="fine">Verifica las referencias y los datos de entrega antes de compartirlos.</p><div class="order-summary">'+esc(lastRequest)+'</div><div class="panelactions"><a class="button primary" href="https://wa.me/'+(SHOP.whatsapp||'')+'?text='+encodeURIComponent(lastRequest)+'" rel="noopener" target="_blank">'+(SHOP.whatsapp?'Enviar a Essenza por WhatsApp':'Elegir asesor en WhatsApp')+'</a><button class="button" data-copyorder>Copiar solicitud</button><button class="secondary-action" data-editorder>Editar datos</button></div><p class="fine">El pedido queda pendiente de confirmación de Essenza.</p>')}
+async function copyRequest(){try{await navigator.clipboard.writeText(lastRequest);notify('Solicitud copiada')}catch{const t=document.createElement('textarea');t.value=lastRequest;el('panelContent').append(t);t.focus();t.select();try{if(document.execCommand('copy')){t.remove();notify('Solicitud copiada')}}catch{}}}
+document.addEventListener('submit',e=>{if(e.target.id!=='codForm')return;e.preventDefault();const fd=new FormData(e.target),data=Object.fromEntries([...fd.entries()].map(([k,v])=>[k,v.trim()]));if(!Object.values(data).every(Boolean)){notify('Revisa los datos de entrega');return}reviewOrder(data)});
+
+function routeParts(){return (location.hash.slice(1)||SHOP.initial||'inicio').split('/')}
+function currentGroup(){const parts=routeParts();return parts[0]==='coleccion'?({mujer:'Mujer',hombre:'Hombre',unisex:'Unisex'}[parts[1]]||''):''}
+function resetFilters(){Object.assign(edit,{query:'',brand:'',family:'',order:'original'})}
+let lastRoute='';
+function render(){const [page,key]=routeParts(),path=location.hash||'#inicio';if(el('panel').open)el('panel').close();if(path!==lastRoute)resetFilters();lastRoute=path;let title='Perfumería multimarca',html='';const active=page==='coleccion'?('#coleccion'+(currentGroup()?'/'+key:'')):(['combos','combo','duos'].includes(page)?'#combos':page==='perfume'?'#coleccion':'#inicio');if(page==='coleccion'){title=currentGroup()?'Perfumes '+currentGroup():'Colección de perfumes';html=catalog(currentGroup())}else if(page==='combos'){title='Combos de 2, 3 y 4 perfumes';html=comboIndex()}else if(page==='combo'||page==='duos'){const n=[2,3,4].includes(Number(key))?Number(key):2;pick=pendingPick?.length===n?[...pendingPick]:[...comboDefaults[n]];pendingPick=null;title=comboTitles[n]+' · '+n+' perfumes';html=comboPage(n)}else if(page==='perfume'){const p=PERFUMES.find(x=>x.key===key);quantity=1;if(p){title=p.name+' · '+p.brand;html=detail(p)}else html='<div class="empty"><h1>Perfume sin encontrar</h1><a class="textlink" href="#coleccion">Volver a la colección</a></div>'}else html=home();el('contenido').innerHTML=html;if(page==='coleccion')refreshCatalog(currentGroup());document.title=title+' | Essenza';document.body.classList.toggle('on-product',page==='perfume');document.querySelectorAll('.nav a').forEach(a=>{if(a.getAttribute('href')===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const fragment=b.getAttribute('href');if(b.tagName==='A'&&SHOP.pages&&fragment?.startsWith('#')&&fragment!=='#contenido'&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();location.hash=fragment;}const d=b.dataset;if(b.id==='bagToggle')openBag();else if(b.id==='searchToggle')openSearch();else if('close'in d)el('panel').close();else if('slide'in d){currentSlide=Number(d.slide);el('heroSlot').innerHTML=hero();el('heroSlot').querySelector('[data-slide="'+currentSlide+'"]').focus({preventScroll:true})}else if('reset'in d){resetFilters();render()}else if('qty'in d){quantity=Math.max(1,Math.min(99,quantity+Number(d.qty)));el('detailQty').textContent=quantity}else if('offersize'in d)selectProductSize(Number(d.offersize));else if('add'in d)add([...productPick],1);else if('addcombo'in d)add(pick,1);else if('cod'in d)checkout([{ids:[...productPick],q:1}]);else if('combocod'in d)checkout([{ids:pick,q:1}]);else if('bagcod'in d)checkout(bag);else if('copyorder'in d)copyRequest();else if('editorder'in d)checkout(checkoutLines,lastCustomer);else if('pair'in d){pendingPick=d.pair.split(',').map(Number);location.hash='#combo/2'}else if('startcombo'in d){const id=Number(d.startcombo);pendingPick=[id,related(byId(id))[0].id];location.hash='#combo/2'}else if('remove'in d){bag.splice(Number(d.remove),1);bagUpdate();openBag()}else if('line'in d){const line=bag[Number(d.line)];line.q=Math.min(99,line.q+Number(d.delta));if(line.q<=0)bag.splice(Number(d.line),1);bagUpdate();openBag()}else if('copy'in d)copyBag()});
+document.addEventListener('input',e=>{if(e.target.id==='filterQuery'){edit.query=e.target.value;refreshCatalog(currentGroup())}else if(e.target.id==='quickQuery')searchResults(e.target.value)});
+document.addEventListener('change',e=>{const k={filterBrand:'brand',filterFamily:'family',filterOrder:'order'}[e.target.id];if(k){edit[k]=e.target.value;refreshCatalog(currentGroup())}else if(e.target.dataset.offerindex!==undefined){productPick[Number(e.target.dataset.offerindex)]=Number(e.target.value);el('productTotal').innerHTML=comboRate(productPick);el('stickyOfferPrice').textContent=quoteText(productPick)}else if(e.target.dataset.mix!==undefined){pick[Number(e.target.dataset.mix)]=Number(e.target.value);el('mixshots').innerHTML=comboGallery();el('mixTotal').innerHTML=comboRate()}});
+el('panel').addEventListener('close',()=>{document.body.style.overflow='';panelMode=''});
+el('panel').addEventListener('click',e=>{if(e.target!==el('panel'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el('panel').close()});
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);el('contenido').focus({preventScroll:true})});
+document.querySelectorAll('[data-asset]').forEach(tag=>tag.src=asset('assets/'+tag.dataset.asset));bagUpdate();render();
