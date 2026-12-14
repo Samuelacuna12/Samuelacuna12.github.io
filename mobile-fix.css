@@ -23,7 +23,8 @@
   #explore { gap: 10px; padding-inline: 18px; }
   .model { width: 103%; }
   .drag { font-size: 9px; }
-  .choices button { gap: 10px; font-size: 17px; padding-inline: 13px; }
+  .choices button { gap: 10px; font-size: 17px; padding-inline: 13px 42px; }
+  .choice a { right: 0; width: 40px; height: 40px; }
   .choices .icon { width: .89em; }
   .choices .number { font-size: 12px; }
   .split { grid-template-columns: 1fr; gap: 34px; }
@@ -58,9 +59,9 @@
   .drag .icon { width: 21px; }
   #pause { bottom: 6%; width: 33px; height: 33px; }
   .choices { grid-template-columns: .74fr 1.14fr 1.12fr; }
-  .choices button { display: block; padding: 13px 10px; font-size: clamp(14px,3vw,18px); min-height: 0; align-content: start; }
-  .choices .number { display: block; margin-bottom: 9px; }
-  .choices .icon { position: absolute; top: 15px; right: 10px; height: .9em; }
+  .choices button { flex-direction: column; align-items: start; gap: 0; padding: 13px 10px; font-size: clamp(14px,3vw,18px); min-height: 0; }
+  .choices .number { align-self: flex-start; margin-bottom: 9px; }
+  .choice a { top: 1px; right: 0; width: 37px; height: 37px; transform: none; font-size: 15px; }
   .split { gap: 25px; }
   .resources, .heading { display: block; }
   .resources { border: 0; padding: 0; }
@@ -86,7 +87,7 @@
   .tools .pill .icon { width: 20px; height: 20px; }
   .kicker { font-size: clamp(9px, 2.4vw, 11px); gap: 8px; }
   .pitch .actions { gap: 5vw; }
-  .choices button { font-size: 3.13vw; padding-inline: 2vw; }
+  .choices button { font-size: max(11px,3.13vw); padding-inline: 2vw; }
   .choices .number { font-size: 11px; }
   .areas { gap: 8px; margin-top: 22px; }
   .areas button { font-size: 14px; padding: 9px 14px; }
@@ -96,6 +97,8 @@
   #diagCopy { font-size: 15px; }
   .diagnosis .text-link { font-size: 13px; gap: 6px; }
   .term { font-size: 10px; }
+  .service-actions { gap: 6px 16px; }
+  .service-actions a { font-size: 14px; }
   footer { flex-wrap: wrap; row-gap: 20px; }
   footer > span { order: 3; width: 100%; }
 }
@@ -112,7 +115,7 @@
   @page { margin: 18mm; size: A4 portrait; }
   :root { color-scheme: light; --text: #191919; --orange: #b3320b; --line: #bbb; }
   body { background: white; font-size: 12pt; }
-  header, footer, main > :not(#xray), #xray > div:first-child, .diagnosis .actions,
+  header, footer, body:has(#xray) main > :not(#xray), #xray > div:first-child, .diagnosis .actions,
   #diagList li:not(:has([aria-pressed=true])), #diagList button::before, .counter { display: none; }
   .print-only { display: block !important; }
   #xray, .diagnosis { display: block; width: 100%; padding: 0; background: none; border: 0; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f6f2">
-  <title>Samuel Acuña | Escalamiento empresarial, marketing y automatizaciones con IA</title>
+  <title data-en="Samuel Acuña | Business scaling, marketing and AI automation">Samuel Acuña | Escalamiento empresarial, marketing y automatizaciones con IA</title>
   <meta name="description" content="Trabajo contigo para escalar tu empresa, atraer clientes y automatizar ventas y operaciones. Conoce mis sistemas, agentes de IA y proyectos.">
   <link rel="canonical" href="https://yosoysamuelacuna.com/">
   <meta property="og:title" content="Samuel Acuña | Crecimiento empresarial y tecnología">
@@ -14,9 +14,10 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/home/sa.svg">
   <link rel="preload" href="assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="consulting-v2.css?v=5">
-  <script src="consulting-v2.js?v=5" defer></script>
-  <script src="assets/home/kinetic.js" defer></script>
+  <link rel="stylesheet" href="consulting-v2.css?v=6">
+  <script src="assets/home/navigation.js" defer></script>
+  <script src="consulting-v2.js?v=6" defer></script>
+  <script src="assets/home/kinetic.js?v=2" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -62,9 +63,9 @@
           <h1><span data-en="Scale your">Escala tu</span> <span data-en="business">empresa</span><i>.</i></h1>
           <p class="intro" data-en="I work with you and your team to organize sales, finances and operations so your business can grow without every decision going through you.">Trabajo contigo y tu equipo para ordenar ventas, finanzas y operaciones. Así tu empresa puede crecer sin que cada decisión dependa de ti.</p>
           <div class="actions">
-            <a class="pill" id="explore" href="#system">
+            <a class="pill" id="explore" href="escala/">
               <span data-en="Explore the system">Conocer el sistema</span>
-              <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
             </a>
             <a class="text-link" href="#work">
               <span data-en="See projects">Ver proyectos</span>
@@ -89,18 +90,33 @@
         </div>
       </div>
       <div class="choices" role="group" aria-label="Servicios">
-        <button aria-pressed="true">
-          <span class="number">01</span><span data-en="Scaling">Escala</span>
-          <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
-        </button>
-        <button aria-pressed="false">
-          <span class="number">02</span><span data-en="Growth &amp; Marketing">Crecimiento &amp; Marketing</span>
-          <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
-        </button>
-        <button aria-pressed="false">
-          <span class="number">03</span><span data-en="Automation &amp; AI">Automatizaciones e&nbsp;IA</span>
-          <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
-        </button>
+        <div class="choice">
+          <button aria-pressed="true">
+            <span class="number">01</span><span data-en="Scaling">Escala</span>
+          </button>
+          <a href="escala/" data-local>
+            <span data-en="Explore Scaling">Conocer Escala</span>
+            <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
+          </a>
+        </div>
+        <div class="choice">
+          <button aria-pressed="false">
+            <span class="number">02</span><span data-en="Growth &amp; Marketing">Crecimiento &amp; Marketing</span>
+          </button>
+          <a href="crecimiento-marketing/" data-local>
+            <span data-en="Explore Growth and Marketing">Explorar Crecimiento y Marketing</span>
+            <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
+          </a>
+        </div>
+        <div class="choice">
+          <button aria-pressed="false">
+            <span class="number">03</span><span data-en="Automation &amp; AI">Automatizaciones e&nbsp;IA</span>
+          </button>
+          <a href="automatizaciones-ia/" data-local>
+            <span data-en="Explore Automation and AI">Ver Automatizaciones e IA</span>
+            <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -132,9 +148,14 @@
                 <dd data-en="We build on that foundation by testing offers and channels, automating more work and reviewing how each change affects profit.">Con esa base, probamos nuevas ofertas y canales, automatizamos más tareas y revisamos el impacto de cada cambio en la utilidad.</dd>
               </div>
             </dl>
-            <a class="text-link inquiry" href="https://wa.me/573028289997" target="_blank" rel="noopener noreferrer">
-              <svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span data-en="Talk about scaling">Hablar de Escala</span>
-            </a>
+            <div class="actions service-actions">
+              <a class="pill service-page-link" href="escala/" data-local>
+                <span data-en="Explore Scaling">Conocer Escala</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
+              </a>
+              <a class="text-link inquiry" href="https://wa.me/573028289997" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span data-en="Talk about scaling">Hablar de Escala</span>
+              </a>
+            </div>
           </div>
         </details>
         <details name="service" id="growth">
@@ -161,9 +182,14 @@
                 <dd data-en="We compare acquisition costs across channels and adjust spending based on sales margins.">Comparamos el costo de conseguir un cliente por canal y ajustamos la inversión según el margen de las ventas.</dd>
               </div>
             </dl>
-            <a class="text-link inquiry" href="https://wa.me/573028289997" target="_blank" rel="noopener noreferrer">
-              <svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span data-en="Talk about marketing">Hablar de marketing</span>
-            </a>
+            <div class="actions service-actions">
+              <a class="pill service-page-link" href="crecimiento-marketing/" data-local>
+                <span data-en="Explore Marketing">Explorar Marketing</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
+              </a>
+              <a class="text-link inquiry" href="https://wa.me/573028289997" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span data-en="Talk about marketing">Hablar de marketing</span>
+              </a>
+            </div>
           </div>
         </details>
         <details name="service" id="ai">
@@ -186,9 +212,14 @@
                 <dd data-en="We test incomplete orders, product changes and questions outside the catalog before going live.">Ensayamos pedidos incompletos, cambios de producto y preguntas fuera del catálogo antes de activar el flujo.</dd>
               </div>
             </dl>
-            <a class="text-link inquiry" href="https://wa.me/573028289997" target="_blank" rel="noopener noreferrer">
-              <svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span data-en="Talk about automation">Hablar de automatización</span>
-            </a>
+            <div class="actions service-actions">
+              <a class="pill service-page-link" href="automatizaciones-ia/" data-local>
+                <span data-en="Explore automation">Ver automatizaciones</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg>
+              </a>
+              <a class="text-link inquiry" href="https://wa.me/573028289997" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span data-en="Talk about automation">Hablar de automatización</span>
+              </a>
+            </div>
           </div>
         </details>
       </div>

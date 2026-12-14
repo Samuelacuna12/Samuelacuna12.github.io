@@ -145,7 +145,8 @@
   gl.enable(gl.DEPTH_TEST);
   const uniform = name => gl.getUniformLocation(program,name);
   const turns=uniform('turns'), time=uniform('time'), model=uniform('model'), spread=uniform('spread');
-  let seconds=0, pitch=0, yaw=0, index=0, transition=0;
+  const stage = canvas.closest('.cover');
+  let seconds=0, pitch=0, yaw=0, index=Number(stage.dataset.slide), transition=0;
   function draw() {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(turns,.41+pitch+.12*Math.sin(seconds*.67),.31+yaw+.16*Math.sin(seconds*.43),-.43);
@@ -163,11 +164,10 @@
     canvas.parentNode.classList.add('enhanced');
   }).observe(canvas);
 
-  const stage = canvas.closest('.cover');
   const pause = stage.querySelector('#pause');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let rotating = !reduce.matches, visible = false, frame, last = 0;
-  let drag, speed = 0, next = 0, switching = false;
+  let drag, speed = 0, next = index, switching = false;
 
   function animate(now) {
     if (!visible || document.hidden || gl.isContextLost()) return;

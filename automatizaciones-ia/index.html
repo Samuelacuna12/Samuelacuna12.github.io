@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title data-en="Automation &amp; AI | Agents, WhatsApp and CRM · Samuel Acuña">Automatizaciones e IA | Agentes, WhatsApp y CRM · Samuel Acuña</title>
+  <meta name="description" content="Automatiza tareas y conversaciones con agentes de IA, WhatsApp, CRM y n8n. Prueba un pedido de ejemplo y conoce cómo definir reglas y supervisión humana.">
+  <link rel="canonical" href="https://yosoysamuelacuna.com/automatizaciones-ia/">
+  <meta property="og:title" content="Automatizaciones e IA | Agentes, WhatsApp y CRM · Samuel Acuña">
+  <meta property="og:description" content="Automatiza tareas y conversaciones con agentes de IA, WhatsApp, CRM y n8n. Prueba un pedido de ejemplo y conoce cómo definir reglas y supervisión humana.">
+  <meta property="og:image" content="https://yosoysamuelacuna.com/assets/home/surface-2.webp">
+  <meta property="og:url" content="https://yosoysamuelacuna.com/automatizaciones-ia/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../assets/home/sa.svg">
+  <link rel="preload" href="../assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../consulting-v2.css?v=6">
+  <link rel="stylesheet" href="../assets/home/services.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Automatizaciones e IA",
+    "description": "Automatiza tareas y conversaciones con agentes de IA, WhatsApp, CRM y n8n. Prueba un pedido de ejemplo y conoce cómo definir reglas y supervisión humana.",
+    "url": "https://yosoysamuelacuna.com/automatizaciones-ia/",
+    "provider": {
+      "@type": "Person",
+      "name": "Samuel Acuña",
+      "url": "https://yosoysamuelacuna.com/"
+    }
+  }
+  </script>
+  <script src="../assets/home/navigation.js" defer></script>
+  <script src="../assets/home/services.js" defer></script>
+  <script src="../assets/home/kinetic.js?v=2" defer></script>
+</head>
+<body id="top" data-service="ia">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path d="M4 17.3a9.5 9.5 0 1 1 3.2 3L2 21.8Z"/>
+      <path fill="currentColor" stroke="none" d="M8.4 6.5c.5 0 .7 0 .9.4l1.1 2.5c.2.4-.3 1-.9 1.7.6 1.5 2 2.7 3.5 3.3l1.2-1.4c.2-.2.5-.2.8-.1l2.3 1.1c.4.2.3.5.3.9-.1 1.3-1.6 2.3-2.9 2.2-3.2-.2-7.9-4.1-8.1-7.7-.1-1.4.8-2.9 1.8-2.9Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../" data-local><img src="../assets/home/sa.svg" alt="" width="46" height="34">Samuel Acuña</a>
+      <nav id="menu">
+        <a href="#alcance" data-en="Scope">Qué incluye</a>
+        <a href="#ejemplo" data-en="Example">Ejemplo</a>
+        <a href="#metodo" data-en="Process">Proceso</a>
+        <a href="#caso" data-en="Project">Proyecto</a>
+        <a href="#faq" data-en="FAQ">Preguntas</a>
+      </nav>
+      <div class="tools">
+        <div class="lang">
+          <button data-lang="es" aria-label="ES · Español" lang="es" aria-pressed="true">ES</button>
+          <span aria-hidden="true">/</span>
+          <button data-lang="en" aria-label="EN · English" lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="pill" href="https://wa.me/573028289997?text=Hola%20Samuel%2C%20me%20interesan%20las%20Automatizaciones%20e%20IA.%20Quisiera%20contarte%20qu%C3%A9%20tarea%20repite%20mi%20equipo%20y%20evaluar%20c%C3%B3mo%20automatizarla." data-wa-en="Hi Samuel, I’m interested in Automation &amp; AI. I’d like to describe a task my team keeps repeating and see how to automate it." target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#wa"/></svg>
+          <span data-en="Let’s talk">Hablemos</span>
+        </a>
+        <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menú"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cover wrap" data-slide="2">
+      <div class="stage">
+        <div class="pitch">
+          <p class="kicker" data-en="Automation &amp; AI">Automatizaciones e IA</p>
+          <h1><span data-en="Delegate">Delega</span> <span data-en="with AI">con IA</span><i>.</i></h1>
+          <p class="intro" data-en="I design agents that handle inquiries, update orders and alert your team when a decision is needed. You decide what the agents can do and when they should stop.">Diseño agentes que atienden consultas, actualizan pedidos y avisan a tu equipo cuando hace falta una decisión. Tú defines qué pueden hacer y cuándo deben parar.</p>
+          <div class="actions">
+            <a class="pill" href="#alcance"><span data-en="What’s included">Ver qué incluye</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="text-link" href="#ejemplo"><span data-en="Try the demo">Probar ejemplo</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="exhibit">
+          <div class="model">
+            <img src="../assets/home/surface-2.webp" width="1000" height="1000" alt="" fetchpriority="high">
+            <canvas id="kinetic" aria-hidden="true"></canvas>
+          </div>
+          <div class="drag" hidden>
+            <svg viewBox="0 0 34 20" class="icon" aria-hidden="true"><path d="m6 6-4 4 4 4m22-8 4 4-4 4"/><ellipse cx="17" cy="10" rx="7" ry="8"/><ellipse cx="17" cy="10" rx="3" ry="8"/><path d="M10 10h14"/></svg>
+            <span data-en="Drag to rotate">Arrastra para girar</span>
+          </div>
+          <button id="pause" aria-label="Pausar movimiento" aria-pressed="false" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
+          </button>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt data-en="Project">Proyecto</dt><dd data-en="Custom build">A medida</dd></div>
+        <div><dt data-en="Integrations">Conexiones</dt><dd data-en="WhatsApp and CRM">WhatsApp y CRM</dd></div>
+        <div><dt data-en="Oversight">Supervisión</dt><dd data-en="Your team">Tu equipo</dd></div>
+      </dl>
+    </section>
+
+    <section class="section wrap split" id="alcance">
+      <div>
+        <p class="kicker" data-en="Who it’s for">Para quién es</p>
+        <h2 data-en="Which task comes up every day?">¿Qué tarea se repite cada día?</h2>
+        <ul class="signals">
+          <li data-en="Your sales team keeps asking customers on WhatsApp for details they shared in their first message.">Tus asesores vuelven a preguntar por WhatsApp lo que el cliente ya explicó en el primer mensaje.</li>
+          <li data-en="Quotes sit in your CRM because nobody knows who should follow up or when.">Hay cotizaciones pendientes en el CRM y nadie sabe quién debe retomarlas ni cuándo.</li>
+          <li data-en="Every Friday someone copies data from three systems to prepare the report you review on Monday.">Cada viernes alguien copia datos de tres sistemas para preparar el informe que revisas el lunes.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="included" data-en="What’s included">Qué incluye</h3>
+        <div class="services">
+          <details name="deliver" open>
+            <summary><span class="number">01</span><span data-en="Sales and support agents">Agentes de atención y ventas</span></summary>
+            <div>
+              <p data-en="I configure the agent using your services, policies and sample conversations. If someone responds to a remodeling ad and has already shared the room dimensions, the agent can ask for the location and leave the site visit open for confirmation.">Preparo al agente con tus servicios, políticas y ejemplos de conversación. Si alguien llega desde un anuncio de remodelación y ya compartió las medidas, el agente puede preguntar por la ubicación y dejar la visita pendiente de confirmación.</p>
+            </div>
+          </details>
+          <details name="deliver">
+            <summary><span class="number">02</span><span data-en="WhatsApp and CRM integration">WhatsApp conectado al CRM</span></summary>
+            <div>
+              <p data-en="I configure which chat details reach your CRM and what moves a lead to the next stage. A question about opening hours stays an inquiry. When someone requests a quote, the workflow assigns a sales rep and records the next action.">Configuro qué datos del chat llegan al CRM y cuándo cambia la etapa comercial. Por ejemplo, una consulta sobre horarios queda como consulta. Si el cliente pide una cotización, el flujo asigna un asesor y registra la próxima acción.</p>
+            </div>
+          </details>
+          <details name="deliver">
+            <summary><span class="number">03</span><span data-en="Internal tasks and alerts">Tareas internas y alertas</span></summary>
+            <div>
+              <p data-en="I can connect your tools through n8n to review tasks at the end of each day. For example, if a proposal goes unanswered for two days, the workflow prepares a reminder for the sales rep and cancels it when the customer replies.">Puedo conectar tus herramientas con n8n para revisar tareas al cierre del día. Por ejemplo, si una propuesta lleva dos días sin respuesta, el flujo prepara un recordatorio para el asesor y lo cancela cuando el cliente responde.</p>
+            </div>
+          </details>
+          <details name="deliver">
+            <summary><span class="number">04</span><span data-en="Review dashboard">Tablero de supervisión</span></summary>
+            <div>
+              <p data-en="I design a dashboard where the person in charge can see what each agent completed, what remains open and why. They can inspect a task, compare the result with the original information and request a correction before approving the work.">Diseño una vista para que el responsable revise qué completó cada agente, qué quedó pendiente y por qué. Puede abrir una tarea, contrastar el resultado con la información original y pedir una corrección antes de aprobar la entrega.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="work section" id="ejemplo">
+      <div class="wrap split">
+        <div>
+          <p class="kicker" data-en="Interactive simulation">Simulación interactiva</p>
+          <h2 data-en="An order that changes mid-chat">Un pedido que cambia sobre la marcha</h2>
+          <p class="lead" data-en="You’re ordering a salmon bowl. Change the base, add an extra or ask for help. See what the rep gets when they take over.">Estás pidiendo un bowl de salmón. Cambia la base, agrega un extra o pide ayuda. Mira qué información recibe el asesor cuando toma la conversación.</p>
+          <a class="text-link" href="#caso"><span data-en="See a real project">Ver un proyecto real</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
+        <div class="simulation">
+          <div class="chat-line">
+            <p class="bubble customer" data-en="A salmon bowl with rice, please.">Un bowl de salmón con arroz, por favor.</p>
+            <div role="status" aria-atomic="true">
+              <p class="bubble agent">Listo, anoté un bowl de salmón con arroz. ¿Quieres cambiar algo?</p>
+              <div class="ticket">
+                <div><span data-en="Order 01">Pedido 01</span><b id="order-state">En curso</b></div>
+                <strong id="order">1 × Bowl de salmón con arroz</strong>
+              </div>
+            </div>
+          </div>
+          <div class="chat-actions" hidden>
+            <button type="button" data-action="base">Cambiar a quinoa</button>
+            <button type="button" data-action="extra">Agregar aguacate</button>
+            <button type="button" data-action="transfer">Pasar al asesor</button>
+          </div>
+          <p class="legend" data-en="Local simulation. No orders or messages are sent.">Simulación local. No se envían mensajes ni pedidos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="metodo">
+      <p class="kicker" data-en="How we work">Cómo trabajamos</p>
+      <h2 data-en="From the first task to launch">De la primera tarea a la puesta en marcha</h2>
+      <ol class="steps">
+          <li>
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3 data-en="Walk through a real task">Recorremos una tarea real</h3>
+            <p data-en="I ask the person doing the work to show me a routine case and a difficult one. We time each step and note where they need help or have to redo something.">Le pido a quien hace el trabajo que me muestre un caso habitual y uno difícil. Medimos cuánto tarda cada paso y dónde necesita pedir ayuda o repetir una tarea.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3 data-en="Agree on the rules">Acordamos las reglas</h3>
+            <p data-en="We decide what starts the process, which information the system can access and who handles exceptions. If two sources show different opening hours, we agree which one takes priority and whom to notify.">Definimos qué inicia el proceso, qué información se puede consultar y quién decide ante una excepción. Si dos fuentes muestran horarios distintos, acordamos cuál tiene prioridad y a quién avisar.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3 data-en="Connect and test">Conecto y pruebo</h3>
+            <p data-en="I connect the tools and test with sample data. I repeat a message, remove a required field and simulate a lost connection. We check whether the workflow detects each issue and preserves unfinished work.">Conecto las herramientas y ensayo con datos ficticios. Repito un mensaje, retiro un campo obligatorio y simulo una conexión caída. Verificamos si el flujo detecta cada problema y conserva el trabajo pendiente.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">04</span>
+            <h3 data-en="Launch with oversight">Activamos con supervisión</h3>
+            <p data-en="We launch with a small group. Together we review the first cases, compare time and corrections against our baseline and practice pausing the automation before expanding it to the rest of the team.">Activamos el flujo con un grupo pequeño. Revisamos juntos los primeros casos, comparamos tiempos y correcciones con el punto de partida y practicamos cómo pausar la automatización antes de ampliar su uso.</p>
+          </li>
+      </ol>
+      <div class="metrics split">
+        <h3 data-en="What we track">Qué medimos</h3>
+        <dl>
+            <div><dt data-en="Time per task">Tiempo por tarea</dt><dd data-en="We time how long a person spends completing and reviewing each task before and after automation.">Medimos los minutos que dedica una persona a completar y revisar la tarea antes y después de automatizarla.</dd></div>
+            <div><dt data-en="Corrections">Correcciones</dt><dd data-en="We check how many records needed corrections and which detail or instruction caused each error.">Revisamos cuántos registros hubo que corregir y qué dato o instrucción causó el error.</dd></div>
+            <div><dt data-en="Handoffs to staff">Traspasos al equipo</dt><dd data-en="We check whether the agent stopped at the right time and whether the rep got the details needed to continue.">Comprobamos si el agente se detuvo cuando correspondía y si el asesor recibió la información necesaria para continuar.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="caso">
+      <div class="wrap split">
+        <div class="project">
+          <p class="kicker" data-en="AI agents · Restaurants">Agentes de IA · Restaurantes</p>
+          <h2 data-en="Asu Mare">Asu Mare</h2>
+          <p class="lead" data-en="At Asu Mare, customers can build a bowl and change their minds mid-conversation. I built a Botcake agent that keeps earlier selections and edits only what changes.">En Asu Mare, cada cliente puede armar su bowl y cambiar de opinión mientras conversa. Preparé un agente en Botcake que conserva las elecciones anteriores y modifica solo lo que cambia.</p>
+          <p class="lead" data-en="When the customer finishes choosing, a team member receives the updated order, address and payment method. They verify the extras and delivery fee before confirmation.">Cuando el cliente termina de elegir, el asesor recibe el pedido actualizado, la dirección y el medio de pago. Antes de confirmar, revisa los extras y el costo del domicilio.</p>
+          <a class="text-link" href="../portafolio-ia/#asu-mare"><span data-en="See the full project (ES)">Ver el proyecto completo</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+        </div>
+        <div class="case-art" aria-hidden="true">
+          <svg viewBox="0 0 720 480">
+            <defs>
+              <path id="asu-water" d="M-80 0q48-36 96 0t96 0t96 0t96 0t96 0t96 0t96 0t96 0t96 0t96 0" fill="none" stroke="currentColor" stroke-width="3.5"/>
+              <g id="asu-break">
+                <use href="#asu-water"/><use href="#asu-water" y="20"/><use href="#asu-water" y="40"/><use href="#asu-water" y="60"/>
+              </g>
+            </defs>
+            <rect width="720" height="480" fill="#2444e6"/>
+            <circle cx="616" cy="135" r="93" fill="#ffbc3d"/>
+            <path d="M520 132H713m-199 14h199m-200 14h199m-195 14h190" stroke="#2444e6" stroke-width="4"/>
+            <g class="case-tide" color="#7eafff">
+              <use href="#asu-break" y="190"/><use href="#asu-break" y="270"/><use href="#asu-break" y="350"/><use href="#asu-break" y="430"/>
+            </g>
+            <rect x="190" y="42" width="349" height="558" rx="49" fill="#112457"/>
+            <rect x="179" y="34" width="349" height="558" rx="49" fill="#0a1436"/>
+            <rect x="190" y="45" width="327" height="535" rx="39" fill="#cddff8"/>
+            <path d="M190 176V84q0-39 39-39h249q39 0 39 39v92Z" fill="#f8f7f2"/>
+            <rect x="309" y="57" width="89" height="20" rx="10" fill="#0a1436"/>
+            <circle cx="241" cy="124" r="28" fill="#2444e6"/>
+            <path d="M223 124q13-20 28 0l9-9v18l-9-9q-15 20-28 0" fill="#ffcf50"/>
+            <circle cx="232" cy="123" r="2.3" fill="#0a1436"/>
+            <text x="282" y="134" font-size="30" font-weight="720" letter-spacing="-1">Asu Mare</text>
+            <text x="498" y="130" text-anchor="end" font-size="16" font-weight="650" letter-spacing="1">DEMO</text>
+            <g font-size="25" font-weight="550" letter-spacing="-.6" fill="#091637">
+              <path d="M287 172H583q20 0 20 20v29l10 17H287q-20 0-20-20v-26q0-20 20-20" fill="#ffc948"/>
+              <text x="295" y="214" data-en="One salmon bowl, please">Un bowl de salmón, porfa</text>
+              <path d="M132 253h277q20 0 20 20v26q0 20-20 20H102l10-17v-29q0-20 20-20Z" fill="#fff"/>
+              <text x="137" y="295" data-en="Which base for you?">¿Qué base te gustaría?</text>
+              <path d="M274 334h336q20 0 20 20v29l10 17H274q-20 0-20-20v-26q0-20 20-20" fill="#ffc948"/>
+              <text x="279" y="376" data-en="Rice and extra avocado">Arroz y aguacate extra</text>
+              <g fill="none" stroke="#0736d6" stroke-width="3.4" stroke-linecap="round">
+                <path d="M557 365l6 6 13-13m-10 7 6 6 13-13"/>
+              </g>
+            </g>
+            <rect x="212" y="419" width="99" height="49" rx="24.5" fill="#fff"/>
+            <g fill="#2444e6" class="case-typing">
+              <circle cx="241" cy="444" r="6"/><circle cx="262" cy="444" r="6"/><circle cx="283" cy="444" r="6"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap split" id="faq">
+      <div>
+        <p class="kicker" data-en="Before we start">Antes de empezar</p>
+        <h2 data-en="Frequently asked questions">Preguntas frecuentes</h2>
+      </div>
+      <div class="answers">
+        <details name="faq">
+          <summary><span data-en="Do I need AI?">¿Necesito IA para empezar?</span></summary>
+          <div>
+            <p data-en="A simple rule can flag a missed deadline. An agent can help distinguish a warranty question from a new quote request. Before we agree on scope, I explain where AI would be useful.">Para avisar que venció un plazo basta una regla. Para distinguir si un mensaje pide una garantía o una nueva cotización, puede servir un agente. Te explico qué parte justifica usar IA antes de definir el alcance.</p>
+          </div>
+        </details>
+        <details name="faq">
+          <summary><span data-en="Can I keep my number?">¿Puedo conservar mi número?</span></summary>
+          <div>
+            <p data-en="I check whether your number and account qualify for WhatsApp Coexistence. Where available, it lets you keep using the WhatsApp Business app on your phone while connecting the API. If migration is necessary, we review the implications before switching.">Reviso si tu número y tu cuenta cumplen los requisitos de WhatsApp Coexistence. Cuando está disponible, puedes seguir usando WhatsApp Business en el celular y conectar la API. Si tu cuenta requiere migración, revisamos las implicaciones antes de moverla.</p>
+            <a class="text-link" href="../conecta-tu-api-de-whatsapp/"><span data-en="See connection options (ES)">Ver opciones de conexión</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          </div>
+        </details>
+        <details name="faq">
+          <summary><span data-en="Will my tools work?">¿Funciona con mis herramientas?</span></summary>
+          <div>
+            <p data-en="Before proposing an integration, I check the connectors, permissions and features included in your plan. If your system allows the agent to read information but restricts updates, we can prepare a draft for someone to enter manually.">Antes de proponer una integración reviso los conectores, permisos y funciones que admite tu plan. Si tu sistema permite consultar información pero impide modificarla, podemos preparar un borrador para que una persona lo registre.</p>
+          </div>
+        </details>
+        <details name="faq">
+          <summary><span data-en="What costs should I plan for?">¿Qué costos debo tener en cuenta?</span></summary>
+          <div>
+            <p data-en="We separate setup costs from usage costs. Depending on the project, these can include a monthly CRM subscription, WhatsApp fees and AI model usage. We review your message and task volumes to estimate them.">Separamos la implementación de los costos de uso. Según el proyecto, pueden sumarse la licencia mensual del CRM, las tarifas de WhatsApp y el consumo de los modelos de IA. Revisamos el volumen de conversaciones y tareas para estimarlos.</p>
+          </div>
+        </details>
+        <details name="faq">
+          <summary><span data-en="When do people step in?">¿Cuándo interviene mi equipo?</span></summary>
+          <div>
+            <p data-en="You decide what requires approval. If a customer asks for a special discount, for instance, I can set the agent to summarize the conversation, notify the right person and pause replies while the rep negotiates terms.">Tú decides qué requiere autorización. Ante una solicitud de descuento especial, por ejemplo, puedo configurar al agente para que resuma la conversación, avise al responsable y deje de responder mientras el asesor negocia las condiciones.</p>
+          </div>
+        </details>
+        <details name="faq">
+          <summary><span data-en="What should I bring?">¿Qué preparo para hablar contigo?</span></summary>
+          <div>
+            <p data-en="Bring an example with personal details removed, the names of the tools you use and an estimate of how often you repeat the task each week. We can then pick a starting point and agree on how to evaluate the trial.">Trae un ejemplo sin datos personales, los nombres de las herramientas que usas y una estimación de cuántas veces repites la tarea por semana. Con eso podemos elegir un primer proceso y definir cómo evaluar la prueba.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <p class="kicker" data-en="Free first meeting">Primera reunión sin costo</p>
+        <h2 data-en="What would you automate?">¿Qué quieres automatizar?</h2>
+        <p class="invite" data-en="Tell me about a task you repeat every week and the tools you use to do it.">Cuéntame una tarea que repites cada semana y qué herramientas usas para hacerla.</p>
+        <a class="pill" href="https://wa.me/573028289997?text=Hola%20Samuel%2C%20me%20interesan%20las%20Automatizaciones%20e%20IA.%20Quisiera%20contarte%20qu%C3%A9%20tarea%20repite%20mi%20equipo%20y%20evaluar%20c%C3%B3mo%20automatizarla." data-wa-en="Hi Samuel, I’m interested in Automation &amp; AI. I’d like to describe a task my team keeps repeating and see how to automate it." target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span data-en="Message me on WhatsApp">Escríbeme por WhatsApp</span>
+        </a>
+      </div>
+    </section>
+    <section class="wrap more">
+      <h2 data-en="Other services">Otros servicios</h2>
+        <a class="related" href="../escala/" data-local><span data-en="Scaling">Escala</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+        <a class="related" href="../crecimiento-marketing/" data-local><span data-en="Growth &amp; Marketing">Crecimiento &amp; Marketing</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+      <a class="text-link" href="../" data-local><span data-en="Back to home">Volver al inicio</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="../" data-local><img src="../assets/home/sa.svg" alt="" width="46" height="34">Samuel Acuña</a>
+    <span>© 2026 Samuel Acuña</span>
+    <a class="text-link" href="#top"><span data-en="Back to top">Volver arriba</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
+</body>
+</html>

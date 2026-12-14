@@ -128,44 +128,6 @@ const areas = [
   }
 ];
 
-const $ = selector => document.querySelector(selector);
-const translate = (es, en) => document.documentElement.lang === 'es' ? es : en;
-const nav = $('#menu');
-const toggle = $('.toggle');
-
-function setMenu(open) {
-  toggle.setAttribute('aria-expanded', open);
-  nav.classList.toggle('open', open);
-}
-toggle.addEventListener('click', () => {
-  setMenu(!nav.classList.contains('open'));
-  if (nav.classList.contains('open')) nav.querySelector('a').focus({ preventScroll: true });
-});
-document.addEventListener('click', event => {
-  if (!toggle.contains(event.target)) setMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
-    setMenu(false);
-    toggle.focus();
-  }
-});
-document.querySelector('header').addEventListener('focusout', event => {
-  if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
-});
-
-const links = Array.from(nav.querySelectorAll('a'));
-const sections = links.map(link => $(link.hash));
-function updateNavigation() {
-  const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .36);
-  links.forEach((link, i) => {
-    if (index === i) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-}
-addEventListener('scroll', updateNavigation, { passive: true });
-updateNavigation();
-
 let area = areas[0];
 let issue = area.issues[0];
 
@@ -210,10 +172,6 @@ function renderDiagnosis() {
 
 $('#savePlan').addEventListener('click', () => window.print());
 
-function whatsapp(message) {
-  return 'https://wa.me/573028289997?text=' + encodeURIComponent(message);
-}
-
 const cover = $('.cover');
 const pitch = $('.pitch');
 const buttons = [...document.querySelectorAll('.choices button')];
@@ -240,6 +198,7 @@ function showSlide(index) {
   cover.dataset.slide = index;
   buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
   const slide = slides[index];
+  $('#explore').href = services[index].querySelector('.service-page-link').href;
   $('.pitch .kicker').textContent = services[index].querySelector('summary span:last-child').textContent;
   pitch.querySelectorAll('h1 span').forEach((line, i) => { line.textContent = translate(...slide.title)[i]; });
   $('.intro').textContent = translate(...slide.copy);
@@ -254,6 +213,7 @@ buttons.forEach((button, i) => {
       $('#explore').click();
       return;
     }
+    history.replaceState({ ...history.state, service: i }, '');
     showSlide(i);
     services[i].open = true;
     cover.dispatchEvent(new CustomEvent('sculpture', { detail: i }));
@@ -264,9 +224,13 @@ buttons.forEach((button, i) => {
     if (pitch.getBoundingClientRect().top < $('header').offsetHeight - 8) cover.scrollIntoView();
   });
 });
-$('#explore').addEventListener('click', () => {
-  services[Number(cover.dataset.slide)].open = true;
-});
+// Restoring a page from history should also restore the chosen service and sculpture.
+const previousService = history.state?.service;
+if (services[previousService]) {
+  cover.dataset.slide = previousService;
+  services[previousService].open = true;
+}
+
 function openAnchor() {
   const panel = services.find(item => '#' + item.id === location.hash);
   if (panel) panel.open = true;
@@ -287,19 +251,9 @@ function showUnitCost(paid) {
 }
 rates.forEach(b => b.addEventListener('click', () => showUnitCost(Number(b.dataset.paid))));
 
-const spanishTitle = document.title;
-const localized = document.querySelectorAll('[data-en]');
-localized.forEach(el => { el.dataset.es = el.textContent; });
-const langButtons = document.querySelectorAll('[data-lang]');
-function setLanguage(lang) {
-  document.documentElement.lang = lang;
-  document.title = translate(spanishTitle, 'Samuel Acuña | Business scaling, marketing and AI automation');
-  langButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.lang === lang));
-  localized.forEach(el => { el.textContent = el.dataset[lang]; });
-  toggle.setAttribute('aria-label', translate('Menú', 'Menu'));
+initLanguage(() => {
   $('#xrayTabs').setAttribute('aria-label', translate('Áreas', 'Areas'));
   $('.choices').setAttribute('aria-label', translate('Servicios', 'Services'));
-  $('#pause').setAttribute('aria-label', translate('Pausar movimiento', 'Pause motion'));
   services.forEach(item => {
     const name = item.querySelector('summary span:last-child').textContent;
     item.querySelector('.inquiry').href = whatsapp(translate('Hola Samuel, me interesa tu servicio de ', 'Hi Samuel, I’m interested in ') + name + '.');
@@ -307,6 +261,4 @@ function setLanguage(lang) {
   showUnitCost(Number($('.rates [aria-pressed=true]').dataset.paid));
   showSlide(Number(cover.dataset.slide));
   renderDiagnosis();
-}
-langButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
-setLanguage('es');
+});
