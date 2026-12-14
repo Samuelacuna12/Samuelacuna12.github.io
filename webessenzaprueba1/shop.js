@@ -11,17 +11,20 @@ const closeIcon='<svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg>
 const collectionOrder=[2,35,41,30,9,22,17,44,...PERFUMES.map(p=>p.id)].filter((id,i,a)=>a.indexOf(id)===i);
 const ordered=collectionOrder.map(byId);
 const price=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n).replace(/\s/g,'');
-const prices=[0,0,179900,219000,279900];
+const prices=[0,0,235000,299900,369900];
+function matchBox(ids){
+ return ids.length===2 && boxes.find(g=>g.i!==10 && ((g.ids[0]===ids[0]&&g.ids[1]===ids[1])||(g.ids[1]===ids[0]&&g.ids[0]===ids[1])))
+}
 function quote(ids){
  const base=Math.max(...ids.map(id=>byId(id).price));
- return {base,amount:ids.length===1?base:prices[ids.length]+base-120000}
+ return {base,amount:ids.length===1?base:(matchBox(ids)?.amount??prices[ids.length])}
 }
 function quoteText(ids,qty=1){return price(quote(ids).amount*qty)+' COP'}
 function subtotal(lines){return price(lines.reduce((s,l)=>s+amountFor(l)*l.q,0))+' COP'}
-function packRate(n){return 'Desde '+price(prices[n])}
+function packRate(n){return price(prices[n])}
 function comboRate(ids=pick){
  const {amount,base}=quote(ids),save=ids.reduce((s,id)=>s+byId(id).price,0)-amount;
- return '<strong>Total</strong><span>'+quoteText(ids)+'</span>'+(ids.length>1?'<small>Ahorras '+price(save)+' frente a comprarlos por separado. El precio del combo depende de la fragancia de mayor valor ('+price(base)+').</small>':'')
+ return '<strong>Total</strong><span>'+quoteText(ids)+'</span>'+(ids.length>1?'<small>Ahorras '+price(save)+' frente a comprarlos por separado.</small>':'')
 }
 const edit={query:'',brand:'',family:'',order:'original'};
 let currentSlide=0,quantity=1,panelMode='',noticeTimer;
@@ -96,7 +99,7 @@ function recommendations(ids,mix,from){
 function offerPrice(ids){
  const n=ids.length,total=quote(ids).amount;
  const separate=ids.reduce((sum,id)=>sum+byId(id).price,0);
- return '<div class="es-totals"><div><span>'+(n===1?'Precio':'Total del combo')+'</span><strong>'+price(total)+' <small>COP</small></strong></div>'+(n===1?'':'<div class="es-saving"><s>'+price(separate)+'</s><b>Ahorras '+price(separate-total)+'</b></div>')+'</div>'+(n>1?'<small class="es-explain">El precio se calcula con la fragancia de mayor valor. Puedes repetir referencias.</small>':'')
+ return '<div class="es-totals"><div><span>'+(n===1?'Precio':'Total del combo')+'</span><strong>'+price(total)+' <small>COP</small></strong></div>'+(n===1?'':'<div class="es-saving"><s>'+price(separate)+'</s><b>Ahorras '+price(separate-total)+'</b></div>')+'</div>'+(n>1?'<small class="es-explain">Puedes repetir referencias.</small>':'')
 }
 function gallery(p){
  return '<div class="es-gallery"><button type="button" data-view="bottle" aria-label="Ver frasco" aria-pressed="true">'+img(p)+'</button><button type="button" data-view="scene" aria-label="Ver inspiración olfativa" aria-pressed="false"><img src="'+campaignPhoto(p)+'" alt="" loading="lazy"></button></div>'
@@ -153,7 +156,7 @@ function comboPage(n){return crumbs([['Combos','#combos'],[comboTitles[n],'']])+
 
 function comboStory(n){
  const copy={2:['Dos momentos, un dúo.','Combina una fragancia fresca para el día con una cálida para la noche.'],3:['Cambia de aroma con tus planes.','Elige un perfume para el trabajo, otro para el fin de semana y uno para salir.'],4:['Una colección para compartir.','Elige cuatro favoritos para ti o para regalar. Puedes repetir cualquier referencia.']}[n];
- return '<section class="es-benefits"><p class="eyebrow">Essenza · '+n+' fragancias</p><h2>'+copy[0]+'</h2><p>'+copy[1]+'</p><a class="textlink" href="#coleccion">Explorar los 50 perfumes</a></section><section class="faq"><div><p class="eyebrow">Tu selección</p><h2>Antes de pedir</h2></div><div><details open><summary>¿Cómo se calcula el precio?</summary><p>El combo parte de '+price(prices[n])+'. Solo se suma la diferencia entre el perfume de mayor valor y $120.000. El total se actualiza al elegir.</p></details><details><summary>¿Puedo repetir fragancias?</summary><p>Sí. Puedes elegir la misma referencia en varios campos. Verifica cada nombre en el carrito.</p></details><details><summary>¿Cuánto cuesta el envío?</summary><p>Envío gratis en Colombia. Paga al recibir.</p></details></div></section>'
+ return '<section class="es-benefits"><p class="eyebrow">Essenza · '+n+' fragancias</p><h2>'+copy[0]+'</h2><p>'+copy[1]+'</p><a class="textlink" href="#coleccion">Explorar los 50 perfumes</a></section><section class="faq"><div><p class="eyebrow">Tu selección</p><h2>Antes de pedir</h2></div><div><details open><summary>¿Cómo se calcula el precio?</summary><p>El combo libre cuesta '+price(prices[n])+'. Las parejas fijas de Navidad tienen su precio especial. El total se actualiza al elegir.</p></details><details><summary>¿Puedo repetir fragancias?</summary><p>Sí. Puedes elegir la misma referencia en varios campos. Verifica cada nombre en el carrito.</p></details><details><summary>¿Cuánto cuesta el envío?</summary><p>Envío gratis en Colombia. Paga al recibir.</p></details></div></section>'
 }
 function openPanel(mode,title,body){const panel=el('panel');panelMode=mode;el('panelContent').innerHTML='<div class="panelhead"><h2 id="panelTitle">'+title+'</h2><button class="close" data-close aria-label="Cerrar">'+closeIcon+'</button></div>'+body;if(!panel.open)panel.showModal();document.body.style.overflow='hidden'}
 function bagMessage(){return 'Hola, Essenza. Quisiera confirmar precio y disponibilidad de esta selección:\n\n'+bag.map(l=>l.q+' × '+(l.ids.length>1?packLabel(l.ids.length)+' · ':'')+l.ids.map(id=>byId(id).brand+' '+byId(id).name).join(' + ')+' · '+(price(amountFor(l)*l.q)+' COP')+'').join('\n')}
@@ -229,11 +232,34 @@ document.addEventListener('change',e=>{
  giftIds[Number(which)]=Number(e.target.value);el('giftHero').innerHTML=giftPics(giftIds,true);el('giftPrice').innerHTML=giftAction();el('giftProfiles').innerHTML=giftDetails()
 });
 
+// Old public Essenza links now open the matching Shopify page. Local previews stay standalone.
+function storefrontPath(route){
+ const [type,key]=route.split('/');
+ const bundles={2:'combo-duo',3:'combo-trio',4:'combo-cuarteto'};
+ if(type==='perfume'&&PERFUMES.some(p=>p.key===key))return '/products/'+key;
+ if((type==='combo'||type==='duos')&&['2','3','4'].includes(key))return '/products/'+bundles[key];
+ if(type==='navidad'&&boxes.some(g=>g.key===key))return '/products/navidad-'+key;
+ if(type==='coleccion')return '/collections/all'+(['mujer','hombre','unisex'].includes(key)?'#coleccion/'+key:'');
+ if(type==='combos'||type==='navidad')return '/#'+type;
+ if(type==='inicio')return '/';
+ return null;
+}
+function openShopify(){
+ if(!['yosoysamuelacuna.com','www.yosoysamuelacuna.com','samuelacuna12.github.io'].includes(location.hostname)||!location.pathname.startsWith('/webessenzaprueba1/'))return false;
+ const path=storefrontPath(location.hash.slice(1))||storefrontPath(SHOP.initial);
+ if(!path)return false;
+ const target=new URL(path,'https://perfumesessenza.com');
+ for(const [k,v] of new URLSearchParams(location.search)){
+  if(/^(utm_[a-z_]+|gclid|fbclid|ttclid)$/i.test(k))target.searchParams.set(k,v);
+ }
+ location.replace(target.href);
+ return true;
+}
 function routeParts(){return (location.hash.slice(1)||SHOP.initial||'inicio').split('/')}
 function currentGroup(){const parts=routeParts();return parts[0]==='coleccion'?({mujer:'Mujer',hombre:'Hombre',unisex:'Unisex'}[parts[1]]||''):''}
 function resetFilters(){Object.assign(edit,{query:'',brand:'',family:'',order:'original'})}
 let lastRoute='';
-function render(){const [page,key]=routeParts(),path=location.hash||'#inicio';if(el('panel').open)el('panel').close();if(path!==lastRoute)resetFilters();lastRoute=path;let title='Perfumería multimarca',html='';const active=page==='coleccion'?('#coleccion'+(currentGroup()?'/'+key:'')):(['combos','combo','duos'].includes(page)?'#combos':page==='perfume'?'#coleccion':'#inicio');if(page==='navidad'){const g=boxBy(key);title=g?g.name:'Navidad con aroma';html=g?giftPage(g):holidayIndex()}else if(page==='coleccion'){title=currentGroup()?'Perfumes '+currentGroup():'Colección de perfumes';html=catalog(currentGroup())}else if(page==='combos'){title='Combos de 2, 3 y 4 perfumes';html=comboIndex()+holidayIndex().replaceAll('h1>','h2>')}else if(page==='combo'||page==='duos'){const n=[2,3,4].includes(Number(key))?Number(key):2;pick=pendingPick?.length===n?[...pendingPick]:[...comboDefaults[n]];pendingPick=null;title=comboTitles[n]+' · '+n+' perfumes';html=comboPage(n)+comboStory(n)}else if(page==='perfume'){const p=PERFUMES.find(x=>x.key===key);quantity=1;if(p){title=p.name+' · '+p.brand;html=detail(p)}else html='<div class="empty"><h1>Perfume sin encontrar</h1><a class="textlink" href="#coleccion">Volver a la colección</a></div>'}else html=christmasIntro()+home();el('contenido').innerHTML=html;if(page==='coleccion')refreshCatalog(currentGroup());document.title=title+' | Essenza';document.body.classList.toggle('on-product',page==='perfume');document.querySelectorAll('.nav a').forEach(a=>{if(a.getAttribute('href')===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function render(){if(openShopify())return;const [page,key]=routeParts(),path=location.hash||'#inicio';if(el('panel').open)el('panel').close();if(path!==lastRoute)resetFilters();lastRoute=path;let title='Perfumería multimarca',html='';const active=page==='coleccion'?('#coleccion'+(currentGroup()?'/'+key:'')):(['combos','combo','duos'].includes(page)?'#combos':page==='perfume'?'#coleccion':'#inicio');if(page==='navidad'){const g=boxBy(key);title=g?g.name:'Navidad con aroma';html=g?giftPage(g):holidayIndex()}else if(page==='coleccion'){title=currentGroup()?'Perfumes '+currentGroup():'Colección de perfumes';html=catalog(currentGroup())}else if(page==='combos'){title='Combos de 2, 3 y 4 perfumes';html=comboIndex()+holidayIndex().replaceAll('h1>','h2>')}else if(page==='combo'||page==='duos'){const n=[2,3,4].includes(Number(key))?Number(key):2;pick=pendingPick?.length===n?[...pendingPick]:[...comboDefaults[n]];pendingPick=null;title=comboTitles[n]+' · '+n+' perfumes';html=comboPage(n)+comboStory(n)}else if(page==='perfume'){const p=PERFUMES.find(x=>x.key===key);quantity=1;if(p){title=p.name+' · '+p.brand;html=detail(p)}else html='<div class="empty"><h1>Perfume sin encontrar</h1><a class="textlink" href="#coleccion">Volver a la colección</a></div>'}else html=christmasIntro()+home();el('contenido').innerHTML=html;if(page==='coleccion')refreshCatalog(currentGroup());document.title=title+' | Essenza';document.body.classList.toggle('on-product',page==='perfume');document.querySelectorAll('.nav a').forEach(a=>{if(a.getAttribute('href')===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const fragment=b.getAttribute('href');if(b.tagName==='A'&&SHOP.pages&&fragment?.startsWith('#')&&fragment!=='#contenido'&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();location.hash=fragment;}const d=b.dataset;if(b.id==='bagToggle')openBag();else if(b.id==='searchToggle')openSearch();else if('close'in d)el('panel').close();else if('slide'in d){currentSlide=Number(d.slide);el('heroSlot').innerHTML=hero();el('heroSlot').querySelector('[data-slide="'+currentSlide+'"]').focus({preventScroll:true})}else if('reset'in d){resetFilters();render()}else if('qty'in d){quantity=Math.max(1,Math.min(99,quantity+Number(d.qty)));el('detailQty').textContent=quantity}else if('offersize'in d)selectProductSize(Number(d.offersize));else if('add'in d)add([...productPick],1);else if('addcombo'in d)add(pick,1);else if('cod'in d)checkout([{ids:[...productPick],q:1}]);else if('combocod'in d)checkout([{ids:pick,q:1}]);else if('bagcod'in d)checkout(bag);else if('copyorder'in d)copyRequest();else if('editorder'in d)checkout(checkoutLines,lastCustomer);else if('pair'in d){pendingPick=d.pair.split(',').map(Number);location.hash='#combo/2'}else if('startcombo'in d){const id=Number(d.startcombo);pendingPick=[id,related(byId(id))[0].id];location.hash='#combo/2'}else if('remove'in d){bag.splice(Number(d.remove),1);bagUpdate();openBag()}else if('line'in d){const line=bag[Number(d.line)];line.q=Math.min(99,line.q+Number(d.delta));if(line.q<=0)bag.splice(Number(d.line),1);bagUpdate();openBag()}else if('copy'in d)copyBag()});
 document.addEventListener('input',e=>{if(e.target.id==='filterQuery'){edit.query=e.target.value;refreshCatalog(currentGroup())}else if(e.target.id==='quickQuery')searchResults(e.target.value)});
 document.addEventListener('change',e=>{const k={filterBrand:'brand',filterFamily:'family',filterOrder:'order'}[e.target.id];if(k){edit[k]=e.target.value;refreshCatalog(currentGroup())}else if(e.target.dataset.offerindex!==undefined){productPick[Number(e.target.dataset.offerindex)]=Number(e.target.value);const idx=e.target.dataset.offerindex;refreshOffers(PERFUMES.find(x=>x.key===routeParts()[1]));el('productOffer').querySelector('[data-offerindex="'+idx+'"]')?.focus({preventScroll:true})}else if(e.target.dataset.mix!==undefined){pick[Number(e.target.dataset.mix)]=Number(e.target.value);el('mixshots').innerHTML=comboGallery();el('mixTotal').innerHTML=offerPrice(pick);el('mixOptions').innerHTML=recommendations(pick,true)}});
