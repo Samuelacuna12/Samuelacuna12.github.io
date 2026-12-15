@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f2">
+<title data-en="Escala for service businesses | Samuel Acuña">Escala para empresas de servicios | Samuel Acuña</title>
+<meta name="description" content="12 meses de implementación con Samuel Acuña. Gestionamos tu pauta y contenido, implementamos agentes de IA y entrenamos a tu equipo para hacer crecer tu empresa de servicios.">
+<link rel="canonical" href="https://yosoysamuelacuna.com/escala/servicios/">
+<meta property="og:url" content="https://yosoysamuelacuna.com/escala/servicios/">
+<meta property="og:title" content="Escala para empresas de servicios | Samuel Acuña">
+<meta property="og:description" content="Un año para convertir más consultas en ventas y ampliar tu capacidad de atención. Conoce el plan y simula tus metas.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yosoysamuelacuna.com/assets/home/surface-0.webp">
+<link rel="icon" href="/assets/home/sa.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/consulting-v2.css?v=6">
+<link rel="stylesheet" href="/assets/home/services.css">
+<style>/* Escala · Servicios */
+:root{--lift:#b53206;--bright:#ff713f;--slate:#21211f}
+body{--tint:#f3ece3}
+body,button,input{font-family:'DM Sans',Arial,sans-serif}
+main,section,article,div,.stage>*{min-width:0}
+p{text-wrap:pretty}
+header{z-index:10}
+.bar nav{gap:clamp(17px,2.1vw,34px)}
+.skip{position:fixed;top:8px;left:8px;transform:translateY(-180%);background:white;padding:12px;z-index:30}
+.skip:focus{transform:none}
+.cover[data-slide] h1{font-size:min(6.9vw,113px);line-height:.94;letter-spacing:-.069em;margin-bottom:.33em}
+.cover[data-slide] h1 span{display:block}
+.pitch .intro{max-width:29em}
+.pitch .actions{gap:20px 30px}
+.facts{grid-template-columns:1fr 1.18fr 1.08fr}
+.facts dd{font-weight:590}
+.facts a:hover{text-decoration:underline;text-underline-offset:5px}
+.facts dd del{font-weight:450;font-size:.58em;letter-spacing:-.025em;vertical-align:middle;color:var(--muted);margin-left:.5rem;white-space:nowrap}
+.facts dt{font-size:clamp(11px,.89vw,14px)}
+.facts .openings{color:var(--lift)}
+.section-title{max-width:15.5em}
+.intro-line{max-width:42em}
+.top-rule{border-top:1px solid var(--line)}
+.pinned{position:sticky;top:calc(var(--header) + 38px)}
+.work .kicker::before{background:var(--bright)}
+#sectores h2{font-size:clamp(46px,4.55vw,76px);max-width:16em}
+.switcher{display:flex;border-bottom:1px solid var(--line);align-items:stretch;gap:clamp(18px,3.1vw,54px);margin:2.5em 0 3em}
+.switcher button{position:relative;font-size:clamp(16px,1.29vw,22px);font-weight:565;letter-spacing:-.023em;text-align:left;color:var(--muted);padding-block:14px}
+.switcher button:after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--orange);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.switcher button[aria-pressed=true],.switcher button:hover{color:var(--ink)}
+.switcher button[aria-pressed=true]:after{transform:scaleX(1)}
+.example{align-items:center;gap:7%}
+.example h3{font-size:clamp(34px,3.05vw,54px);line-height:1.06;max-width:15em}
+.explain p,.plain{font-size:clamp(17px,1.22vw,21px);color:var(--muted);line-height:1.52;letter-spacing:-.014em;margin-top:1em;max-width:38em}
+.explain .measure{border-top:1px solid var(--line);padding-top:1em;margin-top:1.4em}
+.measure b{display:block;color:var(--ink);font-weight:640;margin-bottom:.22em}
+.convo{background:#191917;color:var(--paper);padding:clamp(25px,3.15vw,55px);border-radius:16px}
+.convo .caption{color:#e0dfd7;margin-bottom:1.8em;display:flex;align-items:center;gap:10px}
+.convo .caption:before{content:'';width:.65em;height:.65em;background:var(--bright);border-radius:50%}
+.convo .bubble{margin-top:14px;line-height:1.44;font-size:clamp(15px,1.16vw,19px);max-width:91%}
+.convo .customer{background:#ff814d;color:var(--ink)}
+.convo .agent{background:#333330}
+.convo .chat-actions{margin-top:22px}
+.chat-actions button,.restore{font-size:15px;font-weight:550;border-radius:99px;border:1px solid #777770;min-height:44px;padding:10px 18px;line-height:1.3}
+.chat-actions button:hover,.restore:hover{border-color:white}
+.convo .chat-actions button:last-child{background:transparent;color:var(--paper)}
+.convo .chat-actions button:first-child{background:var(--paper);color:var(--ink)}
+.outcome{border-top:1px solid #56564e;padding-top:16px;margin-block:20px 12px;color:#dadad3}
+.outcome b{color:var(--bright);font-weight:560}
+.scope-note{margin:18px 0 0;font-size:16px;letter-spacing:-.01em;line-height:1.5;background:#eeeae3;padding:14px 17px}
+.scope-note strong{display:block;margin-bottom:.2em;font-weight:620}
+#incluye details p{color:#454541}
+#incluye .lead{max-width:24em}
+#incluye .text-link{font-size:16px}
+#incluye .number{min-width:1.4em}
+#incluye .more-text{margin-top:24px}
+#metas{background:var(--ink);color:var(--paper)}
+#metas .split{align-items:center;gap:7%}
+#metas .lead{max-width:29em}
+#metas .lead+.lead{margin-top:16px}
+#metas .big{color:var(--bright);font-weight:580}
+.simulator{background:var(--slate);border-radius:15px;padding:clamp(25px,3vw,48px);border:1px solid #444440}
+.simulator .top,.range-head,.resultrow,.cardtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.simulator .top{margin-bottom:1.4em}
+.simulator .top h3{font-size:clamp(24px,1.95vw,33px);line-height:1.1}
+.simulator button{font-size:15px;line-height:1.3;color:#dddcd4;font-weight:540;min-height:42px;text-align:center;border-radius:50px;border:1px solid #65655e;padding:8px 15px}
+.simulator button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.simulator button:hover{border-color:var(--bright)}
+.currencies,.mults{display:flex;gap:8px}
+.currencies button{padding:7px 12px;font-size:14px}
+.simulator label{display:block;font-size:15px;color:#d1d0c8;line-height:1.35;margin-bottom:16px}
+.simulator input{display:block;width:100%;color:var(--paper);caret-color:var(--bright);font:530 clamp(20px,1.6vw,28px)/1.2 "DM Sans",Arial,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums;background:none;border:0;border-radius:0;border-bottom:1px solid #6b6b66;margin-top:3px;padding:5px 0 10px}
+.simulator input:focus{border-color:var(--bright)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.mults{margin:8px 0 22px}
+.mults button{flex:1;padding-inline:.4em;font-size:17px}
+.range-head{font-size:15px;color:#d1d0c8}
+.simulator .results{border-top:1px solid #5b5b52;padding-top:20px}
+.simulator .results small{font-size:14px;color:#d1d0c8}
+.simulator output{display:block;color:var(--bright);font-size:clamp(30px,3.32vw,55px);line-height:1.18;font-weight:585;letter-spacing:-.06em;margin:6px 0 15px;overflow-wrap:anywhere}
+.resum{line-height:1.48;color:var(--paper)}
+.simulator .clear{padding:0;border:0;font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--paper)}
+.simulator .comment{font-size:13px;color:#c4c4bb;margin-top:14px;line-height:1.5}
+.simulator .capacity-track{position:relative;width:100%;height:8px;border-radius:8px;background:#575750;overflow:hidden;margin:1em 0}
+#capacity-fill{display:block;height:100%;background:var(--bright);width:0;transition:width .3s}
+#capacity-copy{color:#dddcd5;font-size:15px}
+#year .intro-line{max-width:40em}
+.quarters{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5.5vw,82px) 7%;margin-top:clamp(42px,5vw,80px)}
+.quarter{padding-top:22px;border-top:1.5px solid var(--ink)}
+.quarter .caption{color:var(--lift);margin:0 0 16px}
+.quarter h3{margin-bottom:23px;line-height:1.1}
+.quarter dl>div{display:grid;grid-template-columns:4.2em 1fr;gap:10px;padding-block:16px;border-top:1px solid var(--line)}
+.quarter dt{color:var(--muted);font-size:15px;line-height:1.85}
+.quarter dd{font-size:clamp(16px,1.15vw,19px);font-weight:410;letter-spacing:-.013em;color:var(--muted);line-height:1.5}
+.quarter b{display:block;font-size:1.12em;letter-spacing:-.027em;color:var(--ink);font-weight:610;margin-bottom:3px}
+.ops{background:var(--tint)}
+.ops .lead{max-width:34em}
+.ops .steps{grid-template-columns:repeat(3,1fr)}
+.ops .steps p{color:#454540}
+.ops .steps li{border-color:#c4b1a2}
+.ops h2{max-width:14em}
+.works-head{margin-bottom:3em}
+.works-head h2{max-width:15em}
+.case-list{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.case-list a{display:block}
+.case-list figure{margin:0;overflow:hidden;border-radius:10px;background:#e7e6df;aspect-ratio:1.65}
+.case-list img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s ease}
+.case-list a:hover img{transform:scale(1.035)}
+.case-list .caption{margin-top:24px;color:var(--muted)}
+.case-list h3{display:flex;align-items:center;justify-content:space-between}
+.case-list .icon{color:var(--orange);width:.82em}
+.case-list .plain{margin-top:12px}
+.about .split{align-items:center;grid-template-columns:.82fr 1fr}
+.about h2{max-width:10em}
+.about .profile{max-width:570px;margin:0}
+.about .profile img{aspect-ratio:1;object-fit:cover;border-radius:10px}
+.about .caption{font-size:13px;color:#c7c7bf;margin-top:14px;text-transform:none;letter-spacing:0}
+.about .text-link{color:white}
+#inversion .split{align-items:center}
+#inversion h2{max-width:11em}
+#inversion .lead+.lead{margin-top:1em}
+.cost{background:var(--ink);color:var(--paper);padding:clamp(28px,3.3vw,55px);border-radius:16px}
+.cost .caption{margin-bottom:1.4rem;color:var(--bright)}
+.was{color:#d1d0c7;display:flex;justify-content:space-between;gap:12px;padding-bottom:1rem;border-bottom:1px solid #4c4c46;font-size:clamp(16px,1.18vw,20px)}
+.now{font-size:clamp(50px,5.5vw,92px);line-height:1.05;letter-spacing:-.067em;font-weight:610;margin:24px 0 12px}
+.cost .rate{font-size:18px;color:#ddddd6}
+.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:34px 0 12px}
+.seats i{height:10px;background:#5c5c56;border-radius:3px}
+.seats i.free{background:var(--bright)}
+.cost strong{color:var(--bright);font-weight:590}
+.cost .pill{background:var(--paper);color:var(--ink);margin-top:28px;padding:15px 22px;line-height:1.3}
+.cost .pill:hover{background:#ffd8be}
+.cost p>span{font-size:inherit}
+.about .kicker:before,.work .kicker:before{background:var(--bright)}
+.contact h2{max-width:11em}
+.contact .invite{max-width:38em}
+footer{gap:12px}
+:where(.convo,.work,.cost,.about) :focus-visible{outline-color:#fff}
+@media(max-width:1100px){
+.bar nav{gap:15px}#metas .split,.example{gap:4%}.pitch .actions{gap:16px}
+}
+@media(max-width:960px){
+.pinned{position:static}.bar nav{gap:0}.example,#metas .split,.about .split{grid-template-columns:1fr;gap:35px}
+.example h3,.explain p,.lead,#incluye .lead,#metas .lead{max-width:none}
+.convo,.simulator,.cost{max-width:680px;width:100%}
+.about .profile{max-width:420px}
+.switcher{flex-wrap:wrap;gap:0 22px;margin:24px 0 30px}
+.ops .steps{grid-template-columns:1fr 1fr;row-gap:30px}
+.quarters{gap:35px 5%}
+.quarter dl>div{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:760px){
+.cover[data-slide] h1{font-size:clamp(44px,13.35vw,87px);line-height:.95}
+.pitch .intro{max-width:33em}
+.pitch .actions{gap:11px 22px}
+.exhibit{height:min(76vw,380px)}
+.facts{grid-template-columns:1fr 1.32fr 1fr}
+.facts dd{font-size:clamp(15px,3.85vw,22px)}
+.facts dd del{display:block;margin:4px 0 0;font-size:13px}
+.facts dt{font-size:10px;letter-spacing:.045em}
+#sectores h2{font-size:clamp(38px,9.8vw,58px)}
+.switcher{gap:5px 16px;border-bottom:0;margin:19px 0 27px}
+.switcher button{font-size:15px;padding-block:11px}
+.explain h3{font-size:30px}
+.quarters,.case-list,.ops .steps{grid-template-columns:1fr;gap:37px}
+.quarter dl>div{grid-template-columns:3.65em 1fr;gap:8px}
+.cost .now{font-size:clamp(44px,11.8vw,70px)}.cost .rate{font-size:16px}
+#inversion h2,.about h2{max-width:none}
+.case-list .caption{margin-top:18px}.case-list h3{font-size:30px}
+.about .profile{max-width:100%}
+.contact h2{font-size:clamp(44px,11vw,76px)}
+#faq h2{font-size:clamp(39px,9.8vw,56px)}
+}
+@media(max-width:540px){
+.kicker{font-size:10.5px;letter-spacing:.07em}
+.simulator,.convo,.cost{padding:23px 19px}
+.simulator label{font-size:14px}.simulator .top h3{font-size:21px}
+.simulator .currencies button{padding-inline:9px}
+.simulator .mults button{font-size:15px}
+.simulator .top{flex-wrap:wrap}
+#metas .lead,.intro-line,.explain p{font-size:16px}
+.seats{gap:4px}
+h2{font-size:clamp(37px,10.6vw,52px)}
+.steps li{padding-right:0}
+.quarter dt{font-size:14px}
+.cost .pill{font-size:15px}
+.scope-note{font-size:15px}
+#incluye details>div{padding-left:0}
+}
+@media(max-width:370px){
+.bar .brand{font-size:16px;gap:4px}.bar .tools{gap:9px}
+.facts dd{font-size:14px}.facts dt{font-size:9.5px}
+.pitch .actions{gap:11px}.pitch .actions a{font-size:12.5px}
+.now{font-size:43px}.currencies{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){.case-list a:hover img{transform:none}}
+@media print{
+body{font-size:11pt}.section{padding:25pt 0}.pinned{position:static}
+#metas,.about,.cost,.convo,.simulator,.contact{color:#151515;background:white}
+:where(.about,.convo,.simulator,.cost,#metas) *{color:#151515!important}
+.switcher,.chat-actions,.restore,.cost .pill,.simulator .clear{display:none}
+.case-list,.quarters{display:block}.quarter,.case-list a,.cost,.convo,.simulator{break-inside:avoid;margin-block:15px}
+h1,h2,h3{break-after:avoid}h2{font-size:31pt}.about .profile{max-width:160pt}.facts dd{font-size:16pt}
+}
+.switcher{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 2.25vw;border:0;margin-block:2.1em 3.2em}
+.switcher button{border-bottom:1px solid var(--line);padding-right:16px;min-height:52px;line-height:1.25}
+.switcher button[aria-pressed=true]{font-weight:670}
+.switcher button[aria-pressed=true]:before{content:'';display:inline-block;width:.47em;height:.47em;border-radius:50%;background:var(--orange);vertical-align:.14em;margin-right:.55em}
+@media(max-width:760px){.switcher{grid-template-columns:1fr 1fr;gap:0 3.5vw;margin:1.4em 0 2.2em}.switcher button{padding-right:0;font-size:clamp(14px,3.85vw,17px);min-height:49px}}
+@media(max-width:380px){.switcher button{font-size:14px}}
+
+@media(min-width:961px){.switcher{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 1.6vw}.switcher button{padding-right:0;font-size:clamp(15px,1.25vw,21px)}}
+@media(min-width:761px) and (max-width:960px){.switcher{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.directory{margin-top:calc(.86 * var(--gutter));padding-top:calc(.63 * var(--gutter));border-top:1px solid var(--line)}
+.directory .dirhead{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:end;margin-bottom:2em}
+.directory h3{font-size:clamp(35px,3.5vw,64px);line-height:1.06;max-width:16em}
+.dirhead .plain{max-width:40em;font-size:clamp(16px,1.15vw,19px)}
+.directory label{font-size:15px;font-weight:550}
+.directory input{display:block;width:100%;background:white;color:var(--ink);padding:14px 16px;font:inherit;font-size:16px;border:1px solid #989891;border-radius:6px;margin-top:8px}
+.directory input::placeholder{color:#656562}
+.directory table{border-collapse:collapse;width:100%;text-align:left}
+.directory tbody tr{border-bottom:1px solid var(--line)}
+.directory table th,.directory table td{padding:21px 4% 21px 0;vertical-align:top;line-height:1.45;text-wrap:pretty}
+.directory table td:last-child,.directory table th:last-child{padding-right:0}
+.directory table td{color:#454541;letter-spacing:-.012em;font-size:clamp(16px,1.17vw,19px)}
+.directory table thead{border-block:1px solid var(--ink)}
+.directory table thead th{font-size:14px;color:#4d4d49;font-weight:570;padding-block:14px}
+.directory table tbody th{width:24%;font-size:clamp(19px,1.55vw,26px);letter-spacing:-.035em;font-weight:610;line-height:1.18}
+.directory tbody td:nth-child(2){width:38%}
+.dirfoot{margin-top:24px;display:flex;align-items:center;flex-wrap:wrap;gap:18px 36px}
+.dirfoot button{min-height:46px}
+.dirfoot .text-link{margin:0;font-size:16px}
+#dir-count{display:block;font-size:14px;color:var(--muted);margin-top:7px}
+#empty-dir{padding:1.4em 0}
+@media(max-width:760px){
+.directory .dirhead{grid-template-columns:1fr;gap:22px;margin-bottom:16px}
+.directory table,.directory tbody,.directory tbody tr,.directory table tbody th,.directory table tbody td{display:block;width:100%!important}
+.directory table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.directory table tbody th,.directory table tbody td{padding:0}
+.directory table tbody tr{padding:18px 0}
+.directory table tbody td{margin-top:.6em}
+.directory table tbody td:last-child{color:var(--ink)}
+.directory tbody td:last-child:before{display:block;font-size:13px;font-weight:630;color:var(--lift);content:'Sistema que implementaríamos';margin-bottom:3px}
+html[lang=en] .directory tbody td:last-child:before{content:'Suggested system'}
+.dirfoot{gap:10px 25px}
+}
+@media print{.dirhead label,.dirfoot,#dir-count{display:none}.directory tbody tr[hidden]{display:table-row!important}.directory tr{break-inside:avoid}}
+
+#directorio{scroll-margin-top:10px}.directory tbody tr{scroll-margin-top:24px}.directory tbody tr[hidden]{display:none!important} @media print{.directory table tbody tr[hidden]{display:table-row!important}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Escala para empresas de servicios","url":"https://yosoysamuelacuna.com/escala/servicios/","provider":{"@type":"Person","name":"Samuel Acuña","url":"https://yosoysamuelacuna.com/"},"description":"Programa anual de implementación empresarial y formación en inteligencia artificial para empresas de servicios."}</script>
+<script src="/assets/home/navigation.js" defer></script>
+<script src="/assets/home/kinetic.js?v=2" defer></script>
+</head><body id="top" data-service="escala">
+<a class="skip" href="#main"><span data-en="Skip to content">Ir al contenido</span></a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path d="M4 17.3a9.5 9.5 0 1 1 3.2 3L2 21.8Z"/>
+      <path fill="currentColor" stroke="none" d="M8.4 6.5c.5 0 .7 0 .9.4l1.1 2.5c.2.4-.3 1-.9 1.7.6 1.5 2 2.7 3.5 3.3l1.2-1.4c.2-.2.5-.2.8-.1l2.3 1.1c.4.2.3.5.3.9-.1 1.3-1.6 2.3-2.9 2.2-3.2-.2-7.9-4.1-8.1-7.7-.1-1.4.8-2.9 1.8-2.9Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+  </svg>
+
+  
+<header><div class="wrap bar">
+<a href="/" data-local class="brand"><img src="/assets/home/sa.svg" width="46" height="34" alt="">Samuel Acuña</a>
+<nav id="menu">
+<a href="#sectores"><span data-en="Industries">Sectores</span></a>
+<a href="#incluye"><span data-en="Scope">Qué incluye</span></a>
+<a href="#metas"><span data-en="Calculator">Simulador</span></a>
+<a href="#year"><span data-en="Yearly plan">Plan anual</span></a>
+<a href="#inversion"><span data-en="Pricing">Inversión</span></a>
+<a href="#faq"><span data-en="FAQ">Preguntas</span></a>
+</nav>
+<div class="tools">
+<div class="lang"><button data-lang="es" aria-label="ES · Español" lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button data-lang="en" aria-label="EN · English" lang="en" aria-pressed="false">EN</button></div>
+<a class="pill inquiry" href="https://wa.me/573028289997?text=Hola%20Samuel%2C%20me%20interesa%20Escala%20para%20empresas%20de%20servicios.%20Quiero%20revisar%20el%20plan%20de%2012%20meses%20y%20saber%20si%20todav%C3%ADa%20hay%20cupos%20de%20USD%205.000." data-intent="" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span data-en="Let’s talk">Hablemos</span></a>
+<button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menú"></button>
+</div></div></header>
+<main id="main">
+<section class="cover wrap" data-slide="0">
+<div class="stage">
+<div class="pitch">
+<p class="kicker" data-en="Annual implementation program">Programa anual de implementación</p>
+<h1><span data-en="Escala for">Escala para</span> <span data-en="service">empresas de</span> <span><span style="display:inline" data-en="businesses">servicios</span><i>.</i></span></h1>
+<p class="intro" data-en="For 12 months my team and I work with you to turn more inquiries into sales. We manage your ads, create content and implement AI agents while training your team to use them.">Durante 12 meses, mi equipo y yo trabajamos contigo para convertir más consultas en ventas. Manejamos tu pauta, creamos contenido e implementamos agentes de IA mientras enseñamos a tu equipo a usarlos.</p>
+<div class="actions"><a href="#year" class="pill"><span data-en="See the yearly plan">Ver el plan anual</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a><a href="#metas" class="text-link"><span data-en="Model my target">Simular mi meta</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="exhibit">
+          <div class="model">
+            <img src="/assets/home/surface-0.webp" width="1000" height="1000" alt="" fetchpriority="high">
+            <canvas id="kinetic" aria-hidden="true"></canvas>
+          </div>
+          <div class="drag" hidden>
+            <svg viewBox="0 0 34 20" class="icon" aria-hidden="true"><path d="m6 6-4 4 4 4m22-8 4 4-4 4"/><ellipse cx="17" cy="10" rx="7" ry="8"/><ellipse cx="17" cy="10" rx="3" ry="8"/><path d="M10 10h14"/></svg>
+            <span data-en="Drag to rotate">Arrastra para girar</span>
+          </div>
+          <button id="pause" aria-label="Pausar movimiento" aria-pressed="false" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
+          </button>
+        </div>
+      </div>
+      
+<dl class="facts">
+<div><dt data-en="Implementation">Implementación</dt><dd data-en="12 months">12 meses</dd></div>
+<div><dt data-en="Annual fee">Inversión anual</dt><dd><span data-en="USD 5,000">USD 5.000</span> <del data-en="USD 10,000">USD 10.000</del></dd></div>
+<div><dt data-en="50% off">50 % de descuento</dt><dd class="openings"><a href="#inversion"><span data-en="2 of 10 spots left">Quedan 2 de 10 cupos</span></a></dd></div>
+</dl></section>
+
+<section id="sectores" class="section wrap">
+<p class="kicker" data-en="Industry examples">Ejemplos por sector</p>
+<h2 data-en="Where do you lose your next client?">¿Dónde pierdes al próximo cliente?</h2>
+<p class="lead intro-line" data-en="Choose your field and try a sample conversation. See what an AI agent could handle and when your team would step in.">Elige tu sector y prueba una conversación. Verás qué puede resolver el agente de IA y cuándo interviene tu equipo.</p>
+<div class="switcher" role="group" aria-label="Sector">
+<button type="button" data-sector="0" aria-pressed="true" aria-controls="industry"><span data-en="Law firm">Firma de abogados</span></button>
+<button type="button" data-sector="1" aria-pressed="false" aria-controls="industry"><span data-en="Medical office">Consultorio médico</span></button>
+<button type="button" data-sector="2" aria-pressed="false" aria-controls="industry"><span data-en="Nail spa">Spa de uñas</span></button>
+<button type="button" data-sector="3" aria-pressed="false" aria-controls="industry"><span data-en="Brows &amp; lashes">Cejas y pestañas</span></button>
+<button type="button" data-sector="4" aria-pressed="false" aria-controls="industry"><span data-en="Spas and wellness">Spa y bienestar</span></button>
+<button type="button" data-sector="5" aria-pressed="false" aria-controls="industry"><span data-en="Hair salons">Peluquería</span></button>
+<button type="button" data-sector="6" aria-pressed="false" aria-controls="industry"><span data-en="Consultants">Consultores</span></button>
+<button type="button" data-sector="7" aria-pressed="false" aria-controls="industry"><span data-en="Psychologists">Psicólogos</span></button>
+<button type="button" data-sector="8" aria-pressed="false" aria-controls="industry"><span data-en="Therapists">Terapeutas</span></button>
+<button type="button" data-sector="9" aria-pressed="false" aria-controls="industry"><span data-en="Other services">Otros servicios</span></button>
+</div>
+<div id="industry" class="split example">
+<div class="explain">
+<h3 id="example-title">Del primer mensaje a la asesoría</h3>
+<p id="issue">Varias personas escriben “necesito un abogado”. Si nadie acuerda el siguiente paso, el abogado termina leyendo conversaciones que nunca llegan a consulta.</p>
+<p id="action">El agente identifica el área de consulta, ofrece horarios y pasa el contexto al abogado. Después de la reunión, el equipo comercial hace seguimiento a la propuesta de honorarios.</p>
+<p class="measure"><b data-en="What we measure">Qué medimos</b><span id="metric">Consultas atendidas que terminan en contrato y honorarios cobrados por caso.</span></p>
+</div>
+<div class="convo">
+<p class="caption" data-en="Sample WhatsApp conversation">Ejemplo de atención por WhatsApp</p>
+<p class="bubble customer" id="ask">Necesito revisar un contrato de mi empresa. ¿Cómo agendo?</p>
+<p class="bubble agent" id="reply">Puedo coordinar una primera reunión con el abogado comercial. ¿Te sirve el martes a las 10 a. m. o prefieres hablar con recepción?</p>
+<div class="chat-actions" id="choices"><button type="button" id="pick">El martes me sirve</button><button type="button" id="person"><span data-en="Talk to a person">Hablar con una persona</span></button></div>
+<div role="status" aria-live="polite"><div hidden id="answered"><p class="bubble customer" id="chosen"></p><p class="bubble agent" id="replied"></p><p class="outcome"><b data-en="In the CRM">En el CRM</b><br><span id="handoff"></span></p></div></div>
+<button class="restore" id="reset-demo" type="button" hidden><span data-en="Try another reply">Probar otra respuesta</span></button>
+</div></div>
+<a href="#directorio" class="text-link"><span data-en="See all 20 industries">Ver la lista de 20 sectores</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+<div class="directory" id="directorio">
+<div class="dirhead">
+<div>
+<h3 data-en="20 industries and their operating systems">20 sectores y sus sistemas de gestión</h3>
+<p class="plain" data-en="Find your field to see what we could implement first. We set the final scope after reviewing your business.">Busca tu actividad para ver qué podríamos implementar primero. El alcance final depende del diagnóstico de tu empresa.</p>
+</div>
+<div><label><span data-en="Find your profession or business type">Busca tu profesión o tipo de negocio</span><input type="search" id="dir-input" placeholder="Ej. peluquería, spa o psicólogo" autocomplete="off" aria-controls="sector-table"></label>
+<span role="status" id="dir-count"></span></div>
+</div>
+<table id="sector-table">
+<thead><tr><th scope="col"><span data-en="Industry">Sector</span></th><th scope="col"><span data-en="Professions and businesses">Profesiones y negocios</span></th><th scope="col"><span data-en="Suggested system">Sistema que implementaríamos</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><span data-en="Legal services">Abogados y servicios jurídicos</span></th><td><span data-en="Independent lawyers, employment, civil, business and family law firms, mediators and conciliation centers.">Abogados independientes, firmas de derecho laboral, civil, comercial y de familia, mediadores y centros de conciliación.</span></td><td><span data-en="Intake by practice area, consultation scheduling and fee proposal follow-up.">Recepción de solicitudes por especialidad, agenda de asesorías y seguimiento de propuestas de honorarios.</span></td></tr>
+<tr><th scope="row"><span data-en="Medicine and dentistry">Medicina y odontología</span></th><td><span data-en="General practitioners, specialists, medical centers, dentists, orthodontists, optical stores and laboratories.">Médicos generales, doctores especialistas, centros médicos, odontólogos, ortodoncistas, ópticas y laboratorios.</span></td><td><span data-en="Individual calendars, appointment confirmations and a waitlist for cancellations.">Agenda por profesional, confirmación de citas y lista de espera para cubrir cancelaciones.</span></td></tr>
+<tr><th scope="row"><span data-en="Psychology and emotional well-being">Psicología y bienestar emocional</span></th><td><span data-en="Psychologists, psychotherapists, couples and family therapists, psychology practices and wellness centers.">Psicólogos, psicoterapeutas, terapeutas de pareja y familia, consultorios de psicología y centros de bienestar.</span></td><td><span data-en="Private booking for online or in-person sessions and administrative reminders without storing medical histories in the CRM.">Reserva privada de sesiones presenciales o virtuales y recordatorios administrativos sin recopilar historias clínicas en el CRM.</span></td></tr>
+<tr><th scope="row"><span data-en="Therapy and rehabilitation">Terapias y rehabilitación</span></th><td><span data-en="Physiotherapists, occupational therapists, speech and language therapists and rehab centers.">Fisioterapeutas, terapeutas ocupacionales, fonoaudiólogos, terapeutas del lenguaje y centros de rehabilitación.</span></td><td><span data-en="Scheduling, rescheduling and attendance records by practitioner.">Coordinación de horarios, reprogramación de sesiones y registro de asistencia por profesional.</span></td></tr>
+<tr><th scope="row"><span data-en="Spas and wellness">Spa y bienestar</span></th><td><span data-en="Day spas, urban spas, massage therapists, wellness centers and hydrotherapy facilities.">Spas de relajación, spas urbanos, masajistas, centros de bienestar y circuitos de hidroterapia.</span></td><td><span data-en="Room and therapist coordination, gift vouchers and package follow-up.">Reservas coordinadas por cabina y terapeuta, venta de bonos de regalo y seguimiento de paquetes.</span></td></tr>
+<tr><th scope="row"><span data-en="Hair salons and barbershops">Peluquerías y barberías</span></th><td><span data-en="Hair salons, stylists, colorists, hair extension professionals and barbershops.">Peluquerías, salones de belleza, estilistas, coloristas, especialistas en extensiones y barberías.</span></td><td><span data-en="Booking based on service length and stylist availability, with haircut or color reminders.">Agenda según la duración del servicio, disponibilidad del estilista y recordatorios de corte o color.</span></td></tr>
+<tr><th scope="row"><span data-en="Brows and nails">Cejas y uñas</span></th><td><span data-en="Brow and lash studios, nail spas, manicurists, pedicurists, microblading artists and brow designers.">Estudios de cejas y pestañas, spas de uñas, manicuristas, pedicuristas, especialistas en microblading y diseño de mirada.</span></td><td><span data-en="Specialist booking, touch-up reminders and digital loyalty cards for returning clients.">Reservas por especialista, recordatorios de retoque y tarjetas digitales de recompensas para clientas recurrentes.</span></td></tr>
+<tr><th scope="row"><span data-en="Aesthetics and personal care">Estética y cuidado personal</span></th><td><span data-en="Aesthetics centers, hair removal studios, cosmetologists, makeup artists, permanent makeup studios and facial studios.">Centros de estética, depilación, cosmetología, maquillaje profesional, micropigmentación y cuidado facial.</span></td><td><span data-en="Consultation booking, gift vouchers and tracking remaining sessions.">Agenda de valoraciones, gestión de bonos y control de sesiones por paquete.</span></td></tr>
+<tr><th scope="row"><span data-en="Consulting and business advisory">Consultoría y asesoría empresarial</span></th><td><span data-en="Business consultants, mentors, coaches, sales advisors, marketing agencies and technology companies.">Consultores de negocios, mentores, coaches, asesores comerciales, agencias de marketing y empresas de tecnología.</span></td><td><span data-en="Initial assessment, meeting scheduling, commercial proposals and contract renewals.">Diagnóstico inicial, agenda de reuniones, propuestas comerciales y renovaciones de contratos.</span></td></tr>
+<tr><th scope="row"><span data-en="Accounting, insurance and finance">Contabilidad, seguros y finanzas</span></th><td><span data-en="Accountants, auditors, tax advisors, insurance brokers and financial service firms.">Contadores, revisores fiscales, asesores tributarios, corredores de seguros y firmas de servicios financieros.</span></td><td><span data-en="Pending document tracking, due dates and renewal alerts assigned to each advisor.">Control de documentos pendientes, vencimientos y alertas de renovación asignadas a cada asesor.</span></td></tr>
+<tr><th scope="row"><span data-en="Training and education">Formación y educación</span></th><td><span data-en="Language academies, institutes, tutors, private teachers, driving schools and training centers.">Academias de idiomas, institutos, tutores, profesores particulares, escuelas de conducción y centros de formación.</span></td><td><span data-en="Registrations, trial lessons and follow-up from first inquiry to enrollment.">Inscripciones, clases de prueba y seguimiento desde la solicitud de información hasta la matrícula.</span></td></tr>
+<tr><th scope="row"><span data-en="Fitness and nutrition">Deporte y nutrición</span></th><td><span data-en="Gyms, personal trainers, nutritionists, Pilates and yoga studios and sports schools.">Gimnasios, entrenadores personales, nutricionistas, estudios de pilates, yoga y escuelas deportivas.</span></td><td><span data-en="Assessment booking, class capacity, memberships and renewals.">Agenda de valoraciones, control de cupos por clase, membresías y renovaciones.</span></td></tr>
+<tr><th scope="row"><span data-en="Real estate and construction">Inmobiliarias y construcción</span></th><td><span data-en="Real estate agents, builders, architects, interior designers, renovation firms and property managers.">Agentes inmobiliarios, constructoras, arquitectos, interioristas, empresas de remodelación y administración de propiedades.</span></td><td><span data-en="Location and budget qualification, site visits and project quotation tracking.">Filtro por ubicación y presupuesto, programación de visitas y control de cotizaciones por proyecto.</span></td></tr>
+<tr><th scope="row"><span data-en="Home services and maintenance">Servicios a domicilio y mantenimiento</span></th><td><span data-en="Cleaning, plumbing, electrical, landscaping, air conditioning, pest control and appliance repair companies.">Empresas de aseo, plomería, electricidad, jardinería, aire acondicionado, fumigación y reparación de electrodomésticos.</span></td><td><span data-en="Area assignment, technician scheduling, work orders and maintenance reminders.">Asignación por zona, agenda de técnicos, órdenes de servicio y recordatorios de mantenimiento.</span></td></tr>
+<tr><th scope="row"><span data-en="Automotive services">Talleres y servicios automotrices</span></th><td><span data-en="Repair shops, testing centers, car washes, detailing studios, accessory installers and rental companies.">Talleres mecánicos, centros de diagnóstico, lavaderos, centros de detallado, instalación de accesorios y alquiler de vehículos.</span></td><td><span data-en="Vehicle records, quote approvals, pickup notices and next-service follow-up.">Ficha por vehículo, aprobación de cotizaciones, aviso de entrega y seguimiento de próximos servicios.</span></td></tr>
+<tr><th scope="row"><span data-en="Veterinary and pet care">Veterinarias y mascotas</span></th><td><span data-en="Veterinary clinics, groomers, daycares, dog walkers, trainers and pet hotels.">Clínicas veterinarias, peluquerías caninas, guarderías, paseadores, entrenadores y hoteles para mascotas.</span></td><td><span data-en="Scheduling by pet, owner confirmations and future appointments.">Agenda por mascota, confirmaciones al responsable y programación de próximas visitas.</span></td></tr>
+<tr><th scope="row"><span data-en="Tourism and hospitality">Turismo y hospitalidad</span></th><td><span data-en="Hotels, glamping sites, travel agents, tour operators, vacation rentals and restaurants taking reservations.">Hoteles, glampings, agencias de viajes, operadores turísticos, alquileres vacacionales y restaurantes con reservas.</span></td><td><span data-en="Availability by date, quote follow-up and deposit-based booking confirmations.">Disponibilidad por fecha, seguimiento de cotizaciones y confirmación de reservas con anticipo.</span></td></tr>
+<tr><th scope="row"><span data-en="Events and creative production">Eventos y producción creativa</span></th><td><span data-en="Photographers, videographers, wedding planners, production companies, caterers and event venues.">Fotógrafos, videógrafos, organizadores de bodas, productoras, empresas de catering y salones de eventos.</span></td><td><span data-en="Date checks, package comparisons, deposit tracking and deliverables.">Validación de fecha, comparación de paquetes y control de anticipos y entregables.</span></td></tr>
+<tr><th scope="row"><span data-en="Business services">Servicios para empresas</span></th><td><span data-en="Recruitment agencies, logistics, IT support, software development, design and outsourcing firms.">Agencias de selección, empresas de logística, soporte técnico, desarrollo de software, diseño y servicios tercerizados.</span></td><td><span data-en="Account-level opportunity tracking, client onboarding and renewals.">Seguimiento de oportunidades por empresa, traspaso del cliente a operaciones y control de renovaciones.</span></td></tr>
+<tr><th scope="row"><span data-en="Transportation services">Servicios de transporte</span></th><td><span data-en="Executive travel, airport transfers, moving services, couriers and corporate transportation.">Transporte ejecutivo, traslados al aeropuerto, mudanzas, mensajería y transporte empresarial.</span></td><td><span data-en="Route quotes, driver assignment and pickup time confirmation.">Cotización por trayecto, asignación de conductor y confirmación del horario de recogida.</span></td></tr>
+</tbody></table>
+<p hidden id="empty-dir"><span data-en="Try a different term or tell me what you do. We can discuss your business in our first conversation.">Prueba con otra palabra o cuéntame a qué te dedicas. Podemos revisar tu caso en la primera conversación.</span></p>
+<div class="dirfoot"><button type="button" class="pill" id="expand-dir" aria-controls="sector-table" aria-expanded="false" hidden>Ver los 20 sectores</button>
+<a href="#contact" class="text-link"><span data-en="My field isn’t listed">Mi actividad no aparece</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+</section>
+
+<section id="incluye" class="section wrap split top-rule">
+<div class="pinned">
+<p class="kicker" data-en="What Escala includes">Qué incluye Escala</p>
+<h2 data-en="How we work in your business">Qué hacemos dentro de tu empresa</h2>
+<p class="lead" data-en="If you have inquiries but few bookings, we start with sales. If the calendar is full but profit is thin, we review pricing, costs and capacity before spending more on ads.">Si hay consultas y pocas reservas, empezamos por ventas. Si la agenda está llena y queda poca utilidad, revisamos precios, costos y capacidad antes de invertir más en publicidad.</p>
+<p class="lead more-text" data-en="Your bottlenecks determine the order of work. Explore each area to see what your team receives.">Abrimos cada frente según lo que encontremos en tu negocio. Aquí puedes ver el trabajo y lo que recibe tu equipo.</p>
+<a href="#inversion" class="text-link"><span data-en="See pricing and availability">Ver inversión y cupos</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<div class="services">
+<details name="deliver" open><summary><span class="number">01</span><span data-en="Sales and lead follow-up">Ventas y seguimiento comercial</span></summary><div><p data-en="We review inquiries and calls to find where sales fall through. We agree on who replies, when to follow up and how to handle common objections. Each opportunity in the CRM gets an owner and a next action.">Revisamos conversaciones y llamadas para detectar dónde se cae una venta. Definimos quién responde, en qué momento insistir y cómo resolver las objeciones más frecuentes. Organizamos el CRM para que cada oportunidad tenga un responsable y una próxima acción.</p><div class="scope-note"><strong data-en="What your business keeps">Qué queda en tu empresa</strong><span data-en="Sales scripts, CRM stages and a report on closed deals by channel.">Guiones de venta, etapas del CRM y reporte de cierres por canal.</span></div></div></details>
+<details name="deliver"><summary><span class="number">02</span><span data-en="Marketing and paid campaigns">Marketing y gestión de pauta</span></summary><div><p data-en="My team sets up and manages campaigns. We choose channels based on how clients find you. We connect ads with attended appointments or signed contracts to decide where to invest next.">Mi equipo configura y gestiona las campañas. Elegimos dónde anunciarte según cómo te buscan tus clientes. Conectamos cada anuncio con las citas atendidas o los contratos que genera para decidir dónde invertir el siguiente peso.</p><div class="scope-note"><strong data-en="What your business keeps">Qué queda en tu empresa</strong><span data-en="Live campaigns, creative tests and cost per paying client.">Campañas activas, pruebas de anuncios y costo por cliente que paga.</span></div></div></details>
+<details name="deliver"><summary><span class="number">03</span><span data-en="Content, design and video editing">Contenido, diseño y edición de video</span></summary><div><p data-en="We turn frequent questions into scripts, videos and social posts. An attorney can explain what the first consultation covers. A brow studio can show how the result differs by service.">Convertimos las preguntas que recibe tu equipo en guiones, videos y piezas para redes. Un abogado puede explicar qué incluye la primera consulta. Un estudio de cejas puede mostrar cómo cambia el resultado según el servicio que la clienta elija.</p><div class="scope-note"><strong data-en="What your business keeps">Qué queda en tu empresa</strong><span data-en="A content calendar, scripts, designs and edited videos for posts and ads.">Calendario de contenido, guiones, diseños y videos editados para publicar y pautar.</span></div></div></details>
+<details name="deliver"><summary><span class="number">04</span><span data-en="Websites and booking">Páginas web y reservas</span></summary><div><p data-en="We build or improve your site so each service has a clear explanation, examples and a way to book or buy. Forms and schedules connect to your sales follow-up.">Creamos o mejoramos tu web para que cada servicio tenga una explicación concreta, ejemplos y un paso claro para contratarlo. Conectamos los formularios y la agenda con el seguimiento comercial.</p><div class="scope-note"><strong data-en="What your business keeps">Qué queda en tu empresa</strong><span data-en="A website or service pages with booking, forms or WhatsApp and conversion tracking.">Sitio o páginas de servicio con reservas, formularios o WhatsApp y medición de conversiones.</span></div></div></details>
+<details name="deliver"><summary><span class="number">05</span><span data-en="AI agents and automation">Agentes de IA y automatización</span></summary><div><p data-en="We configure agents with your hours, rates and service rules. We test routine questions and edge cases. When an exception comes up, the agent hands the context to the right person so the client does not have to start over.">Entrenamos agentes con tus horarios, tarifas y reglas de atención. Los probamos con consultas habituales y casos difíciles. Si hay una excepción, el agente reúne el contexto para que la persona indicada continúe sin hacerle repetir todo al cliente.</p><div class="scope-note"><strong data-en="What your business keeps">Qué queda en tu empresa</strong><span data-en="Agents on the agreed channels, reminders and human handoff rules.">Agentes conectados a los canales acordados, recordatorios y reglas de atención humana.</span></div></div></details>
+<details name="deliver"><summary><span class="number">06</span><span data-en="Offers and new services or products">Ofertas e innovación de servicios y productos</span></summary><div><p data-en="We review what clients buy, what confuses them and what each service earns. We test options such as a first consultation, a maintenance package or a complementary product. We check margins before expanding the offer.">Revisamos qué compra el cliente, qué le cuesta entender y cuánto te deja cada servicio. Probamos alternativas como una valoración inicial, un paquete de mantenimiento o un producto complementario. Medimos su margen antes de ampliar la oferta.</p><div class="scope-note"><strong data-en="What your business keeps">Qué queda en tu empresa</strong><span data-en="A value proposition, pricing structure and a commercial test with clear decision criteria.">Propuesta de valor, estructura de precios y una prueba comercial con criterios para decidir si continuar.</span></div></div></details>
+<details name="deliver"><summary><span class="number">07</span><span data-en="Business structure and hiring">Estructura del negocio y contratación</span></summary><div><p data-en="We map tasks that still reach you, work your team can take over and gaps that call for a new role. For priority hires we define responsibilities, a practical exercise and evaluation criteria.">Aclaramos qué tareas te siguen llegando a ti, cuáles puede asumir el equipo y dónde hace falta un nuevo perfil. Para cada vacante prioritaria definimos responsabilidades, una prueba práctica y criterios para evaluar a los candidatos.</p><div class="scope-note"><strong data-en="What your business keeps">Qué queda en tu empresa</strong><span data-en="An operating structure, role descriptions and a hiring and onboarding process.">Organigrama operativo, funciones por cargo y proceso de selección e inducción.</span></div></div></details>
+<details name="deliver"><summary><span class="number">08</span><span data-en="Finances and investment decisions">Finanzas y decisiones de inversión</span></summary><div><p data-en="We compare billings, collections and what remains after staffing, materials and advertising. We use those figures to weigh a new shift, equipment, a hire or more advertising.">Comparamos lo que facturas, lo que cobras y lo que queda después de pagar al equipo, los insumos y la publicidad. Con esos datos evaluamos si conviene abrir otro turno, comprar equipos, contratar o ampliar la pauta.</p><div class="scope-note"><strong data-en="What your business keeps">Qué queda en tu empresa</strong><span data-en="Service costs, cash flow and business investment scenarios.">Costos por servicio, flujo de caja y escenarios de inversión para el negocio.</span></div></div></details>
+<details name="deliver"><summary><span class="number">09</span><span data-en="AI training and replicating the operating model">Capacitación en IA y duplicación del modelo</span></summary><div><p data-en="We train your team to use AI in their jobs, review the output and correct errors. We document what works and have someone else run it to test whether another shift, practitioner or location can repeat it.">Le enseñamos a tu equipo a usar IA en sus tareas, revisar los resultados y corregir errores. Documentamos las mejores prácticas y hacemos que otra persona ejecute el proceso. Así comprobamos si puedes replicarlo en otro turno, profesional o sede.</p><div class="scope-note"><strong data-en="What your business keeps">Qué queda en tu empresa</strong><span data-en="Role-specific manuals, AI examples and a guide to replicating the operation.">Manuales por rol, ejemplos de uso de IA y una guía para replicar la operación.</span></div></div></details>
+</div>
+</section>
+
+<section id="metas" class="work section">
+<div class="wrap split">
+<div>
+<p class="kicker" data-en="Revenue calculator">Simulador de facturación</p>
+<h2 data-en="What would it take to grow?">¿Qué tendría que cambiar para crecer?</h2>
+<p class="lead" data-en="We can target a 20% increase in monthly revenue. Where demand and expansion potential allow, we also assess what it would take to reach three to five times your current monthly revenue by year-end.">Podemos trabajar por un aumento del 20 % en la facturación mensual. En empresas con suficiente demanda y capacidad para ampliarse, también evaluamos qué haría falta para que al mes 12 factures entre 3 y 5 veces lo que facturas hoy.</p>
+<p class="lead" data-en="Try your own numbers. If the target requires more appointments than you can deliver, you will need to adjust your offer, the average sale or your capacity.">Prueba con tus cifras. Si la meta exige más servicios de los que puedes prestar, tendrás que cambiar la oferta, el valor por cliente o la capacidad de atención.</p>
+<p class="lead" style="font-size:16px" data-en="These are scenarios. Actual growth depends on the bottlenecks we can remove over 12 months.">Los escenarios dependen de los cuellos de botella que podamos resolver durante el año. Ningún resultado está garantizado.</p>
+</div>
+<div class="simulator">
+<div class="top"><h3 data-en="Your business today">Tu negocio hoy</h3><div role="group" class="currencies" aria-label="Moneda"><button type="button" data-cur="COP" aria-pressed="true">COP</button><button type="button" data-cur="USD" aria-pressed="false">USD</button></div></div>
+<label><span data-en="Current monthly revenue">Facturación mensual actual</span><input type="text" inputmode="numeric" autocomplete="off" id="monthly" maxlength="16" value="20.000.000"></label>
+<div class="two"><label><span data-en="Average sale per service">Valor medio por servicio</span><input id="fee" type="text" inputmode="numeric" maxlength="14" autocomplete="off" value="200.000"></label><label><span data-en="Service capacity per month">Capacidad al mes en servicios</span><input id="capacity" type="text" inputmode="numeric" maxlength="9" autocomplete="off" value="140"></label></div>
+<div class="range-head"><span class="goal-label" data-en="Target for month 12">Meta para el mes 12</span></div>
+<div class="mults" role="group" aria-label="Meta de crecimiento">
+<button type="button" data-mult="120" aria-pressed="true">+20 %</button><button type="button" data-mult="200" aria-pressed="false">2×</button><button type="button" data-mult="300" aria-pressed="false">3×</button><button type="button" data-mult="500" aria-pressed="false">5×</button>
+</div>
+<div class="results" aria-live="polite" aria-atomic="true">
+<small data-en="Monthly revenue target">Facturación mensual objetivo</small>
+<output id="amount" for="monthly">COP 24.000.000</output>
+<p id="sum" class="resum"></p>
+<div class="capacity-track" aria-hidden="true"><i id="capacity-fill"></i></div>
+<p id="capacity-copy"></p>
+</div>
+<p class="comment" data-en="We compare month 12 with your baseline month at a constant average sale. You can edit the examples. Your entries stay in this browser.">Comparamos el mes 12 con el mes inicial, manteniendo el valor medio por servicio. Los valores de ejemplo se pueden cambiar. Tus cifras se quedan en este navegador.</p>
+<button id="restore-calc" class="clear" type="button"><span data-en="Reset example">Restablecer ejemplo</span></button>
+</div></div>
+</section>
+
+<section class="section wrap" id="year">
+<p class="kicker" data-en="Implementation plan">Plan de implementación</p>
+<h2 data-en="A year of work, month by month">Un año de trabajo, mes a mes</h2>
+<p class="lead intro-line" data-en="Here’s how the year could unfold. If you have a strong website, we can focus on follow-up first. If demand is low, we move campaigns forward. We review progress with you every week.">Te muestro cómo puede verse el año. Si ya tienes una buena web, podemos empezar por el seguimiento comercial. Si falta demanda, adelantamos las campañas. Revisamos el avance contigo cada semana.</p>
+<div class="quarters">
+<article class="quarter"><p class="caption" data-en="Quarter 01">Trimestre 01</p><h3 data-en="Find the bottleneck">Encontrar el cuello de botella</h3><dl><div><dt data-en="Month 1">Mes 1</dt><dd><b data-en="Set a baseline">Tomamos la línea base</b><span data-en="We trace a won and a lost sale and measure inquiries, bookings, closes, billings, collections and capacity.">Seguimos una venta ganada y otra perdida. Medimos consultas, citas, cierres, facturación, recaudo y capacidad.</span></dd></div><div><dt data-en="Month 2">Mes 2</dt><dd><b data-en="Improve the offer">Ajustamos la oferta</b><span data-en="We choose a service to promote based on margin and demand, then test how to explain and price it.">Elegimos qué servicio impulsar según su margen y demanda. Probamos cómo explicarlo y cómo presentarle el precio al cliente.</span></dd></div><div><dt data-en="Month 3">Mes 3</dt><dd><b data-en="Organize sales">Ordenamos las ventas</b><span data-en="We configure CRM stages, coach staff using real conversations and review where leads drop out.">Configuramos las etapas del CRM y entrenamos al equipo con conversaciones reales. Revisamos dónde se pierden las oportunidades.</span></dd></div></dl></article>
+<article class="quarter"><p class="caption" data-en="Quarter 02">Trimestre 02</p><h3 data-en="Improve acquisition and service">Atraer y atender mejor</h3><dl><div><dt data-en="Month 4">Mes 4</dt><dd><b data-en="Launch the sales pages">Publicamos la web comercial</b><span data-en="We connect service pages to the calendar and WhatsApp, then test mobile booking end to end.">Conectamos las páginas de servicio con la agenda y WhatsApp. Probamos la reserva desde el celular de un cliente.</span></dd></div><div><dt data-en="Month 5">Mes 5</dt><dd><b data-en="Run campaigns and content">Gestionamos campañas y contenido</b><span data-en="We produce creative, run tests and reallocate spend based on attended appointments or signed contracts.">Producimos piezas y lanzamos pruebas. Redistribuimos el presupuesto según las citas atendidas o los contratos cerrados.</span></dd></div><div><dt data-en="Month 6">Mes 6</dt><dd><b data-en="Deploy the agents">Ponemos a trabajar los agentes</b><span data-en="We test replies, reminders and handoffs, then fix the points where conversations stall.">Probamos respuestas, recordatorios y entregas al equipo. Ajustamos los casos donde una conversación se atasca.</span></dd></div></dl></article>
+<article class="quarter"><p class="caption" data-en="Quarter 03">Trimestre 03</p><h3 data-en="Improve profitability">Mejorar la rentabilidad</h3><dl><div><dt data-en="Month 7">Mes 7</dt><dd><b data-en="Reconnect with interested clients">Recuperamos oportunidades</b><span data-en="We separate unbooked inquiries, pending quotes and returning clients, then test a different follow-up for each group.">Separamos las consultas sin reserva, las propuestas pendientes y los clientes que pueden volver. Probamos seguimientos distintos para cada grupo.</span></dd></div><div><dt data-en="Month 8">Mes 8</dt><dd><b data-en="Test a new service or product">Probamos un servicio o producto</b><span data-en="We design a complementary offer and measure what it adds to client value and margin.">Diseñamos una oferta complementaria y medimos cuánto suma al valor por cliente y al margen.</span></dd></div><div><dt data-en="Month 9">Mes 9</dt><dd><b data-en="Review cash and capacity">Revisamos caja y capacidad</b><span data-en="We compare the cost of adding staff, equipment or hours with the extra revenue you could serve.">Comparamos el costo de sumar personal, equipos u horarios frente al ingreso que podrías atender.</span></dd></div></dl></article>
+<article class="quarter"><p class="caption" data-en="Quarter 04">Trimestre 04</p><h3 data-en="Delegate and replicate">Delegar y replicar</h3><dl><div><dt data-en="Month 10">Mes 10</dt><dd><b data-en="Assign ownership">Repartimos responsabilidades</b><span data-en="We define decision rights, work on hiring needs and train each process owner.">Definimos qué decide cada cargo, cubrimos necesidades de contratación y entrenamos al responsable de cada proceso.</span></dd></div><div><dt data-en="Month 11">Mes 11</dt><dd><b data-en="Test replication">Probamos la duplicación</b><span data-en="A second person or shift uses the guides. We identify what still depends on you and correct it.">Una segunda persona o turno ejecuta el proceso con las guías. Identificamos qué sigue dependiendo de ti y lo corregimos.</span></dd></div><div><dt data-en="Month 12">Mes 12</dt><dd><b data-en="Assess the year">Evaluamos el año</b><span data-en="We compare results against the baseline and leave a growth and investment plan for the following year.">Comparamos resultados con el punto de partida. Dejamos un plan de inversión y crecimiento para los siguientes doce meses.</span></dd></div></dl></article>
+</div>
+</section>
+<section class="section ops" id="equipo">
+<div class="wrap">
+<p class="kicker" data-en="Implementation and training">Ejecución y capacitación</p>
+<h2 data-en="How we work with your team">Así trabajamos con tu equipo</h2>
+<p class="lead intro-line" data-en="Imagine you receive plenty of WhatsApp inquiries but few turn into appointments. Here is what one week in Escala might look like.">Imagina que recibes muchas consultas por WhatsApp, pero pocas terminan en una cita. Esta sería una semana de trabajo dentro de Escala.</p>
+<ol class="steps">
+<li><span class="step-number">01</span><h3 data-en="My team implements">Mi equipo implementa</h3><p data-en="We identify which ad generated the inquiries and where people stopped replying. We refine the offer and connect the agent to appointment availability.">Revisamos qué anuncio trajo los mensajes y dónde dejó de responder la gente. Ajustamos la oferta y conectamos al agente con los horarios disponibles.</p></li>
+<li><span class="step-number">02</span><h3 data-en="Your team practices">Tu equipo practica</h3><p data-en="We show reception how to catch incomplete AI answers, correct the underlying information and take over a conversation when needed.">Enseñamos a recepción a detectar respuestas incompletas de la IA, corregir la información y retomar una conversación cuando haga falta.</p></li>
+<li><span class="step-number">03</span><h3 data-en="You decide with data">Tú decides con datos</h3><p data-en="We compare attended appointments and the cost of acquiring them. If the changes work, we document them so the next shift can repeat them.">Juntos comparamos las citas que se atendieron y cuánto costó conseguirlas. Si funcionan los cambios, dejamos una guía para que el siguiente turno pueda repetirlos.</p></li>
+</ol>
+</div>
+</section>
+<section class="section wrap" id="proyectos">
+<div class="works-head">
+<p class="kicker" data-en="Projects from my portfolio">Proyectos de mi portafolio</p>
+<h2 data-en="Two ways to use AI in services">Dos formas de aplicar la IA en servicios</h2>
+</div>
+<div class="case-list">
+<a href="/portafolio-ia/#servicios-nucasa-nicho">
+<figure><img loading="lazy" decoding="async" width="990" height="600" alt="Interior del recorrido web de Nucasa" src="https://nucasaremodelaciones.com/media/recorrido-poster.webp"></figure>
+<p class="caption" data-en="Renovations">Remodelaciones</p>
+<h3>Nucasa <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></h3>
+<p class="plain" data-en="I connected the website and WhatsApp campaigns to an agent that asks about the space, location and budget. The designer gets photos and context before the site visit.">Conecté la web y las campañas de WhatsApp con un agente que pregunta por el espacio, la ubicación y el presupuesto. El diseñador recibe las fotos y el contexto para preparar la visita técnica.</p>
+</a>
+<a href="/portafolio-ia/#servicios-nucasa-nicho">
+<figure><img loading="lazy" decoding="async" width="990" height="600" alt="Identidad visual de Nicho Agencia Digital" src="https://nichoagenciadigital.com/assets/media/nicho-wordmark-poster.webp"></figure>
+<p class="caption" data-en="Technology consulting">Consultoría tecnológica</p>
+<h3>Nicho <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></h3>
+<p class="plain" data-en="I configured David, an agent that identifies what a company sells and which tools it uses. The consultant arrives at the meeting knowing whether to explore a bot, an integration or the whole sales process.">Configuré a David, un agente que identifica qué vende la empresa y qué herramientas usa. Con esa información, el consultor llega a la reunión sabiendo si conviene revisar un bot, una integración o el proceso comercial completo.</p>
+</a>
+</div>
+</section>
+<section class="section about" id="samuel">
+<div class="wrap split">
+<figure class="profile"><img src="/portrait.webp" alt="Samuel Acuña" width="640" height="640" loading="lazy" decoding="async"></figure>
+<div>
+<p class="kicker" data-en="Who leads the program">Quién dirige el programa</p>
+<h2 data-en="I’m Samuel Acuña.">Soy Samuel Acuña.</h2>
+<p class="lead" data-en="I co-founded Universo Invicto, Creati Art and Nicho Agencia Digital. Running my own businesses taught me to follow each sale through to collection and profit.">Soy cofundador de Universo Invicto, Creati Art y Nicho Agencia Digital. En mis empresas aprendí a seguir una venta hasta saber cuánto cobré y cuánto me quedó.</p>
+<p class="lead" data-en="I bring those questions to your company. If we fill the calendar, do profits grow? If you hire someone, can they maintain quality without asking about every step?">Esa es la pregunta que llevo a tu negocio. Si llenamos la agenda, ¿queda más utilidad? Si contratas a otra persona, ¿puede prestar el servicio con la misma calidad sin consultarte cada paso?</p>
+<p class="lead" data-en="Over the year I work with you and your front-line team. We test changes in real operations and teach your team how to sustain them.">Durante el año trabajo contigo y con quienes atienden a tus clientes. Los cambios se prueban en la operación diaria y tu equipo aprende a sostenerlos.</p>
+<a href="/portafolio-ia/" class="text-link"><span data-en="View my portfolio">Ver mi portafolio</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+</div>
+</div>
+</section>
+<section class="section" id="inversion"><div class="wrap split">
+<div>
+<p class="kicker" data-en="Annual fee">Inversión anual</p>
+<h2 data-en="2 of 10 discounted spots left">Quedan 2 de los 10 cupos con descuento</h2>
+<p class="lead" data-en="The regular fee for Escala for service businesses is USD 10,000 for the full year. I opened 10 spots at 50% off, and two remain.">El precio regular de Escala para empresas de servicios es de USD 10.000 por el año completo. Abrí 10 cupos con el 50 % de descuento y quedan dos disponibles.</p>
+<p class="lead" data-en="The program covers 12 months of implementation, campaign management, content creation and team training. We agree on priorities and deliverables before we start.">El programa incluye 12 meses de implementación, gestión de campañas, producción de contenido y capacitación para tu equipo. Definimos juntos las prioridades y los entregables antes de comenzar.</p>
+<p class="plain" data-en="Ad spend, third-party licenses, AI usage and messaging costs are separate.">El presupuesto de pauta, las licencias de terceros y los consumos de IA o mensajería se pagan por separado.</p>
+</div>
+<div class="cost">
+<p class="caption" data-en="Escala for service businesses">Escala para empresas de servicios</p>
+<p class="was"><span data-en="Regular annual fee">Precio anual regular</span><del data-en="USD 10,000">USD 10.000</del></p>
+<p class="now" data-en="USD 5,000">USD 5.000</p>
+<p class="rate"><span data-en="For the full 12 months">Por los 12 meses</span><br><strong data-en="You save USD 5,000 (50%)">Ahorras USD 5.000 (50 %)</strong></p>
+<div aria-hidden="true" class="seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="free"></i><i class="free"></i></div>
+<p data-en="8 spots taken. 2 spots available.">8 cupos tomados. Quedan 2 disponibles.</p>
+<a class="pill inquiry" href="https://wa.me/573028289997?text=Hola%20Samuel%2C%20me%20interesa%20Escala%20para%20empresas%20de%20servicios.%20Quiero%20revisar%20el%20plan%20de%2012%20meses%20y%20saber%20si%20todav%C3%ADa%20hay%20cupos%20de%20USD%205.000." data-intent="price" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span data-en="Check availability">Consultar disponibilidad</span></a>
+</div>
+</div></section>
+<section class="section wrap split top-rule" id="faq">
+<div class="pinned">
+<p class="kicker" data-en="Before you start">Antes de empezar</p>
+<h2 data-en="Frequently asked questions">Preguntas frecuentes</h2>
+</div>
+<div class="answers">
+<details name="faq" open><summary><span data-en="Is USD 5,000 a monthly or annual fee?">¿Son USD 5.000 al mes o por todo el año?</span></summary><div><p data-en="USD 5,000 covers the full 12 months of implementation for the two remaining discounted spots. The regular annual fee is USD 10,000.">Los USD 5.000 cubren los 12 meses de implementación para los dos cupos disponibles con descuento. El precio regular por el año es de USD 10.000.</p></div></details>
+<details name="faq"><summary><span data-en="Do you implement the work or only teach?">¿Ustedes ejecutan o solo me enseñan?</span></summary><div><p data-en="My team and I run campaigns, produce content and build the agreed tools. We train the people who will use them as we go. Every week we review results and decide what to change.">Mi equipo y yo gestionamos las campañas, producimos contenido y construimos las herramientas acordadas. Mientras trabajamos, practicamos con las personas que van a usarlas. Cada semana revisamos los resultados y elegimos el siguiente ajuste.</p></div></details>
+<details name="faq"><summary><span data-en="Which costs are separate?">¿Qué gastos van por separado?</span></summary><div><p data-en="You approve and pay for ads and required third-party services such as CRM licenses, AI usage and messaging. We agree on these costs before each integration goes live.">Tú apruebas y pagas directamente el presupuesto de anuncios y las herramientas de terceros que hagan falta, como las licencias de CRM, el consumo de IA y la mensajería. Definimos esos costos antes de activar cada integración.</p></div></details>
+<details name="faq"><summary><span data-en="How many creative assets, pages and agents are included?">¿Cuántas piezas, páginas y agentes incluye?</span></summary><div><p data-en="We review your channels, services and capacity in our first conversation. We agree on deliverables and frequency in writing before starting. A firm handling a few high-value cases needs a different plan from a spa with multiple locations.">En la primera conversación revisamos tus canales, servicios y capacidad. Acordamos por escrito los entregables y su frecuencia antes de empezar. Una firma con pocos casos de alto valor necesita un plan distinto al de un spa con varias sedes.</p></div></details>
+<details name="faq"><summary><span data-en="Can I keep my existing calendar or CRM?">¿Puedo seguir con mi agenda o CRM actual?</span></summary><div><p data-en="We review what works and what integrations are available. We keep existing tools when integration solves the problem. If a change is necessary, we review costs and the transition with you.">Primero revisamos qué funciona y qué conexiones admite. Si podemos conservar una herramienta y resolver el problema integrándola, lo hacemos. Cuando hace falta un cambio, revisamos contigo costos y transición.</p></div></details>
+<details name="faq"><summary><span data-en="What if my calendar is already full?">¿Qué pasa si ya tengo la agenda llena?</span></summary><div><p data-en="Before raising ad spend, we check margin per hour, which services take the most time and which tasks can be delegated. The first change could be pricing, an extra shift or training another person.">Antes de aumentar la pauta revisamos cuánto deja cada hora de trabajo, qué servicios ocupan más tiempo y qué tareas puede delegar el profesional. El primer cambio puede ser ajustar precios, abrir otro turno o preparar a una segunda persona.</p></div></details>
+<details name="faq"><summary><span data-en="Can the AI handle medical or legal questions?">¿La IA puede responder preguntas médicas o jurídicas?</span></summary><div><p data-en="The agent handles administrative requests and scheduling. Clinical decisions, document analysis and legal advice stay with the professional. Together we set information limits and handoff rules.">El agente gestiona consultas administrativas y coordina la atención. Las decisiones clínicas, el análisis de documentos y la asesoría jurídica quedan en manos del profesional. Acordamos con tu equipo qué información puede pedir el agente y cuándo debe transferir la conversación.</p></div></details>
+<details name="faq"><summary><span data-en="Do you guarantee a specific revenue multiple?">¿Me garantizas que voy a multiplicar mi facturación?</span></summary><div><p data-en="Each business starts in a different place. Growth depends on demand, margins and the bottlenecks we can remove. We agree on a target using your numbers and measure progress over the year. A 20% increase, tripling and quintupling are planning scenarios.">Cada empresa parte de una situación distinta. El crecimiento depende de la demanda, el margen y los cuellos de botella que podamos resolver. Acordamos una meta con tus cifras y medimos el avance durante el año. El 20 %, el triple y el quíntuple son escenarios de trabajo.</p></div></details>
+<details name="faq"><summary><span data-en="How do I know if my business is a fit?">¿Cómo sé si mi negocio encaja?</span></summary><div><p data-en="Tell me what you sell, how clients reach you and what depends on you most. We review one example in a free introductory conversation and identify the first step.">Escríbeme qué servicio vendes, cómo llegan tus clientes y qué parte del proceso depende más de ti. En una primera conversación sin costo revisamos un ejemplo y definimos por dónde empezar.</p></div></details>
+</div>
+</section>
+<section class="contact" id="contact"><div class="wrap">
+<p class="kicker" data-en="Free introductory call">Primera conversación sin costo</p>
+<h2 data-en="What’s stopping you from serving more clients?">¿Qué te impide atender a más clientes?</h2>
+<p class="invite" data-en="Tell me what you do and where you lose the most opportunities. In our first conversation we’ll review one example from your business and choose where to begin.">Cuéntame a qué te dedicas y en qué punto pierdes más oportunidades. En la primera conversación revisamos un caso de tu negocio y elegimos por dónde empezar.</p>
+<a class="pill inquiry" href="https://wa.me/573028289997?text=Hola%20Samuel%2C%20me%20interesa%20Escala%20para%20empresas%20de%20servicios.%20Quiero%20revisar%20el%20plan%20de%2012%20meses%20y%20saber%20si%20todav%C3%ADa%20hay%20cupos%20de%20USD%205.000." data-intent="sector" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span data-en="Message me on WhatsApp">Escríbeme por WhatsApp</span></a>
+</div></section></main>
+<footer class="wrap"><a class="brand" href="/" data-local><img src="/assets/home/sa.svg" alt="" width="46" height="34">Samuel Acuña</a>
+<a class="text-link" href="/escala/" data-local><span data-en="Explore the main Escala program">Ver Escala para empresas</span></a>
+<a href="#top" class="text-link"><span data-en="Back to top">Volver arriba</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></footer>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{
+ const scenarios=[[["Firma de abogados","Law firm"],["Del primer mensaje a la asesoría","From first inquiry to consultation"],["Varias personas escriben “necesito un abogado”. Si nadie acuerda el siguiente paso, el abogado termina leyendo conversaciones que nunca llegan a consulta.","Several people write “I need a lawyer.” Without a next step, attorneys spend time reading messages that never become consultations."],["El agente identifica el área de consulta, ofrece horarios y pasa el contexto al abogado. Después de la reunión, el equipo comercial hace seguimiento a la propuesta de honorarios.","The agent identifies the practice area, offers times and passes the context to the attorney. After the meeting, the team follows up on the fee proposal."],["Consultas atendidas que terminan en contrato y honorarios cobrados por caso.","Completed consultations that lead to signed engagements and fees collected per case."],["Necesito revisar un contrato de mi empresa. ¿Cómo agendo?","I need someone to review a business contract. How can I book?"],["Puedo coordinar una primera reunión con el abogado comercial. ¿Te sirve el martes a las 10 a. m. o prefieres hablar con recepción?","I can arrange a first meeting with a business attorney. Would Tuesday at 10 a.m. work, or would you prefer to speak to reception?"],["El martes me sirve","Tuesday works"],["Perfecto. Te envío el enlace para confirmar. El abogado revisará el contrato contigo durante la consulta.","Great. I’ll send a link to confirm. The attorney will review the contract with you during the consultation."],["Consulta comercial por confirmar. Si se realiza, el equipo registra si hay propuesta de honorarios.","Business consultation awaiting confirmation. Afterward, the team records whether a fee proposal was issued."]],[["Consultorio médico","Medical office"],["Una cancelación puede liberar una cita","A cancellation can open up a slot"],["Una persona cancela a última hora. Recepción tiene una lista de pacientes que pidieron adelantar su cita, pero el horario se queda vacío.","Someone cancels at short notice. Reception has a list of patients who asked for an earlier appointment, yet the slot goes unused."],["Conectamos la agenda con las confirmaciones. El agente ofrece el espacio a quienes pidieron el cambio y avisa a recepción cuando alguien acepta. Las preguntas clínicas pasan al profesional.","We connect scheduling and confirmations. The agent offers the slot to patients who requested a change and alerts reception when one accepts. Clinical questions go to the practitioner."],["Asistencia, citas recuperadas y horas disponibles por profesional.","Attendance, slots refilled and available hours by practitioner."],["Tengo cita el viernes. ¿Se puede adelantar?","I have a Friday appointment. Can I come in sooner?"],["Hay un espacio el miércoles a las 3 p. m. ¿Quieres solicitar el cambio? Tu cita del viernes sigue activa hasta que confirmemos.","There is a Wednesday opening at 3 p.m. Would you like to request a change? Your Friday appointment stays in place until confirmed."],["Solicitar el cambio","Request the change"],["Ya pasé la solicitud a recepción. Te avisaremos por aquí cuando confirmen el nuevo horario.","I’ve passed your request to reception. We’ll let you know here when the new time is confirmed."],["Recepción valida el cambio y libera el horario anterior solo al confirmar el nuevo.","Reception verifies the change and only releases the original appointment once the new one is confirmed."]],[["Spa de uñas","Nail spa"],["La siguiente cita empieza al salir del spa","The next booking starts at checkout"],["Las clientas salen felices, pero muchas vuelven solo cuando se acuerdan de escribir. Mientras tanto, hay horas libres entre semana.","Clients leave happy, but many only come back when they remember to message you. Weekday appointments stay open."],["Al cerrar cada visita, registramos el servicio y cuándo quiere volver la clienta. Si acepta recordatorios, el agente propone horarios y le recuerda los beneficios que puede usar.","At checkout we record the service and when the client wants to return. If she opts in to reminders, the agent suggests times and highlights available rewards."],["Clientas que vuelven a reservar, ocupación por turno y margen por servicio.","Rebooking rate, bookings per shift and margin per service."],["Quiero volver a hacerme el semipermanente con Laura.","I’d like to book another gel manicure with Laura."],["Laura tiene un espacio el jueves a las 5 p. m. Tienes un bono disponible. ¿Quieres que lo tenga en cuenta para esta cita?","Laura has an opening on Thursday at 5 p.m. You have a reward available. Would you like to use it for this appointment?"],["Sí, usar mi bono","Yes, use my reward"],["Te envío la opción de reserva con Laura y dejo anotado el bono para que lo validen en recepción.","I’ll send the booking option with Laura and flag the reward for reception to verify."],["La ficha de la clienta vincula su visita anterior, la nueva reserva y el bono pendiente de validación.","The client record connects the previous visit, new booking and reward awaiting verification."]],[["Cejas y pestañas","Brows & lashes"],["De una pregunta por precio a una reserva","From a price question to a booking"],["Un anuncio genera mensajes, pero el equipo envía el catálogo completo a cada persona. Muchas se van sin saber qué opción reservar.","An ad generates messages but everyone receives the full catalog. Many leave without knowing which service to book."],["Creamos una página por servicio con trabajos reales, duración y precio. El agente retoma la consulta desde el anuncio y coordina la valoración cuando hace falta.","We build service pages with real examples, timings and prices. The agent continues from the ad and arranges a consultation when needed."],["Reservas por anuncio, costo por cita atendida y regreso a retoques.","Bookings by ad, cost per attended appointment and return visits."],["Vi el video de cejas. ¿También hacen solo diseño?","I saw the brow video. Do you offer shaping on its own?"],["Sí, puedes reservar solo diseño. Te comparto los trabajos del estudio y la tarifa. ¿Quieres ver horarios para este sábado?","Yes, you can book shaping alone. I’ll share examples and the rate. Would you like to see times for Saturday?"],["Ver horarios","View times"],["Hay espacio a las 9 a. m. y a la 1 p. m. ¿Cuál te funciona mejor?","We have 9 a.m. and 1 p.m. openings. Which is better for you?"],["La asesora ve qué anuncio originó la conversación, el servicio elegido y el horario pendiente.","The advisor sees the ad, selected service and pending time."]],[["Spa y bienestar","Spas and wellness"],["Un bono de regalo que termina en una visita","A gift voucher that becomes a visit"],["Alguien compra un bono para regalar. La persona que lo recibe escribe semanas después y nadie encuentra con facilidad qué incluye o cuándo puede usarlo.","Someone buys a gift voucher. The recipient reaches out weeks later, and staff struggle to find what it covers or when it can be used."],["Conectamos la venta del bono con su registro de uso y revisamos la disponibilidad de cabina y terapeuta antes de ofrecer un horario.","We link the sale to the redemption record and check room and therapist availability before offering a time."],["Bonos vendidos y redimidos, ocupación de cabinas y reservas posteriores a la visita.","Vouchers sold and redeemed, room occupancy and repeat bookings."],["Me regalaron un bono para masaje. ¿Puedo usarlo el sábado?","I received a massage voucher. Can I use it on Saturday?"],["Te ayudo con la reserva. Para revisar la disponibilidad, ¿el bono es individual o para pareja?","I can help you book. To check availability, is it for one person or a couple?"],["Para dos personas","For two"],["Hay un turno para dos el sábado a las 11 a. m. Recepción puede validar tu bono antes de confirmar. ¿Te funciona ese horario?","There’s a couples slot on Saturday at 11 a.m. Reception can verify your voucher before confirming. Does that time work?"],["El equipo recibe una solicitud para dos personas, el horario tentativo y la tarea de validar el bono.","The team receives the tentative time, group size and a task to verify the voucher."]],[["Peluquería","Hair salons"],["Reservar el tiempo que necesita cada servicio","Book the time each service needs"],["Una clienta reserva un corte y al llegar pide también color. El estilista necesita más tiempo y las siguientes citas se retrasan.","A client books a haircut and asks for color on arrival. The stylist needs more time, delaying the rest of the day."],["Configuramos la agenda por servicio y estilista. Antes de confirmar, el agente aclara qué quiere la clienta. Si hace falta una valoración, la solicita al equipo.","We set up schedules by service and stylist. The agent checks what the client wants before confirming and requests a professional assessment when needed."],["Horas ocupadas por estilista, ingreso por hora y porcentaje de clientas que vuelven.","Hours booked per stylist, revenue per hour and percentage of clients who return."],["¿Tienen cita el viernes para arreglarme el pelo?","Do you have an appointment on Friday for my hair?"],["¿Quieres reservar solo corte o también necesitas color? Así busco un espacio con tiempo suficiente.","Would you like just a haircut or color as well? That helps me find a long enough slot."],["Corte y color","Cut and color"],["Voy a pedirle al colorista que revise el tiempo que necesita. ¿Te queda mejor en la mañana o en la tarde?","I’ll ask the colorist to check the time needed. Would morning or afternoon work better?"],["El colorista recibe la solicitud completa antes de bloquear la agenda del viernes.","The colorist gets the complete request before blocking Friday’s calendar."]],[["Consultores","Consultants"],["De la llamada inicial a una propuesta concreta","From discovery call to clear proposal"],["Tu calendario se llena de llamadas exploratorias. Al terminar, quedan propuestas sin fecha de decisión y horas de preparación difíciles de cobrar.","Discovery calls fill the calendar. Proposals sit without a decision date and preparation time goes unpaid."],["Antes de la reunión, el agente recoge el objetivo y confirma quién participará en la decisión. Diseñamos una oferta de diagnóstico con alcance definido y dejamos el seguimiento de la propuesta a cargo de una persona.","Before the meeting, the agent collects the goal and confirms who is involved in the decision. We design a defined diagnostic offer and assign ownership of proposal follow-up."],["Reuniones que pasan a propuesta, propuestas aceptadas y margen por hora de consultoría.","Meetings leading to a proposal, acceptance rate and margin per consulting hour."],["¿Me puedes cotizar una consultoría comercial para mi equipo?","Can you quote sales consulting for my team?"],["Claro. Para preparar la primera reunión, ¿qué les urge resolver? ¿Les llegan pocas consultas o les cuesta cerrar las ventas?","Of course. To prepare for the first meeting, what matters most right now? Are you short on inquiries or having trouble closing deals?"],["Nos cuesta cerrar","We struggle to close"],["Lo dejo anotado para el consultor. ¿Qué días podría reunirse la persona que dirige ventas?","I’ll pass that on to the consultant. When would your sales lead be available to meet?"],["El consultor recibe el objetivo comercial y una tarea para coordinar la reunión con quien dirige ventas.","The consultant receives the commercial goal and a task to schedule a meeting with the sales lead."]],[["Psicólogos","Psychologists"],["Agendar una primera sesión con privacidad","Book a first session privately"],["Una persona pregunta por una consulta virtual fuera del horario de recepción. Quiere conocer la tarifa y la disponibilidad sin tener que explicar su situación por chat.","Someone asks about a remote appointment after hours. They want rates and availability without explaining their situation over chat."],["Preparamos una página con la modalidad, las tarifas y las condiciones de reserva. El agente se limita a la agenda y las dudas administrativas. Las preguntas personales pasan al psicólogo.","We prepare a page with formats, rates and booking terms. The agent handles scheduling and administrative questions. Personal questions go to the psychologist."],["Tiempo hasta la primera respuesta, primeras sesiones atendidas y cancelaciones con aviso.","Time to first response, first sessions attended and cancellations with notice."],["¿Atienden virtual? Quiero reservar una primera sesión.","Do you offer online appointments? I’d like to book a first session."],["Sí, tenemos sesiones virtuales. Para agendar basta con elegir un horario. ¿Prefieres en la mañana o en la tarde?","Yes, we offer video sessions. You only need to choose a time to book. Would you prefer morning or afternoon?"],["En la tarde","Afternoon"],["Hay disponibilidad el jueves a las 4 p. m. Puedo compartirte la tarifa y el enlace de reserva para que lo revises.","Thursday at 4 p.m. is available. I can send the fee and booking link for you to review."],["Recepción ve la modalidad y el horario solicitado. El registro comercial queda separado de la información clínica.","Reception sees the format and requested time. The booking record is separate from clinical information."]],[["Terapeutas","Therapists"],["Reprogramar sin perder el seguimiento","Reschedule without losing track"],["Cuando una persona pide cambiar una sesión, el mensaje queda pendiente entre varias conversaciones. El profesional acaba coordinando los cambios entre una atención y otra.","A rescheduling request gets lost in a busy inbox. The practitioner ends up making calendar changes between sessions."],["Configuramos recordatorios y un proceso para cambiar la cita según la disponibilidad del terapeuta. Las decisiones sobre frecuencia y continuidad de las sesiones corresponden al profesional y al paciente.","We set up reminders and rescheduling around the therapist’s availability. The practitioner and patient decide on frequency and ongoing care."],["Solicitudes de cambio resueltas, cancelaciones a tiempo y horas administrativas del equipo.","Rescheduling requests resolved, timely cancellations and administrative hours."],["Necesito mover mi sesión de fisioterapia del martes.","I need to move my Tuesday physiotherapy session."],["Te ayudo con el horario. Tu terapeuta tiene disponibilidad el miércoles a las 8 a. m. ¿Quieres solicitar ese espacio?","I can help with scheduling. Your therapist is available on Wednesday at 8 a.m. Would you like to request that slot?"],["Solicitar el miércoles","Request Wednesday"],["Le paso el cambio a recepción. Conservamos la cita anterior hasta que te confirmen el nuevo horario.","I’ll pass this to reception. Your original appointment stays in place until the new time is confirmed."],["El equipo recibe una tarea de reprogramación y confirma el cambio antes de liberar el turno original.","Staff receive a rescheduling task and confirm the change before releasing the original slot."]],[["Otros servicios","Other services"],["Que cada cotización tenga un responsable","Give each quote an owner"],["En una agencia, una consultora o una empresa de remodelación, preparar una propuesta toma tiempo. A veces nadie vuelve a hablar con el cliente después de enviarla.","At an agency, consultancy or renovation firm, preparing a proposal takes time. Sometimes no one follows up after it is sent."],["Definimos qué datos hacen falta para cotizar, quién agenda la reunión y cuándo retomar la propuesta. El CRM distingue lo pendiente de una negociación que ya terminó.","We define what a quote requires, who books the meeting and when to follow up. The CRM distinguishes a pending conversation from a closed deal."],["Propuestas aceptadas, días hasta el cierre y rentabilidad por proyecto.","Proposals accepted, days to close and project profitability."],["Quiero cotizar la remodelación de mi cocina.","I’d like a quote for a kitchen renovation."],["Para saber si podemos visitarte, ¿en qué ciudad está el inmueble?","To see if we can arrange a visit, what city is the property in?"],["En Bucaramanga","In Bucaramanga"],["Cubrimos esa zona. Si tienes fotos del espacio, puedes compartirlas para que el diseñador prepare la visita.","We cover that area. You can share photos of the space so the designer can prepare for the visit."],["La oportunidad pasa al diseñador con el tipo de proyecto, la ciudad y el siguiente paso.","The designer receives the project type, city and next step."]]], genericES="Hola Samuel, me interesa Escala para empresas de servicios. Quiero revisar el plan de 12 meses y saber si todavía hay cupos de USD 5.000.",genericEN="Hi Samuel, I am interested in Escala for service businesses. Can we review the 12-month program and availability at USD 5,000?";
+
+ const get=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
+ const tr=(es,en)=>document.documentElement.lang==='en'?en:es;
+ const put=(id,s)=>get(id).textContent=s;
+ let industry=0,selected=false,branch='',currency='COP',rate=120;
+ const amounts={COP:['20000000','200000','140'],USD:['6000','60','140']};
+ const fields=['monthly','fee','capacity'];
+ const raw=v=>v.replace(/\D/g,'');
+ const fmt=n=>n.toLocaleString(tr('es-CO','en-US'),{maximumFractionDigits:0});
+ const money=n=>currency+' '+fmt(n);
+ const pressed=(selector,test)=>all(selector).forEach(b=>b.setAttribute('aria-pressed',String(test(b))));
+ function renderDemo(){
+   const entry=scenarios[industry], s=i=>tr(...entry[i]);
+   pressed('[data-sector]',b=>Number(b.dataset.sector)===industry);
+   ['example-title','issue','action','metric','ask','reply','pick'].forEach((id,i)=>put(id,s(i+1)));
+   get('choices').hidden=!!branch;get('answered').hidden=get('reset-demo').hidden=!branch;
+   if(branch){
+     const human=branch==='human';
+     put('chosen',human?tr('Hablar con una persona','Talk to a person'):s(7));
+     put('replied',human?tr('Claro. Le paso tu solicitud al equipo para que continúe la conversación contigo.','Of course. I’ll pass your request to the team so a person can continue the conversation.'):s(8));
+     put('handoff',human?tr('Se pausa la respuesta automática y se asigna la conversación a una persona del equipo.','Automated replies pause and the conversation is assigned to a team member.'):s(9));
+   }
+   all('a[data-intent]').forEach(a=>{
+     const intent=a.dataset.intent;
+     let message=tr(genericES,genericEN);
+     if(intent==='sector'&&selected)message=tr('Hola Samuel, me interesa Escala para empresas de servicios. Elegí el ejemplo de '+s(0).toLowerCase()+' y quiero revisar cómo aplicarlo en mi negocio.','Hi Samuel, I chose the '+s(0).toLowerCase()+' example. I’d like to discuss using Escala in my business.');
+     if(intent==='price')message=tr('Hola Samuel, quiero consultar la disponibilidad de los dos cupos de Escala para servicios a USD 5.000 por los 12 meses.','Hi Samuel, could we discuss availability for the two 12-month Escala spots at USD 5,000?');
+     a.href='https://wa.me/573028289997?text='+encodeURIComponent(message);
+   });
+ }
+ all('[data-sector]').forEach(b=>b.addEventListener('click',()=>{industry=Number(b.dataset.sector);selected=true;branch='';renderDemo()}));
+ function reply(next){branch=next;renderDemo();get(next?'reset-demo':'pick').focus({preventScroll:true})}
+ get('pick').onclick=()=>reply('option');get('person').onclick=()=>reply('human');get('reset-demo').onclick=()=>reply('');
+ function calculate(){
+   const [monthly,fee,cap]=amounts[currency].map(Number);
+   pressed('[data-cur]',b=>b.dataset.cur===currency);
+   pressed('[data-mult]',b=>Number(b.dataset.mult)===rate);
+   const fill=get('capacity-fill');
+   if(!monthly||!fee||!cap){
+     put('amount','—');put('sum',tr('Ingresa tres valores mayores que cero para simular tu meta.','Enter three values greater than zero to model your target.'));put('capacity-copy','');fill.style.width='0%';return;
+   }
+   const target=Math.ceil(monthly*rate/100),services=Math.ceil(target/fee),short=services-cap,needed=Math.ceil(target/cap);
+   put('amount',money(target));
+   put('sum',tr('Para llegar a esa cifra necesitas '+fmt(services)+(services===1?' servicio al mes.':' servicios al mes.')+' Tu capacidad es de '+fmt(cap)+'.','That requires '+fmt(services)+(services===1?' service':' services')+' a month. Your capacity is '+fmt(cap)+'.'));
+   fill.style.width=Math.min(100,100*cap/services)+'%';
+   let detail;
+   if(monthly>fee*cap)detail=tr('Tu facturación actual supera lo que puedes atender con esos datos. Revisa el valor por servicio y la capacidad mensual.','Your current revenue exceeds the capacity implied by these inputs. Check the average sale and monthly capacity.');
+   else if(short>0)detail=tr((short===1?'Te falta ':'Te faltan ')+fmt(short)+(short===1?' espacio al mes.':' espacios al mes.')+' Con la capacidad actual, el valor medio tendría que subir a '+money(needed)+'.','You need '+fmt(short)+(short===1?' more slot':' more slots')+' per month. With current capacity, the average sale would need to reach '+money(needed)+'.');
+   else if(short===0)detail=tr('La meta ocupa toda tu capacidad. Revisa las cancelaciones y las ausencias antes de ampliar la pauta.','The goal takes all available slots. Review cancellations and no-shows before increasing ad spend.');
+   else detail=tr('La meta cabe en tu capacidad actual. '+(short===-1?'Te quedaría 1 espacio libre.':'Te quedarían '+fmt(-short)+' espacios libres.')+' Revisa cuántas consultas terminan en una venta.','The target fits current capacity with '+fmt(-short)+(short===-1?' spare slot.':' spare slots.')+' Check how many inquiries turn into sales.');
+   put('capacity-copy',detail);
+ }
+ function refresh(){
+  fields.forEach((id,i)=>{const v=amounts[currency][i];get(id).value=v?fmt(+v):''});
+  calculate();
+ }
+ fields.forEach((id,i)=>{
+   const input=get(id);
+   input.addEventListener('input',()=>{
+     const prior=raw(input.value.slice(0,input.selectionStart)).length;
+     const value=raw(input.value).slice(0,[12,11,7][i]);
+     amounts[currency][i]=value;
+     input.value=value?fmt(Number(value)):'';
+     let pos=0,count=0;
+     while(count<prior&&pos<input.value.length){if(/[0-9]/.test(input.value[pos]))count++;pos++}
+     input.setSelectionRange(pos,pos);
+     calculate();
+   });
+ });
+ all('[data-cur]').forEach(b=>b.onclick=()=>{currency=b.dataset.cur;refresh()});
+ all('[data-mult]').forEach(b=>b.onclick=()=>{rate=Number(b.dataset.mult);calculate()});
+ get('restore-calc').onclick=()=>{amounts[currency]=currency==='COP'?['20000000','200000','140']:['6000','60','140'];rate=120;refresh()};
+ const pause=get('pause');
+ function setPause(){pause.setAttribute('aria-label',pause.getAttribute('aria-pressed')==='true'?tr('Reanudar movimiento','Resume motion'):tr('Pausar movimiento','Pause motion'))}
+ new MutationObserver(setPause).observe(pause,{attributes:true,attributeFilter:['aria-pressed']});
+
+ const search=get('dir-input'),more=get('expand-dir'),rows=all('#sector-table tbody tr');
+ let expanded=false;
+ const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\w ]+/g,' ');
+ const synonyms=['abogado abogada bufete abogados','medico medica doctor doctora medicina consultorio clinica salud dentista odontologo','psicologo psicologa psicologia psicoterapia terapeuta','terapeuta terapeutas terapista rehabilitacion fisioterapia fonoaudiologia terapia','spa bienestar masajes masajista','peluqueria peluquero peluquera barbero cabello salon salones pelo','cejas uñas unas cejistas lashes manicure pedicure spa de uñas','estetica belleza facial depilacion','consultor consultora consultoria consultores coach asesoria','contador contadora contaduria seguros finanzas','educacion cursos colegio tutor profesores','deporte gimnasio nutricionista gym yoga','inmobiliaria inmobiliario constructor arquitecto remodelaciones','limpieza domicilio plomero tecnico mantenimiento','taller carro automotriz automoviles','veterinaria veterinario mascotas','turismo hotel restaurante viajes','fotografia eventos fotografo bodas','outsourcing b2b empresas logistica software','transporte viajes traslado mudanza'];
+ const sources=rows.map((r,i)=>norm(synonyms[i]+' '+[...r.querySelectorAll('span')].map(x=>x.textContent+' '+x.dataset.en).join(' ')));
+ function filter(){
+  const words=norm(search.value).trim().split(/\s+/).filter(t=>t&&!['y','o','de','del','la','el','para','and','of'].includes(t));
+  let matches=0,shown=0;
+  rows.forEach((row,i)=>{
+    const hit=words.every(q=>sources[i].split(/\s+/).some(w=>w.startsWith(q)));
+    if(hit)matches++;
+    row.hidden=!hit||(!words.length&&!expanded&&i>=9);
+    if(!row.hidden)shown++;
+  });
+  get('empty-dir').hidden=!!matches;
+  more.hidden=!!words.length;
+  more.setAttribute('aria-expanded',String(expanded));
+  more.textContent=expanded?tr('Mostrar menos','Show fewer'):tr('Ver los 20 sectores','See all 20 industries');
+  put('dir-count',tr('Mostrando '+shown+' de '+rows.length+' sectores','Showing '+shown+' of '+rows.length+' industries'));
+  search.placeholder=tr('Ej. peluquería, spa o psicólogo','Try hair salon, spa or therapist');
+ }
+ search.addEventListener('input',filter);
+ more.onclick=()=>{
+   expanded=!expanded;filter();
+   const focus=expanded?rows[9]:get('directorio');
+   focus.scrollIntoView({block:'start'});
+ };
+
+ function render(){
+   filter();
+   renderDemo();refresh();setPause();
+   document.querySelector('.currencies').setAttribute('aria-label',tr('Moneda','Currency'));
+   document.querySelector('.mults').setAttribute('aria-label',tr('Meta de crecimiento','Growth goal'));
+   document.querySelector('.switcher').setAttribute('aria-label',tr('Sector','Industry'));
+ }
+ if(typeof initLanguage==='function')initLanguage(render);
+ else render();
+
+});
+</script>
+</body></html>
