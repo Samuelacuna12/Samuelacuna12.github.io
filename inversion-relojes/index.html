@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#160808">
+<title>DEIMOS · Propuesta de inversión | Samuel Acuña</title>
+<link rel="icon" href="/deimos/identidad/simbolo-dos-caballos.svg">
+<style>@font-face{font-family:DM;src:url("/assets/home/dm-sans.woff2") format('woff2');font-weight:100 900;font-display:swap}
+:root{--paper:#f8f5ef;--ink:#221b19;--dim:#635953;--wine:#681d1a;--gold:#dfb997;--line:#221b1933;--serif:Cochin,Baskerville,"Times New Roman",serif;--ease:cubic-bezier(.23,1,.32,1);--left:clamp(42px,6.8vw,165px);--edge:clamp(32px,4.2vw,96px);--head:clamp(75px,10svh,105px);--foot:clamp(70px,10svh,116px);--gap:clamp(32px,6.3vw,135px);--font:clamp(15px,1.16vw,21px);--small:clamp(12px,.95vw,17px)}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scrollbar-width:thin;scrollbar-color:#927466 #191311}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--font)/1.48 DM,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0}
+p{color:var(--dim);text-wrap:pretty}
+a,button{color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit}
+a{text-decoration:none}
+button{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;gap:12px}
+button:disabled{opacity:.38;cursor:default}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #b37943;outline-offset:5px}
+img{display:block;max-width:100%}
+.icon{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:1.55;flex:none}
+.icons{position:absolute;opacity:0;height:0;width:0}
+.dark{--paper:#170909;--dim:#dfd3c8;--ink:#fff7eb;--line:#ffede340;--wine:var(--gold);color:var(--ink);background:var(--paper)}
+.chrome{position:fixed;z-index:5;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding-inline:var(--edge);pointer-events:none;color:var(--ink);font-size:clamp(13px,1.03vw,18px);background:transparent}
+.chrome>*{pointer-events:auto}
+#mast{top:0;height:var(--head)}
+#progress{bottom:0;height:var(--foot)}
+.brand{gap:10px}
+.brand img{width:clamp(110px,9.4vw,172px);height:auto}
+.brand .horses{width:clamp(58px,4.8vw,90px)}
+.dark .brand img{filter:brightness(0) invert(97%) sepia(16%) saturate(232%)}
+.tools,.navbtns,.step{display:flex;align-items:center}
+.tools button{min-height:44px}
+#screen{width:46px;margin-right:-12px;position:relative;margin-left:26px}
+#screen:before{position:absolute;content:'';height:18px;width:1px;background:var(--line);left:-7px}
+.step{font-variant-numeric:tabular-nums;gap:14px}
+.meter{background:var(--line);width:clamp(96px,10vw,220px);height:1px;position:relative}
+.meter i{position:absolute;inset:0;background:currentColor;transform:scaleX(.1);transform-origin:left}
+.step>span:nth-child(3){opacity:.7}
+#chapter{padding-left:16px;border-left:1px solid var(--line);margin-left:3px}
+.navbtns{gap:12px}
+.navbtns button{width:clamp(44px,3.55vw,64px);height:auto;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--ink) 60%,transparent);border-radius:50%}
+#prev svg{transform:rotate(180deg)}
+#next{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#next.first svg{transform:rotate(-90deg)}
+main>section{min-height:100svh;position:relative;isolation:isolate;scroll-snap-align:start;display:grid;align-items:center;padding:calc(var(--head) + 12px) var(--left) calc(var(--foot) + 12px);overflow:clip}
+.wrap{width:100%;max-width:1660px;margin:auto;min-width:0;position:relative}
+.two{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:var(--gap)}
+.two>*{min-width:0}
+.eyebrow,.scalefoot,.sum,.line,.art figcaption,.bars figcaption,.presets,.switch,.dhead,.control label{display:flex;justify-content:space-between;align-items:center}
+.eyebrow{gap:15px;justify-content:start;font-size:clamp(10px,.82vw,14px);line-height:1.4;text-transform:uppercase;letter-spacing:.185em;font-weight:600;color:var(--wine);margin-bottom:clamp(16px,2.65svh,33px)}
+.eyebrow:before{content:'';width:38px;height:1px;background:currentColor}
+h1,h2,h3,.metrics dd,.bar b,.stages h3,.amount strong,.deals strong,.paybacks strong,.sum strong{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(73px,min(6.65vw,11.7svh),155px);line-height:.99}
+h2{font-size:clamp(48px,min(5.05vw,8.9svh),106px)}
+h3{font-size:clamp(25px,2.28vw,48px);letter-spacing:-.025em}
+em{color:var(--wine)}
+.lead{font-size:clamp(16px,1.3vw,24px);line-height:1.49;letter-spacing:-.012em;margin-top:clamp(15px,2.65svh,30px);max-width:55ch;color:var(--ink)}
+.lead+p{margin-top:1em}
+.fine{font-size:var(--small);line-height:1.45}
+.textlink,.primary{display:inline-flex;align-items:center;gap:20px;font-size:clamp(14px,1.08vw,19px);font-weight:500;min-height:44px}
+.textlink{border-bottom:1px solid currentColor;padding:6px 0}
+.textlink .icon{width:1.38em}
+.primary{background:var(--ink);color:var(--paper);padding:15px 25px;min-height:50px}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cover .photo{object-position:65% 50%}
+.cover:before,.closing:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,3,3,.50),rgba(25,3,3,.12) 47%,transparent 70%),linear-gradient(0deg,#0b05058c,transparent 17%,transparent 83%,#0b05056b)}
+.hero{width:53%}
+.hero h1{white-space:nowrap}
+.hero .eyebrow{margin-bottom:clamp(20px,3.4svh,46px)}
+.hero .lead{max-width:43ch;color:#e5dbd1;margin-top:clamp(18px,3.3svh,43px)}
+.hero .textlink,.finalcopy .primary{margin-top:clamp(22px,4.5svh,56px)}
+.pilot{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:8vw}
+.metrics{display:flex;gap:3.4vw;margin-top:clamp(24px,4svh,55px);border-top:1px solid var(--line);padding-top:clamp(16px,2svh,28px)}
+.metrics>div{display:flex;flex-direction:column-reverse;gap:6px}
+.metrics dt{font-size:var(--small);color:var(--dim)}
+.metrics dd{font-size:clamp(34px,3.4vw,75px);color:var(--wine)}
+.bars figcaption,.art figcaption,.sum,.projection figcaption,.paybacks span,.step{font-size:clamp(13px,1.03vw,19px)}
+.bars figcaption span,.paybacks span{display:flex;gap:8px;align-items:center}
+.bars figcaption span:before,.paybacks span:before{content:'';display:inline-block;width:9px;height:9px;background:var(--wine)}
+.bars figcaption span+span:before{border-radius:50%;background:#866238}
+.columns{display:flex;align-items:end;justify-content:space-evenly;border-bottom:1px solid var(--line);padding:64px 0 22px;background:repeating-linear-gradient(to bottom,transparent 0 calc(25% - 1px),#221b1912 calc(25% - 1px) 25%);background-size:100% calc(100% - 84px);background-repeat:no-repeat}
+.columns>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:29%;height:clamp(232px,36svh,505px)}
+.bar{position:relative;background:var(--wine);height:calc(var(--h) * .72);flex:none;width:63%;transform-origin:bottom}
+.columns>div:first-child .bar{background:#b78e7f}
+.columns>div:nth-child(2) .bar{background:#95594b}
+.bar b{position:absolute;bottom:100%;text-align:center;left:0;right:0;margin:0 0 8px;font-size:clamp(33px,3.2vw,70px)}
+.columns span{margin:14px 0 2px;font-weight:500}
+.columns small{color:#77522d;font-variant-numeric:tabular-nums;font-size:.95em}
+.columns span,.columns small{flex:none}
+.sum{padding:17px 0 13px;gap:12px}
+.sum small{font-size:1em;color:var(--dim)}
+.sum strong{font-size:clamp(28px,2.45vw,55px);color:var(--wine)}
+.product{--paper:#351011;background:linear-gradient(108deg,#240b0b,#511613)}
+.product .lead,.operation .lead{color:var(--dim)}
+.series{margin:clamp(18px,3.5svh,44px) 0 18px;border-top:1px solid var(--line)}
+.series button{width:100%;padding:clamp(12px,2.25svh,28px) 0;border-bottom:1px solid var(--line);justify-content:space-between;gap:6px}
+.series button span:first-child{display:flex;align-items:baseline;gap:1vw;font:400 clamp(22px,2.2vw,47px)/1.1 var(--serif)}
+.series small{font:400 var(--small)/1.3 DM;color:var(--dim)}
+.series button span+span{margin-left:auto;font-size:.94em;white-space:nowrap}
+.series .icon{margin-left:12px;width:20px;opacity:0}
+.series [aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.series [aria-pressed=true] .icon{opacity:1}
+.frame{position:relative;aspect-ratio:4/3;max-height:61svh;margin:auto}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;outline:1px solid #ffffff1a;outline-offset:-1px;transition:opacity 220ms var(--ease)}
+.away{opacity:0}
+.art{justify-self:center;max-width:100%;width:100%}
+.art figcaption{margin-top:13px;color:var(--dim);gap:20px}
+.art a{color:var(--ink);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:40px;border-bottom:1px solid var(--line)}
+.art .icon{width:1.1em}
+.operation{grid-template-columns:.93fr 1.07fr}
+.watchart{position:relative;width:min(100%,65svh);aspect-ratio:1;justify-self:center;display:grid;place-items:center}
+.watchart img{width:80%;filter:drop-shadow(2px 14px 14px #421e0f1f)}
+.ticks{position:absolute;inset:0;width:100%;stroke:var(--wine);stroke-width:1;opacity:.6}
+.flow{list-style:none;padding:0;margin:clamp(16px,3.1svh,42px) 0 15px;counter-reset:flow}
+.flow li{border-top:1px solid var(--line);display:grid;align-items:baseline;grid-template-columns:1.8em 28% 1fr;gap:10px;padding:clamp(10px,1.45svh,22px) 0;counter-increment:flow}
+.flow li:before{content:counter(flow,decimal-leading-zero);color:var(--wine);font-size:var(--small)}
+.flow h3{font-size:clamp(21px,1.8vw,36px)}
+.flow p{font-size:.95em;line-height:1.4}
+.scale{--paper:#1b1515;background:radial-gradient(ellipse at 86% 8%,#47201c,#1d1413 68%)}
+.scale .lead,.offers .lead{max-width:72ch;color:var(--dim)}
+.stages{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5.4vw;margin:clamp(32px,6svh,77px) 0;position:relative}
+.stages h3{font-size:clamp(62px,min(7.9vw,14svh),168px);margin-bottom:8px}
+.stages>div:before{display:block;content:'';width:100%;height:1px;background:var(--line);margin-bottom:clamp(14px,2.6svh,30px)}
+.stages>div:last-child:before{background:var(--gold)}
+.stages>div:last-child h3{color:var(--gold)}
+.stages span{font-size:1.08em;font-weight:600}
+.stages p{margin-top:10px}
+.scalefoot{gap:28px;border-top:1px solid var(--line);padding-top:clamp(13px,2svh,32px)}
+.scalefoot p{max-width:70ch;font-size:.93em}
+.scalefoot .textlink{white-space:nowrap}
+#simulador{background:#fcfaf6}
+.modelgrid,.recovery{margin-top:clamp(18px,3.5svh,50px);grid-template-columns:1fr 1.16fr;gap:7.5vw}
+.model h2,.offers h2,#recuperacion h2{font-size:clamp(42px,min(4.55vw,8svh),99px)}
+.presets,.switch{border:1px solid #918681;display:flex}
+.presets button,.switch button{flex:1;font-size:clamp(13px,1.02vw,19px);line-height:1.2;min-height:45px;padding:6px;white-space:nowrap}
+.presets button+button,.switch button+button{border-left:1px solid #918681}
+.presets [aria-pressed=true],.switch [aria-pressed=true]{background:var(--wine);color:#fff}
+#reset{flex:0 0 46px}
+.control{margin:clamp(9px,1.65svh,22px) 0}
+.control label{font-size:clamp(14px,1.12vw,20px);gap:10px}
+.control output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--wine);white-space:nowrap;font-size:1.09em}
+input[type=range]{width:100%;cursor:pointer;display:block;margin:1px 0;height:28px;-webkit-appearance:none;appearance:none;background:linear-gradient(to right,var(--wine) var(--value),#c7bdb1 var(--value)) center/100% 3px no-repeat}
+input[type=range]::-webkit-slider-thumb{width:17px;height:17px;border:0;border-radius:50%;-webkit-appearance:none;background:var(--wine)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:var(--wine)}
+.controls .fine{margin-top:15px}
+.controls .textlink,.recovery .textlink{color:var(--wine);font-weight:600}
+.amount{padding:clamp(16px,2svh,28px) 6%;background:var(--wine);color:#fff8ef;display:flex;flex-direction:column;align-items:flex-start}
+.amount span,.amount p{font-size:clamp(13px,1.05vw,19px);color:#f4e6da}
+.amount strong{font-size:clamp(42px,min(4.1vw,7.5svh),93px);margin:5px 0;letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.line{font-variant-numeric:tabular-nums;gap:16px;font-size:clamp(14px,1.12vw,20px);padding:clamp(4px,.7svh,12px) 0;border-bottom:1px solid var(--line)}
+.line b{font-weight:500;text-align:right;white-space:nowrap}
+.line span{color:var(--dim)}
+.line.total{font-weight:600;border:0}
+.total b,.emphasized b{font-weight:700}
+.emphasized,.line.total{padding:clamp(8px,1.2svh,18px) 0}
+.line.total span,.emphasized span{color:var(--ink)}
+.ledger .fine{margin-top:6px}
+.offers{--paper:#211716;background:linear-gradient(125deg,#291516,#160e0c)}
+.deals{display:grid;grid-template-columns:1fr 1fr;margin:clamp(25px,5svh,70px) 0;gap:6vw}
+.deals article{border-top:1px solid var(--gold);padding-top:clamp(15px,2.5svh,36px);min-width:0;display:flex;flex-direction:column}
+.deals h3{color:var(--gold);font-size:clamp(25px,2.2vw,48px)}
+.deals strong{display:block;margin:clamp(9px,1.3svh,19px) 0;font-size:clamp(48px,min(4.75vw,8.75svh),108px);letter-spacing:-.025em}
+.deals p{max-width:45ch;margin-bottom:clamp(15px,2.8svh,40px);flex:1}
+.deals .line{border:none;border-top:1px solid var(--line);padding:clamp(8px,1.35svh,17px) 0}
+.deals b{font-weight:600}
+.recovery{align-items:start}
+.recovery .lead{margin:0 0 clamp(22px,4svh,54px)}
+#cashinputs .control{margin-bottom:clamp(18px,3svh,42px)}
+.switch{margin-bottom:clamp(12px,2svh,26px)}
+.paybacks{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-block:1px solid var(--line);padding:clamp(14px,2svh,33px) 0}
+.paybacks strong{display:block;color:var(--wine);font-size:clamp(32px,min(3.5vw,6.2svh),75px);margin:8px 0;line-height:1.03}
+.paybacks div+div strong{color:#13575a}
+.paybacks div+div span:before{background:#13575a;border-radius:50%}
+.paybacks small{font-size:var(--small);color:var(--dim)}
+.paybacks .long{font-size:clamp(25px,2.1vw,44px)}
+.projection{margin:clamp(12px,2svh,32px) 0 6px}
+.projection figcaption{font-weight:500}
+#chart{display:block;width:100%;max-height:28svh;overflow:visible;font:13px DM;fill:var(--dim)}
+#expansion{background:#eee7dd}
+.gallery,.ideas{display:grid;gap:1.8vw}
+.gallery{margin:clamp(20px,3.2svh,51px) 0 clamp(20px,3.6svh,54px);grid-template-columns:repeat(3,1fr)}
+.gallery figure{position:relative;isolation:isolate}
+.gallery img{width:100%;height:clamp(160px,min(18.4vw,32svh),430px);object-fit:cover;outline:1px solid #0001;outline-offset:-1px}
+.gallery figcaption{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#190d06af);padding:15% 6% 5%;font:400 clamp(24px,2vw,42px)/1 var(--serif);color:#fff}
+.ideas{grid-template-columns:1fr 1fr;gap:5vw}
+.ideas p{margin-top:9px}
+#expansion .fine{border-top:1px solid var(--line);padding-top:15px;margin-top:clamp(16px,3.6svh,44px)}
+.closing:before{background:linear-gradient(90deg,#130705ed 0%,#1d090bbd 35%,#27110f0d 78%),linear-gradient(#1a08098c,transparent 25%,transparent 64%,#0e0606c4)}
+.closing .photo{object-position:63% 50%}
+.closing .finalcopy{width:54%}
+.closing .lead,.closing .fine{max-width:46ch}
+.finalcopy .primary{display:flex;width:fit-content}
+.finalcopy .textlink{margin-top:8px}
+.finalcopy .fine{margin-top:clamp(20px,4svh,58px)}
+dialog{width:min(92vw,560px);max-height:88svh;padding:clamp(22px,3vw,48px);border:none;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:#120708b0;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.dhead{margin-bottom:22px}
+.dhead h2{font-size:clamp(36px,3vw,56px)}
+.dhead button{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line)}
+#contents nav button{display:flex;justify-content:flex-start;width:100%;font:400 clamp(20px,1.7vw,32px)/1.1 var(--serif);min-height:45px;padding:10px 0;border-top:1px solid var(--line);text-align:left}
+#contents nav button[aria-current]{color:var(--wine);font-style:italic}
+#contents nav button span{font:500 13px DM;color:var(--wine);min-width:25px}
+#contents nav button svg{width:20px;margin-left:auto;height:20px}
+#assumptions .primary{margin-top:20px;width:100%}
+#method{width:min(92vw,690px);font-size:clamp(14px,1vw,18px)}
+.methodtext>*+*{margin-top:16px}
+.methodtext h3{margin-top:28px}
+.methodtext a{text-decoration:underline;text-underline-offset:2px;color:var(--wine)}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{padding:9px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+@media(hover:hover) and (pointer:fine){
+ .textlink:hover,.tools button:hover,.art a:hover,.primary:hover,#contents button:hover{opacity:.76}
+ .navbtns button:not(:disabled):hover{border-color:currentColor}
+ .series button:hover{color:var(--gold)}
+ .presets button:not([aria-pressed=true]):hover,.switch [aria-pressed=false]:hover{background:#ebddd4}
+}
+@media(prefers-reduced-motion:no-preference){
+ .meter i{transition:transform .25s var(--ease)}
+ .textlink svg,button,.primary{transition:transform .15s var(--ease),opacity .15s ease,background-color .15s ease}
+ button:not(:disabled):active,.primary:active{transform:scale(.96)}
+ @media(hover:hover) and (pointer:fine){.textlink:hover .icon{transform:translateX(3px)}}
+}
+@media(min-width:901px) and (max-height:760px){
+ :root{--head:67px;--foot:67px;--gap:4.5vw}
+ .hero .lead{font-size:17px}
+ .lead{font-size:16px}
+ .two .lead{margin-top:15px}
+ .modelgrid,.recovery{margin-top:18px}
+ .eyebrow{margin-bottom:14px}
+ .control{margin:7px 0}
+ .flow{margin:15px 0}
+ .flow li{padding:9px 0}
+ .stages,.deals{margin:25px 0}
+}
+@media(max-width:1100px) and (min-width:901px){
+ :root{--left:5.5vw;--gap:4.3vw}
+ .two{gap:4.2vw}
+ .series button span:first-child{flex-direction:column;gap:4px}
+ .flow li{grid-template-columns:1.2em 28% 1fr}
+ .frame{max-height:unset}
+ .hero h1{font-size:6.85vw}
+ .flow h3{font-size:20px}
+}
+@media(max-width:900px){
+ html{scroll-snap-type:none}
+ :root{--left:7vw;--edge:6vw;--head:68px;--foot:68px;--gap:34px;--font:16px;--small:13px}
+ .wrap{max-width:620px}
+ .two,.pilot,.operation,.modelgrid,.recovery{grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+ main>section{padding-top:calc(var(--head) + 22px);padding-bottom:calc(var(--foot) + 24px);min-height:100svh}
+ #mast:not(.cover-mode),#progress:not(.cover-mode){background:color-mix(in srgb,var(--paper) 95%,transparent)}
+ #mast:not(.cover-mode){border-bottom:1px solid var(--line)}
+ #progress:not(.cover-mode){border-top:1px solid var(--line)}
+ #progress{padding-bottom:env(safe-area-inset-bottom);height:calc(var(--foot) + env(safe-area-inset-bottom))}
+ .brand .horses{width:53px}
+ .brand img{width:102px}
+ .tools button{gap:9px}
+ .cover{align-items:end;background:#130504;min-height:100svh;padding-bottom:calc(var(--foot) + 5.2svh)}
+ .cover .photo{height:65%;object-position:63% 36%}
+ .cover:before{background:linear-gradient(#10030396,transparent 18%,transparent 28%,#130504 64%)}
+ .hero{width:100%;padding-top:30svh}
+ h1,.hero h1{font-size:clamp(51px,9vw,81px)}
+ .hero .lead{margin-top:20px}
+ .hero .eyebrow{margin-bottom:14px}
+ .hero .textlink{margin-top:20px}
+ .metrics{gap:9vw}
+ h2,.model h2,.offers h2,#recuperacion h2{font-size:clamp(40px,7.5vw,62px)}
+ .bar b{font-size:37px}
+ .columns>div{height:272px}
+ .sum strong{font-size:32px}
+ .frame{max-height:none}
+ .watchart{display:none}
+ .flow{margin-top:23px}
+ .flow li{padding:17px 0}
+ .stages{grid-template-columns:1fr;gap:21px;margin:32px 0}
+ .stages>div{display:grid;grid-template-columns:24% 1fr;gap:2px 24px;border-top:1px solid var(--line);padding-top:18px}
+ .stages>div:before{display:none}
+ .stages h3{grid-row:span 2;font-size:clamp(39px,8.2vw,65px)}
+ .stages span{font-size:16px}
+ .stages p{margin:4px 0 0}
+ .scalefoot{flex-direction:column;align-items:flex-start;gap:15px}
+ .control{margin:12px 0}
+ .control label,.line{font-size:16px}
+ .line{padding:8px 0}
+ .amount strong,.deals strong{font-size:clamp(40px,9vw,62px)}
+ .amount span,.amount p{font-size:14px}
+ .presets button,.switch button{font-size:15px}
+ .deals{grid-template-columns:1fr;gap:27px;margin:28px 0}
+ .deals p{max-width:none;margin-bottom:16px}
+ .deals .line{border-top:1px solid var(--line)}
+ .paybacks{gap:15px}
+ .paybacks strong{font-size:clamp(28px,7.4vw,44px)}
+ .paybacks small{display:block}
+ .projection{margin-top:22px}
+ #chart{max-height:none;font-size:16px}
+ .ideas{grid-template-columns:1fr;gap:22px}
+ .gallery{margin:28px 0;gap:10px}
+ .gallery img{height:29vw}
+ .gallery figcaption{font-size:clamp(19px,4vw,29px);padding:27px 9px 13px}
+ .closing .finalcopy{width:100%}
+ .closing .photo{object-position:66% center}
+ .closing:before{background:linear-gradient(#12050650,#11050547 20%,#170909ef 82%)}
+ .closing{align-items:end}
+ .closing .wrap{margin-bottom:0;padding-top:26svh}
+ .closing .lead,.finalcopy .fine{color:var(--ink)}
+ .finalcopy .primary{margin-top:20px}
+}
+@media(max-width:600px){
+ :root{--left:6.2vw;--edge:5.35vw;--head:63px;--foot:64px;--gap:29px;--font:15px;--small:12.5px}
+ .brand{gap:5px}
+ .brand img{width:96px}
+ .brand img.horses{width:46px}
+ #chapter{display:none}
+ .navbtns{gap:9px}
+ .step{gap:11px}
+ .eyebrow{font-size:10px;gap:11px;letter-spacing:.14em}
+ .eyebrow:before{width:24px}
+ .hero h1{font-size:clamp(41px,11.76vw,67px)}
+ .hero{padding-top:31svh}
+ .hero .lead{font-size:15px;max-width:42ch;margin-top:16px}
+ .cover{padding-bottom:calc(var(--foot) + 2.3svh)}
+ .cover .photo{height:54%;object-position:82% 40%}
+ .cover:before{background:linear-gradient(#10030396,transparent 15%,transparent 28%,#130504 54%)}
+ .hero .eyebrow{margin-bottom:13px}
+ .hero .textlink{margin-top:12px}
+ h2,.model h2,.offers h2,#recuperacion h2{font-size:clamp(34px,10vw,55px)}
+ .lead{margin-top:17px}
+ .series button span:first-child{flex-direction:column;gap:4px}
+ .series .icon{margin-left:0;width:16px}
+ .series button span+span{font-size:13px}
+ .art figcaption{font-size:12px;gap:10px}
+ .flow li{grid-template-columns:1.45em 1fr;gap:6px}
+ .flow p{grid-column:2}
+ .columns span,.columns small{font-size:13px}
+ .columns span{letter-spacing:-.04em}
+ .columns>div{height:215px}
+ .bars figcaption{font-size:12px}
+ .bars figcaption span{gap:5px}
+ .bar b{font-size:29px}
+ .stages>div{gap:0 16px}
+ .control label,.line{font-size:14px}
+ .control{margin:14px 0}
+ .presets button,.switch button{font-size:13px;padding:4px}
+ .line{gap:10px}
+ .amount strong,.deals strong{font-size:clamp(34px,10.25vw,56px)}
+ .deals h3{font-size:26px}
+ .paybacks span{gap:5px;font-size:12px}
+ .paybacks .long{font-size:22px}
+ .gallery{gap:5px}
+ .gallery img{height:38vw}
+ .gallery figcaption{padding:26px 5px 9px;font-size:clamp(17px,4.8vw,24px)}
+ .gallery figure:first-child img{object-position:75% 50%}
+ .closing .photo{height:70%;object-position:73% 30%}
+ .closing:before{background:linear-gradient(#15030488,transparent 24%,#170909f7 65%,#170909 70%)}
+ .closing .wrap{padding-top:31svh}
+ .finalcopy .fine{margin-top:22px}
+ .finalcopy .primary{padding:12px 17px}
+}
+@media(max-height:710px) and (max-width:600px){
+ .hero{padding-top:27svh}
+ .cover .photo{height:48%}
+ .cover:before{background:linear-gradient(#1003038a,transparent 19%,#130504 48%)}
+ .hero h1{font-size:min(11.5vw,6.75svh)}
+ .hero .lead{font-size:14px;line-height:1.42}
+ .cover{padding-bottom:calc(var(--foot) + 8px)}
+}
+@media print{
+ @page{size:1440px 930px;margin:0}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .chrome,dialog,button.textlink,.primary,.finalcopy a{display:none!important}
+ body{font-size:17px}
+ main>section{min-height:930px;max-height:930px;break-after:page;break-inside:avoid}
+ main>section:last-child{break-after:auto}
+ .anim,.bar,.watchart{transform:none!important;visibility:visible!important;opacity:1!important}
+}
+.transition{--paper:#171917;background:linear-gradient(116deg,#131817,#232927)}
+.references{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;margin:clamp(34px,6svh,70px) 0;padding:clamp(30px,5svh,68px) 0;border-block:1px solid var(--line);font:400 clamp(39px,4.6vw,94px)/1.05 var(--serif);letter-spacing:-.04em}
+.references span{display:flex;align-items:baseline;gap:.65vw;white-space:nowrap}
+.references i{font:italic .44em var(--serif);color:var(--gold);letter-spacing:0}
+.transition .fine{margin-top:4svh}
+.fine a{text-decoration:underline;text-underline-offset:3px}
+.line.subtotal{font-size:.93em;background:#ece6db}
+.subtotal span{color:var(--ink);padding-left:.5em}
+.subtotal b{padding-right:.5em}
+@media(max-width:900px){.references{grid-template-columns:1fr 1fr;gap:24px 10px;font-size:clamp(29px,6.8vw,50px)}.references span{gap:6px}}
+.pilotlogo{font:400 clamp(23px,1.95vw,41px)/1 var(--serif);letter-spacing:-.03em}
+#mast:not(.in-pilot) .pilotlogo,#mast.in-pilot .brand img{display:none}
+.scale .lead b{color:var(--ink);white-space:nowrap}
+@media(min-width:901px){
+ #mast.backdrop,#progress.backdrop{background:color-mix(in srgb,var(--paper) 97%,transparent)}
+}
+@media(min-width:901px) and (max-height:780px){
+ #simulador .line{padding:4px 0}#simulador .line.subtotal{padding-inline:6px}
+ #simulador .amount{padding-block:12px}
+ .operation .lead{margin-top:10px}
+ .flow li{padding:8px 0}
+}
+</style>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+<symbol id="unfull" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6m0 6h-6v6M9 21v-6H3"/></symbol>
+<symbol id="menuicon" viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16m0-16L4 20"/></symbol>
+<symbol id="reload" viewBox="0 0 24 24"><path d="M4.2 8a8.5 8.5 0 1 1 .1 8M4 2v6h6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 18v3h18v-3"/></symbol></defs></svg>
+<header id="mast" class="chrome dark">
+<button class="brand" data-go="inicio" aria-label="DEIMOS, portada"><span class="pilotlogo">Samuel Acuña</span><img class="horses" src="/deimos/identidad/simbolo-dos-caballos.svg" alt=""><img src="/deimos/identidad/DEIMOS-Cochin.svg" alt="DEIMOS"></button>
+<div class="tools">
+<button id="openIndex" aria-haspopup="dialog" aria-controls="contents">Índice <svg class="icon"><use href="#menuicon"/></svg></button>
+<button id="screen" title="Pantalla completa" aria-label="Pantalla completa"><svg class="icon"><use href="#full"/></svg></button>
+</div>
+</header>
+<main>
+<section id="inicio" class="dark cover" data-name="La oportunidad" aria-labelledby="title">
+ <img class="photo" src="/deimos/media/escenas/onix.jpg" alt="Reloj Ónix de DEIMOS sobre seda granate" fetchpriority="high">
+ <div class="wrap">
+  <div class="hero">
+   <div class="eyebrow anim">Propuesta de inversión</div>
+   <h1 id="title" class="anim">Un hueco en<br>el mercado que<br><em>aprovechamos.</em></h1>
+   <p class="lead anim">Había demanda de relojes, pero muchos revendedores hacían dropshipping sin construir una marca. Durante tres meses profesionalizamos la venta, desde el anuncio hasta la entrega.</p>
+   <button data-go="piloto" class="textlink anim">Ver los resultados <svg class="icon"><use href="#arrow"/></svg></button>
+  </div>
+ </div>
+</section>
+<section id="piloto" data-name="El piloto" aria-labelledby="pt">
+ <div class="wrap two pilot">
+  <div>
+   <div class="eyebrow">Septiembre a noviembre · Colombia</div>
+   <h2 id="pt">791 pedidos<br><em>en tres meses.</em></h2>
+   <p class="lead">Vendimos relojes entre $149.900 y $219.900 con envío gratis y pago contraentrega. Probamos varias páginas de venta y líneas de WhatsApp, todavía sin marca propia.</p>
+   <p>En noviembre recibimos 119 pedidos más que en septiembre y el costo de adquirir cada pedido bajó de $23.000 a $22.870. Estas cifras son del piloto previo a DEIMOS.</p>
+   <dl class="metrics">
+    <div><dt>Crecimiento de pedidos</dt><dd>+55,9 %</dd></div>
+    <div><dt>Devoluciones</dt><dd>9 %</dd></div>
+   </dl>
+  </div>
+  <figure class="bars">
+   <figcaption><span>Pedidos por mes</span><span>Costo de adquisición</span></figcaption>
+   <div class="columns">
+    <div><div class="bar" style="--h:64.1566%"><b>213</b></div><span>Septiembre</span><small>$23.000</small></div>
+    <div><div class="bar" style="--h:74.0964%"><b>246</b></div><span>Octubre</span><small>$24.730</small></div>
+    <div><div class="bar" style="--h:100%"><b>332</b></div><span>Noviembre</span><small>$22.870</small></div>
+   </div>
+   <div class="sum"><span>CPA ponderado <small>por pedido</small></span><strong>$23.483</strong></div>
+   <p class="fine">Pauta estimada de los tres meses, $18.575.420 COP. Se multiplicaron los pedidos de cada mes por su CPA y se sumaron los tres resultados.</p>
+  </figure>
+ </div>
+</section>
+<section id="transicion" class="dark transition" data-name="Del piloto al catálogo" aria-labelledby="tt">
+ <div class="wrap">
+  <div class="eyebrow">Piloto sin marca propia · Réplicas 1:1</div>
+  <h2 id="tt">Los relojes que <em>más se vendieron.</em></h2>
+  <div class="references" aria-label="Referencias reportadas por el fundador, sin orden de ventas">
+    <span>Curren</span><span>Invicta</span><span>Rolex <i>réplica</i></span><span>Casio <i>réplica</i></span>
+  </div>
+  <div class="ideas">
+    <div><h3>Cómo mantener la operación</h3><p>Podemos retomar la venta de réplicas 1:1 mientras llegan los relojes propios. Ese canal tendría páginas, líneas de WhatsApp y cuentas separadas de DEIMOS.</p></div>
+    <div><h3>Cómo lanzar la marca</h3><p>Al aprobar las muestras, lanzaríamos Esenciales con su propio empaque y servicio posventa. Antes de ampliar la colección, compararíamos el margen por entrega de los dos canales.</p></div>
+  </div>
+  <p class="fine">Selección del fundador, sin orden de ventas. Estas referencias no pertenecen a DEIMOS ni se incluyen en la proyección.</p>
+ </div>
+</section>
+<section id="marca" class="dark product" data-name="La marca propia" aria-labelledby="mt">
+ <div class="wrap two">
+  <div>
+   <div class="eyebrow">De la prueba a la marca</div>
+   <h2 id="mt">Ahora el reloj<br>lleva <em>nuestro nombre.</em></h2>
+   <p class="lead">DEIMOS nace con dos líneas. Esenciales busca competir en precio. Luxury apunta a quienes quieren una pieza especial o un regalo.</p>
+   <div class="series" role="group" aria-label="Explorar empaques de la colección">
+    <button aria-pressed="true" data-series="esenciales"><span>Esenciales<small>10 diseños</small></span><span>$150.000 – $200.000</span><svg class="icon"><use href="#arrow"/></svg></button>
+    <button aria-pressed="false" data-series="luxury"><span>Luxury<small>5 diseños</small></span><span>$500.000 – $1.500.000</span><svg class="icon"><use href="#arrow"/></svg></button>
+   </div>
+   <p class="fine">Precios de referencia en COP. Estamos cotizando en China. Buscamos mantener el reloj de entrada en $65.000 y el empaque de lujo en un máximo de $5.000 por unidad.</p>
+  </div>
+  <figure class="art">
+   <div class="frame">
+    <img data-pack="esenciales" src="/deimos/media/escenas/esenciales.jpg" alt="Concepto de empaque marfil y granate de Esenciales" loading="lazy">
+    <img data-pack="luxury" class="away" src="/deimos/media/escenas/luxury.jpg" alt="Concepto de estuche y bolsa de la línea Luxury" aria-hidden="true" loading="lazy">
+   </div>
+   <figcaption><span id="packlabel">Esenciales · Concepto de empaque</span><a href="https://yosoysamuelacuna.com/deimos/relojes/esenciales/" id="collection" target="_blank" rel="noopener">Ver colección <svg class="icon"><use href="#external"/></svg></a></figcaption>
+  </figure>
+ </div>
+</section>
+<section id="operacion" data-name="La operación con IA" aria-labelledby="ot">
+ <div class="wrap two operation">
+  <div class="watchart" aria-hidden="true">
+   <svg class="ticks" viewBox="0 0 440 440"></svg><img src="/deimos/media/calibres/DM-C13.webp" alt="" loading="lazy">
+  </div>
+  <div>
+   <div class="eyebrow">El modelo operativo</div>
+   <h2 id="ot">Una persona<br><em>al frente.</em></h2>
+   <p class="lead">Samuel Acuña dirige las ventas y resuelve excepciones. Los agentes de IA que probamos se encargan de las tareas repetitivas.</p>
+   <ol class="flow">
+    <li><h3>Captación</h3><p>Diseñan estrategias comerciales, crean campañas y configuran los chatbots de venta.</p></li>
+    <li><h3>Confirmación</h3><p>Verifican pedidos por WhatsApp y registran las ventas en el ERP.</p></li>
+    <li><h3>Despacho</h3><p>Generan y envían las guías. Hacen seguimiento hasta que el cliente recibe el pedido.</p></li>
+    <li><h3>Posventa</h3><p>Reactivan compradores y gestionan garantías, peticiones, quejas, reclamos y sugerencias.</p></li>
+   </ol>
+   <p class="fine">El modelo con un solo responsable se probará a mayor volumen. La fabricación y la entrega dependen de proveedores y transportadoras.</p>
+  </div>
+ </div>
+</section>
+<section id="escala" data-name="La meta mensual" class="dark scale" aria-labelledby="st">
+ <div class="wrap">
+  <div class="eyebrow">Objetivo recurrente · Colombia</div>
+  <h2 id="st">De 332 a <em>1.500 pedidos al mes.</em></h2>
+  <p class="lead">Con 50 despachos diarios durante 30 días y 9 % de devoluciones, cobraríamos 1.365 ventas al mes. Si mantenemos ese ritmo 12 meses a $184.900 por reloj, los cobros sumarían <b>$3.028.662.000 COP</b>.</p>
+  <div class="stages">
+   <div><h3>332</h3><span>Pedidos de noviembre</span><p>Volver a medir el CPA con los nuevos relojes, comprobar la calidad y validar el costo en Colombia.</p></div>
+   <div><h3>750</h3><span>Primera meta de escala</span><p>Aumentar la pauta por etapas y revisar cuánto deja cada entrega antes de ampliar el inventario.</p></div>
+   <div><h3>1.500</h3><span>4,52 veces el volumen de noviembre</span><p>Coordinar la reposición con el recaudo contraentrega y medir la capacidad del equipo de posventa.</p></div>
+  </div>
+  <div class="scalefoot"><p>Para completar <b>al menos 1.500 entregas</b> con la misma tasa de devolución, habría que despachar unos <b>1.649 pedidos</b> al mes.</p><button data-go="simulador" id="targetDelivered" class="textlink">Simular 1.649 despachos <svg class="icon"><use href="#arrow"/></svg></button></div>
+ </div>
+</section>
+<section id="simulador" data-name="El presupuesto mensual" aria-labelledby="simtitle">
+ <div class="wrap model">
+  <div class="eyebrow">Simulador mensual · COP</div>
+  <h2 id="simtitle">¿Cuánto <em>queda al mes?</em></h2>
+  <div class="two modelgrid">
+   <div class="controls">
+    <div class="presets" role="group" aria-label="Escenarios por precio">
+     <button data-price="149900" aria-pressed="false">$149.900</button><button data-price="184900" aria-pressed="true">$184.900</button><button data-price="219900" aria-pressed="false">$219.900</button><button id="reset" aria-label="Restablecer el simulador" title="Restablecer el simulador"><svg class="icon"><use href="#reload"/></svg></button>
+    </div>
+    <div id="basic"></div>
+    <button class="textlink" id="more" aria-haspopup="dialog" aria-controls="assumptions">Ajustar otros costos <svg class="icon"><use href="#arrow"/></svg></button>
+    <p class="fine">Usamos $184.900 como precio promedio de referencia, el punto medio del rango del piloto. La pauta usa el CPA ponderado sin redondear.</p>
+   </div>
+   <div class="ledger">
+    <div class="amount"><span id="margintitle">Contribución mensual</span><strong data-out="net"></strong><p id="marginline" aria-live="polite"></p></div>
+    <div class="line emphasized"><span data-out="ord"></span><b data-out="revenue"></b></div>
+    <div class="line"><span>Relojes</span><b data-out="goods"></b></div>
+    <div class="line"><span>Pauta</span><b data-out="ads"></b></div>
+    <div class="line subtotal"><span>Subtotal de relojes y pauta</span><b data-out="inventory"></b></div>
+    <div class="line"><span>Empaque</span><b data-out="pack"></b></div>
+    <div class="line"><span>Envíos</span><b data-out="shipping"></b></div>
+    <div class="line"><span>Administración de ventas</span><b data-out="admin"></b></div>
+    <div class="line extras" hidden><span>Retornos y otros gastos</span><b data-out="extra"></b></div>
+    <div class="line total"><span>Presupuesto mensual</span><b data-out="budget"></b></div>
+    <p class="fine">Un despacho por confirmado. Cada devolución conserva el costo del reloj y los honorarios. Antes de utilidad neta faltan gastos fijos, impuestos, importación, recaudo, garantías y fletes de retorno no incluidos.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="propuesta" data-name="Las dos ofertas" class="dark offers" aria-labelledby="offers-title">
+ <div class="wrap">
+  <div class="eyebrow">Propuesta de adquisición · COP</div>
+  <h2 id="offers-title">Dos formas de <em>adquirir DEIMOS.</em></h2>
+  <p class="lead">En ambas opciones, Samuel Acuña dirige las ventas por $4.000 por pedido confirmado. Este pago ya está incluido en el presupuesto.</p>
+  <div class="deals">
+   <article><h3>Compra del 100 %</h3><strong>$100.000.000</strong><p>El comprador tiene el control total y recibe el 100 % de las distribuciones que apruebe la empresa.</p>
+    <div class="line"><span>Parte del resultado mensual</span><b data-out="share1"></b></div>
+    <div class="line"><span>Compra + un mes de operación</span><b data-out="total1"></b></div>
+   </article>
+   <article><h3>Compra del 85 %</h3><strong>$80.000.000</strong><p>El comprador toma el control mayoritario y reduce el pago inicial en $20 millones. Samuel mantiene el 15 %.</p>
+    <div class="line"><span>Parte del resultado mensual</span><b data-out="share2"></b></div>
+    <div class="line"><span>Compra + un mes de operación</span><b data-out="total2"></b></div>
+   </article>
+  </div>
+  <div class="scalefoot"><p>Samuel recibe el pago por la venta. El comprador financia la operación aparte. Reservar un mes es una referencia de caja. El resultado proporcional no equivale a dividendos.</p><button class="textlink" data-go="recuperacion">Evaluar la recuperación <svg class="icon"><use href="#arrow"/></svg></button></div>
+ </div>
+</section>
+<section id="recuperacion" data-name="La recuperación" aria-labelledby="rt">
+ <div class="wrap">
+  <div class="eyebrow">Simulación de caja · Desde el inicio de ventas</div>
+  <h2 id="rt">¿Cuándo se <em>recupera la inversión?</em></h2>
+  <div class="two recovery">
+    <div>
+     <p class="lead" id="timeline"></p>
+     <div id="cashinputs"></div>
+     <div class="switch" role="group" aria-label="Monto a recuperar"><button data-basis="purchase" aria-pressed="false">Solo compra</button><button data-basis="full" aria-pressed="true">Compra + operación</button></div>
+     <button id="how" class="textlink" aria-haspopup="dialog" aria-controls="method">Ver cálculo y límites <svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+    <div>
+     <div class="paybacks" aria-live="polite">
+      <div><span>Compra del 100 %</span><strong data-out="pay1"></strong><small data-out="cash1"></small></div>
+      <div><span>Compra del 85 %</span><strong data-out="pay2"></strong><small data-out="cash2"></small></div>
+     </div>
+     <figure class="projection">
+      <figcaption>Capital recuperado con los cobros acumulados</figcaption>
+      <svg id="chart" viewBox="0 0 530 196" aria-label="Porcentaje acumulado de la inversión recuperado cada mes" role="img"></svg>
+     </figure>
+     <p class="fine">Escenario ilustrativo, sin garantía de retorno. El plazo real depende de los costos finales, el recaudo, la reinversión y los acuerdos de distribución.</p>
+    </div>
+  </div>
+ </div>
+</section>
+<section id="expansion" data-name="Las nuevas líneas" aria-labelledby="et">
+ <div class="wrap">
+  <div class="eyebrow">Posibilidades de crecimiento</div>
+  <h2 id="et">Después del <em>primer reloj.</em></h2>
+  <div class="gallery">
+   <figure><img src="/deimos/media/escenas/carteras.jpg" loading="lazy" alt="Cartera de cuero DEIMOS"><figcaption>Carteras</figcaption></figure>
+   <figure><img src="/deimos/media/escenas/lentes.jpg" loading="lazy" alt="Lentes de sol con estuche"><figcaption>Lentes</figcaption></figure>
+   <figure><img src="/deimos/media/escenas/bolsos.jpg" loading="lazy" alt="Bolso de viaje de cuero"><figcaption>Bolsos</figcaption></figure>
+  </div>
+  <div class="ideas">
+   <div><h3>Tres motivos de compra</h3><p>Un reloj para el día a día, un regalo en estuche de lujo o un conjunto con cartera. Después de la entrega podemos ofrecer lentes o un bolso por WhatsApp.</p></div>
+   <div><h3>Otros mercados</h3><p>Después de Colombia, evaluaríamos otros países de Sudamérica, Estados Unidos y Europa. Cada prueba tendrá su propio precio, CPA y costo de entrega.</p></div>
+  </div>
+  <p class="fine">Las proyecciones solo incluyen la línea principal en Colombia. Las ventas cruzadas, Luxury y la expansión internacional quedan fuera del cálculo.</p>
+ </div>
+</section>
+<section id="cierre" data-name="La conversación" class="dark closing" aria-labelledby="ct">
+ <img src="/deimos/media/escenas/polo.jpg" alt="" class="photo" loading="lazy">
+ <div class="wrap">
+  <div class="finalcopy">
+   <div class="eyebrow">Samuel Acuña · DEIMOS</div>
+   <h2 id="ct">Revisemos juntos<br><em>los números.</em></h2>
+   <p class="lead">Podemos contrastar los pedidos con los recaudos, revisar las cotizaciones de fábrica y definir qué incluye la compra y cuándo debe aportar el comprador el capital de trabajo.</p>
+   <a class="primary" href="https://wa.me/573028289997?text=Hola%2C%20Samuel.%20Quiero%20revisar%20contigo%20la%20propuesta%20de%20DEIMOS." target="_blank" rel="noopener">Hablar con Samuel <svg class="icon"><use href="#external"/></svg></a>
+   <a class="textlink" id="download" download="DEIMOS-Modelo-inversion.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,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">Descargar Excel del escenario base <svg class="icon"><use href="#down"/></svg></a>
+   <p class="fine">Cifras del piloto reportadas por el fundador. Las imágenes muestran diseños conceptuales de DEIMOS.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="chrome dark" id="progress">
+ <div class="step"><span id="counter">01</span><span class="meter"><i></i></span><span>11</span><span id="chapter">La oportunidad</span></div>
+ <div class="navbtns"><button id="prev" aria-label="Sección anterior" disabled><svg class="icon"><use href="#arrow"/></svg></button><button id="next" aria-label="Sección siguiente"><svg class="icon"><use href="#arrow"/></svg></button></div>
+</footer>
+<dialog id="contents" aria-labelledby="indextitle"><div class="dhead"><h2 id="indextitle">Índice</h2><button aria-label="Cerrar índice" class="close"><svg class="icon"><use href="#close"/></svg></button></div><nav></nav></dialog>
+<dialog id="assumptions" aria-labelledby="atitle"><div class="dhead"><h2 id="atitle">Otros costos</h2><button aria-label="Cerrar ajustes" class="close"><svg class="icon"><use href="#close"/></svg></button></div>
+<p>Valores en pesos colombianos. Ajusta los costos al recibir las cotizaciones.</p><div id="otherinputs"></div><p class="fine">Los $4.000 de administración aplican a cada pedido confirmado, incluso si se devuelve. Usa los gastos adicionales para aproximar costos que aún no se conocen. El resultado sigue siendo una estimación.</p><button class="primary close">Ver resultado</button></dialog>
+<dialog id="method" aria-labelledby="detailtitle"><div class="dhead"><h2 id="detailtitle">Cómo se calcula</h2><button aria-label="Cerrar cálculo" class="close"><svg class="icon"><use href="#close"/></svg></button></div>
+<div class="methodtext">
+<p id="methodsummary"></p><p id="working"></p><p id="distribution"></p>
+<h3>Meses de operación estable</h3><p>Si se alcanzara el volumen elegido desde el primer día y se pudiera distribuir todo el resultado, estos serían los meses equivalentes por opción.</p>
+<table><thead><tr><th>Participación</th><th>Solo compra</th><th>Con operación</th></tr></thead><tbody id="equivalents"></tbody></table>
+<p class="fine">Estas equivalencias corresponden al modelo de Excel con los mismos supuestos. El simulador de caja también permite ajustar el crecimiento y el porcentaje disponible.</p>
+<p>El cálculo empieza con las ventas. Excluye el plazo de fabricación, el costo financiero, los desfases del recaudo y cualquier gasto o impuesto pendiente de incorporar. No descuenta el valor del dinero en el tiempo.</p>
+<p class="fine">Bases del método &nbsp; <a href="https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin" target="_blank" rel="noopener">OpenStax, margen de contribución</a> · <a href="https://www.accaglobal.com/gb/en/student/exam-support-resources/foundation-level-study-resources/ffm/ffm-technical-articles/discounted-payback.html" target="_blank" rel="noopener">ACCA, recuperación de la inversión</a>.</p>
+</div></dialog>
+<script src="gsap.min.js"></script>
+<script>(()=>{
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=(x,places=0)=>x.toLocaleString('es-CO',{minimumFractionDigits:places,maximumFractionDigits:places});
+const cash=x=>(x<0?'−':'')+'$'+fmt(Math.round(Math.abs(x)));
+const out=(key,value)=>$$('[data-out="'+key+'"]').forEach(t=>t.textContent=value);
+const prices=[1e8,8e7], ownership=[1,.85], cpa=18575420/791;
+const base={orders:1500,price:184900,ad:cpa,returns:9,unit:65000,pack:5000,ship:25000,reverse:0,other:0,ramp:6,dist:50,basis:'full'};
+const state={...base};
+const definitions=[
+ ['basic','orders','Pedidos confirmados',1,4000,1,fmt],
+ ['basic','price','Precio promedio',100000,350000,100,cash],
+ ['basic','ad','CPA por pedido',0,80000,1,cash],
+ ['basic','returns','Devoluciones',0,50,1,v=>v+' %'],
+ ['otherinputs','unit','Reloj por unidad',15000,180000,500,cash],
+ ['otherinputs','pack','Empaque por unidad',0,20000,100,cash],
+ ['otherinputs','ship','Envío por pedido',0,60000,500,cash],
+ ['otherinputs','reverse','Flete adicional por devolución',0,50000,500,cash],
+ ['otherinputs','other','Otros gastos mensuales',0,80000000,100000,cash],
+ ['cashinputs','ramp','Mes de llegada a la meta',1,18,1,v=>'Mes '+v],
+ ['cashinputs','dist','Porcentaje disponible para repartir',0,100,1,v=>v+' %']
+];
+for(const [where,id,label,min,max,step] of definitions){
+ const el=document.createElement('div');el.className='control';
+ el.innerHTML='<label for="'+id+'">'+label+'<output for="'+id+'" id="'+id+'-v"></output></label><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" id="'+id+'">';
+ $('#'+where).append(el);
+ $('#'+id).addEventListener('input',ev=>{state[id]=+ev.currentTarget.value;render()})
+}
+const setPressed=(list,check)=>$$(list).forEach(el=>el.setAttribute('aria-pressed',check(el)?'true':'false'));
+function monthly(orders){
+ const returned=Math.round(orders*state.returns/100),sold=orders-returned;
+ const revenue=sold*state.price,goods=orders*state.unit,ads=orders*state.ad,pack=orders*state.pack,shipping=orders*state.ship,admin=orders*4000,extra=returned*state.reverse+state.other;
+ const inventory=goods+ads,budget=inventory+pack+shipping+admin+extra,net=revenue-budget;
+ return {sold,returned,revenue,goods,ads,inventory,pack,shipping,admin,extra,budget,net}
+}
+function render(){
+ for(const [,id,,min,max,,format] of definitions){
+  const input=$('#'+id);input.value=state[id];
+  const val=format(state[id]);$('#'+id+'-v').textContent=val;
+  input.setAttribute('aria-valuetext',val);input.style.setProperty('--value',100*(state[id]-min)/(max-min)+'%')
+ }
+ setPressed('[data-price]',b=>+b.dataset.price===state.price);
+ setPressed('[data-basis]',b=>b.dataset.basis===state.basis);
+ const m=monthly(state.orders);
+ for(const [k,v] of Object.entries(m))out(k,cash(v));
+ out('ord',fmt(m.sold)+(m.sold===1?' venta cobrada':' ventas cobradas'));
+ $('.extras').hidden=!m.extra;
+ $('#margintitle').textContent=state.other?'Resultado mensual con otros gastos':'Contribución mensual';
+ $('#marginline').textContent=(m.revenue?fmt(m.net/m.revenue*100,2)+' % de lo cobrado':'Sin recaudo')+' · '+cash(m.net/state.orders)+' por confirmado';
+ const ramp=state.ramp,start=Math.min(332,state.orders),full=state.basis==='full';
+ $('#timeline').textContent=(ramp===1||state.orders===start?'Simulamos '+fmt(state.orders)+(state.orders===1?' confirmado al mes desde el inicio.':' confirmados al mes desde el inicio.'):'Simulamos un crecimiento de 332 a '+fmt(state.orders)+' confirmados en '+ramp+' meses.')+' Suponemos que se reparte el '+state.dist+' % de la contribución positiva. El resto se reserva para gastos, impuestos y reinversión.';
+ const pts=[0],targets=prices.map(p=>p+(full?m.budget:0));
+ for(let mo=1;mo<=60;mo++){
+  const q=mo>=ramp?state.orders:Math.round(start+(state.orders-start)*(mo-1)/(ramp-1));
+  const monthlyNet=monthly(q).net;
+  pts.push(pts[mo-1]+Math.min(0,monthlyNet)+Math.max(0,monthlyNet)*state.dist/100)
+ }
+ const periods=[],series=[],equivalences=[];
+ ownership.forEach((share,i)=>{
+   const idx=i+1,portion=m.net*share,total=prices[i]+m.budget,available=portion>0?portion*state.dist/100:0;
+   out('share'+idx,cash(portion));out('total'+idx,cash(total));
+   const data=pts.map(x=>100*x*share/targets[i]);series.push(data);
+   const match=data.findIndex(v=>v>=100);periods.push(match);
+   const label=match>0?'Mes '+match:available>0?'Más de 60 meses':'Sin recuperación';
+   out('pay'+idx,label);$('[data-out="pay'+idx+'"]').classList.toggle('long',match<0);
+   out('cash'+idx,cash(available)+' al mes a la meta');
+   const ratio=p=>portion>0?fmt(p/portion,2):'No aplica';
+   equivalences.push('<tr><td>'+fmt(share*100)+' %</td><td>'+ratio(prices[i])+'</td><td>'+ratio(total)+'</td></tr>');
+ });
+ $('#equivalents').innerHTML=equivalences.join('');
+ $('#methodsummary').textContent='Contamos un despacho por cada pedido confirmado. De '+fmt(state.orders)+' pedidos se devuelven '+fmt(m.returned)+' y se cobran '+fmt(m.sold)+'. A los ingresos restamos relojes, empaques, pauta, envíos, administración y los gastos adicionales indicados.';
+ $('#working').textContent='El comprador paga a Samuel el precio de la participación. '+(full?'Además se reservan '+cash(m.budget)+' para cubrir un mes entero al volumen elegido, sin descontar cobros anticipados. Este colchón permanece en el negocio.':'En este cálculo se recupera solo el precio de compra. El comprador debe financiar también la operación.')+' La necesidad de caja dependerá de los anticipos, la reposición y el plazo de recaudo.';
+ $('#distribution').textContent='Desde el primer mes de venta '+(ramp===1||state.orders===start?'mantenemos un volumen constante':'aumentamos los pedidos de forma lineal hasta el mes '+ramp)+'. Redondeamos pedidos y devoluciones al entero más cercano. Tomamos el '+state.dist+' % del resultado positivo como efectivo repartible y restamos las pérdidas completas. Se aplica el 100 % o el 85 % y se acumula hasta cubrir el desembolso de cada opción. Es una hipótesis de reparto, no un acuerdo.';
+ chart(series,periods)
+}
+function chart(series,periods){
+ const colors=['#681d1a','#13575a'],last=periods.some(x=>x<0)?60:Math.min(60,Math.max(6,Math.ceil((Math.max(...periods)+1)/3)*3));
+ const x=k=>55+451*k/last,y=v=>155-Math.max(0,Math.min(100,v))*1.23;
+ let svg='';
+ for(const v of [0,50,100]){
+  svg+='<path d="M55 '+y(v)+'H506" stroke="'+(v===100?'#9a8876':'#d5ccc2')+'" stroke-dasharray="'+(v===100?'4 4':'1 0')+'"/><text x="47" y="'+(y(v)+5)+'" text-anchor="end">'+v+'%</text>'
+ }
+ for(let k=0;k<=3;k++)svg+='<text x="'+x(k*last/3)+'" y="182" text-anchor="middle">'+(k===0?'Inicio':'Mes '+k*last/3)+'</text>';
+ series.forEach((data,i)=>{
+  const until=periods[i]>0?periods[i]:last,points=data.slice(0,until+1).map((v,j)=>x(j)+','+y(v)).join(' ');
+  svg+='<polyline vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round" points="'+points+'" stroke="'+colors[i]+'" stroke-width="2.5" '+(i?'stroke-dasharray="6 5"':'')+'/>';
+  if(periods[i]>0){
+    const at=x(until),same=periods[0]===periods[1];
+    svg+=i?'<circle cx="'+at+'" cy="32" r="5" fill="'+colors[i]+'"/>':'<rect x="'+(at-6)+'" y="26" width="12" height="12" fill="'+colors[i]+'"/>';
+    if(!same||!i)svg+='<text text-anchor="middle" fill="'+colors[i]+'" font-weight="700" x="'+at+'" y="18">'+until+'</text>'
+  }
+ });$('#chart').innerHTML=svg
+}
+$$('[data-price]').forEach(b=>b.onclick=()=>{state.price=+b.dataset.price;render()});
+$$('[data-basis]').forEach(b=>b.onclick=()=>{state.basis=b.dataset.basis;render()});
+$('#reset').onclick=()=>{Object.assign(state,base);render()};
+$('#targetDelivered').addEventListener('click',()=>{state.orders=1649;state.returns=9;render()});
+render();
+const chapters=$$('main>section'),pad=n=>String(n).padStart(2,'0'), header=$('#mast'),foot=$('#progress'),toc=$('#contents'),reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+let current=0, raf=0;
+chapters.forEach((section,n)=>{
+ const link=document.createElement('button');link.dataset.go=section.id;
+ link.innerHTML='<span>'+pad(n+1)+'</span>'+section.dataset.name+'<svg class="icon"><use href="#arrow"/></svg>';
+ $('#contents nav').append(link);
+});
+function updateChrome(){
+ raf=0;let active=0,upper=0,lower=0;const h=window.innerHeight;
+ chapters.forEach((sec,n)=>{const top=sec.getBoundingClientRect().top;
+   if(top<h*.46)active=n;if(top<=38)upper=n;if(top<h-36)lower=n;
+ });
+ for(const [el,n] of [[header,upper],[foot,lower]]){
+   const sec=chapters[n];el.classList.toggle('dark',sec.classList.contains('dark'));el.classList.toggle('cover-mode',n===0||n===chapters.length-1);
+   el.style.setProperty('--paper',getComputedStyle(sec).getPropertyValue('--paper'));el.classList.toggle('backdrop',sec.getBoundingClientRect().top< -20&&sec.offsetHeight>h+16);
+ }
+ current=active;
+ header.classList.toggle("in-pilot",upper===1||upper===2);
+ $('#counter').textContent=pad(active+1);$('#chapter').textContent=chapters[active].dataset.name;
+ $('.meter i').style.transform='scaleX('+((active+1)/chapters.length)+')';
+ $('#prev').disabled=active===0;
+ const last=active===chapters.length-1;
+ $('#next').classList.toggle('first',last);$('#next').setAttribute('aria-label',last?'Volver al inicio':'Sección siguiente');
+ $$('#contents nav button').forEach((b,i)=>{if(i===active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
+}
+function move(i,instant=false){
+ if(i<0||i>=chapters.length)return;
+ const section=chapters[i];section.scrollIntoView({block:'start',behavior:instant||reduce.matches||Math.abs(i-current)>1?'instant':'smooth'});
+ section.setAttribute('tabindex','-1');section.focus({preventScroll:true});section.removeAttribute('tabindex')
+}
+window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(updateChrome)},{passive:true});
+window.addEventListener('resize',updateChrome);document.fonts.ready.then(updateChrome);
+$('#prev').onclick=()=>move(current-1);
+$('#next').onclick=()=>move((current+1)%chapters.length);
+$$('[data-go]').forEach(button=>button.addEventListener('click',()=>{
+ if(toc.open)toc.close();move(chapters.indexOf($('#'+button.dataset.go)))
+}));
+$$('[data-series]').forEach(button=>button.addEventListener('click',()=>{
+ const id=button.dataset.series;
+ setPressed('[data-series]',b=>b===button);$$('[data-pack]').forEach(img=>{const off=img.dataset.pack!==id;img.classList.toggle('away',off);img.setAttribute('aria-hidden',off)});
+ $('#packlabel').textContent=(id==='esenciales'?'Esenciales':'Luxury')+' · Concepto de empaque';
+ $('#collection').href='https://yosoysamuelacuna.com/deimos/relojes/'+id+'/';
+}));
+for(const [id,btn] of [['contents','openIndex'],['assumptions','more'],['method','how']]){
+ const pop=$('#'+id);$('#'+btn).onclick=()=>{pop.showModal();pop.scrollTop=0};
+ pop.onclick=e=>{const r=pop.getBoundingClientRect();if(e.target===pop&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))pop.close()};
+ pop.querySelectorAll('.close').forEach(btn=>btn.onclick=()=>pop.close());
+}
+const full=$('#screen');
+if(!document.fullscreenEnabled)full.hidden=true;
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.hidden=true}};
+document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;full.title=on?'Salir de pantalla completa':'Pantalla completa';full.setAttribute('aria-label',full.title);full.querySelector('use').setAttribute('href',on?'#unfull':'#full')});
+document.addEventListener('keydown',ev=>{
+ if($('dialog[open]')||ev.target.matches('input,textarea,select')||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+ if(['ArrowLeft','ArrowRight','Home','End'].includes(ev.key)){
+ ev.preventDefault();move(({ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:chapters.length-1})[ev.key],true)
+ }
+});
+$('.ticks').innerHTML=Array.from({length:60},(_,i)=>'<path d="M220 5 V'+(i%5===0?23:12)+'" transform="rotate('+(i*6)+' 220 220)"/>').join('');
+if(window.gsap){
+ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
+  gsap.from('.anim',{y:12,opacity:0,stagger:.08,duration:.52,ease:'power3.out',clearProps:'transform,opacity'});
+  const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;
+    const c=e.target;
+    if(c.classList.contains('columns'))gsap.from(c.querySelectorAll('.bar'),{scaleY:.55,opacity:.25,stagger:.08,duration:.6,ease:'power3.out',clearProps:'transform,opacity'});
+    else gsap.from(c,{opacity:.3,y:12,duration:.55,ease:'power3.out',clearProps:'transform,opacity'});
+    reveal.unobserve(c);
+  }),{threshold:.18});
+  $$('.columns,.watchart,.gallery,.references,.art').forEach(el=>reveal.observe(el));
+  return ()=>reveal.disconnect()
+ })
+}
+updateChrome();
+})();
+</script>
+</body>
+</html>
