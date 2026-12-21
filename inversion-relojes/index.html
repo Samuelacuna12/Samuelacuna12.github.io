@@ -427,6 +427,86 @@ th:first-child,td:first-child{text-align:left}
  #simulador .amount{padding-block:13px}
  #simulador #margintitle{font-size:13px}
 }
+/* Operación DEIMOS */
+#operacion .operation{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:5.8vw}
+#operacion .agent-intro .watchart{width:min(28svh,62%);margin:0 auto clamp(16px,2.3svh,36px) 0}
+#operacion .eyebrow{margin-bottom:clamp(12px,1.8svh,24px)}
+#operacion #ot{font-size:clamp(44px,min(4.6vw,7.7svh),91px)}
+#operacion .agent-intro .lead{color:var(--ink);margin-top:clamp(14px,2svh,28px);font-size:clamp(16px,1.22vw,22px);max-width:45ch}
+#operacion #seeOrder{margin-top:clamp(12px,2svh,30px);color:var(--wine);font-weight:600}
+#operacion ol{padding:0;list-style:none;counter-reset:roles;border-bottom:1px solid var(--line)}
+#operacion li{border-top:1px solid var(--line);counter-increment:roles}
+#operacion li button{width:100%;display:grid;grid-template-columns:1.4em 1fr 1.4em;gap:1.15vw;text-align:left;padding:clamp(8px,1.22svh,22px) 0;line-height:1.37;font-size:clamp(14px,1.08vw,20px);color:var(--dim)}
+#operacion li button:before{content:counter(roles,decimal-leading-zero);color:var(--wine);font-size:.88em;font-variant-numeric:tabular-nums;align-self:baseline;padding-top:4px}
+#operacion li span{display:block;text-wrap:pretty}
+#operacion li b{display:block;font:400 clamp(21px,1.66vw,34px)/1.07 var(--serif);letter-spacing:-.025em;color:var(--ink);margin-bottom:3px}
+#operacion li svg{width:1.38em;color:var(--wine)}
+#operacion .agent-roles .fine{margin-top:clamp(10px,1.8svh,24px)}
+#orderJourney{width:min(92vw,825px);padding:clamp(20px,3.4vw,45px);max-height:92svh}
+#orderJourney .order-top,#orderJourney .order-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#orderJourney .order-top .eyebrow{margin-bottom:4px}
+#orderJourney .order-top span{color:var(--dim);font-size:clamp(13px,1vw,16px)}
+#orderJourney #closeOrder{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;flex:none}
+#orderJourney .order-body{display:grid;grid-template-columns:24% 1fr;gap:4.5%;border-block:1px solid var(--line);padding:clamp(20px,3.4svh,38px) 0;margin:clamp(16px,2.6svh,35px) 0;align-items:center}
+#orderJourney figure{text-align:center}
+#orderJourney figure img{width:100%;height:clamp(180px,33svh,295px);object-fit:contain}
+#orderJourney figcaption{letter-spacing:.15em;font-size:11px;color:var(--dim);margin-top:8px}
+#orderJourney .order-copy{font-size:clamp(15px,1.15vw,17px)}
+#orderJourney #orderPosition{font-size:13px;letter-spacing:.07em;color:var(--wine);font-weight:600}
+#orderJourney h3{font-size:clamp(28px,2.8vw,40px);color:var(--wine);margin:6px 0 12px}
+#orderJourney .order-sample{border-left:2px solid var(--wine);margin:clamp(14px,2.3svh,24px) 0;padding-left:17px}
+#orderJourney .order-sample strong{font-size:.91em;font-weight:600}
+#orderJourney .order-sample p{margin-top:3px;color:var(--ink)}
+#orderJourney .order-controls button{font-size:15px;min-height:44px}
+#orderJourney #orderPrev svg{transform:rotate(180deg)}
+#orderJourney #orderNext{background:var(--wine);color:var(--paper);min-width:158px}
+@media(hover:hover) and (pointer:fine){
+ #operacion li button:hover b{color:var(--wine);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+}
+@media (min-width:901px) and (max-height:810px){
+ #operacion .agent-intro .watchart{width:24svh}
+ #operacion li button{padding:clamp(5px,.85svh,8px) 0;font-size:14px;line-height:1.32}
+ #operacion li b{font-size:20px}
+ #operacion .agent-roles .fine{margin-top:9px}
+}
+@media (max-width:900px){
+ #operacion .operation{grid-template-columns:1fr;gap:24px}
+ #operacion li button{padding:15px 0;font-size:15px;gap:12px}
+ #operacion li b{font-size:23px;margin-bottom:5px}
+ #operacion #ot{font-size:clamp(40px,8.2vw,60px)}
+ #operacion .agent-intro .lead{max-width:58ch}
+}
+@media(max-width:620px){
+ #operacion li button{gap:8px;line-height:1.44;grid-template-columns:1.4em 1fr 1.1em}
+ #operacion li svg{width:1.1em}
+ #operacion .agent-roles .fine{font-size:13px}
+ #orderJourney .order-body{display:block;position:relative;padding:16px 0;margin:15px 0}
+ #orderJourney figure{position:absolute;top:12px;right:0}
+ #orderJourney figure img{height:78px;width:43px}
+ #orderJourney figcaption{display:none}
+ #orderJourney h3{font-size:26px;min-height:53px;padding-right:47px;text-wrap:initial}
+ #orderJourney .order-copy{font-size:14px;line-height:1.43}
+ #orderJourney .order-sample{padding-left:12px}
+ #orderJourney #orderNext{min-width:0;padding:10px 13px}
+ #orderJourney .order-controls button{font-size:14px;gap:7px}
+}
+@media print{
+ #operacion .watchart{max-width:200px}
+ #operacion .agent-roles li button{padding-block:9px}
+ #operacion .agent-roles li .icon{visibility:hidden}
+}
+@media(min-width:901px){
+ #operacion li button{padding-block:clamp(6px,1.07svh,17px)}
+ #operacion .agent-intro .watchart{width:min(25svh,58%)}
+}
+@media(min-width:901px) and (max-height:810px){
+ #operacion li button{padding-block:.91svh}
+ #operacion .agent-intro .watchart{width:22svh}
+}
+@media(min-width:901px) and (max-width:1100px){
+ #operacion .operation{gap:4vw;grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr)}
+ #operacion li button{gap:9px;font-size:13.5px;padding-block:.82svh}
+}
 </style>
 </head>
 <body>
@@ -517,24 +597,51 @@ th:first-child,td:first-child{text-align:left}
   </figure>
  </div>
 </section>
-<section id="operacion" data-name="La operación con IA" aria-labelledby="ot">
+<section id="operacion" data-name="Los agentes de IA" aria-labelledby="ot">
  <div class="wrap two operation">
-  <div class="watchart" aria-hidden="true">
-   <svg class="ticks" viewBox="0 0 440 440"></svg><img src="/deimos/media/calibres/DM-C13.webp" alt="" loading="lazy">
+  <div class="agent-intro">
+   <div class="watchart" aria-hidden="true">
+    <svg class="ticks" viewBox="0 0 440 440"></svg><img src="/deimos/media/calibres/DM-C13.webp" alt="" loading="lazy">
+   </div>
+   <div class="eyebrow">La operación de DEIMOS</div>
+   <h2 id="ot">Cómo trabajan<br><em>los agentes de IA.</em></h2>
+   <p class="lead">Creamos y probamos agentes de IA para que una sola persona dirija la operación. Los agentes comparten los datos del pedido en cada etapa. Samuel Acuña define el presupuesto, revisa los resultados y autoriza excepciones.</p>
+   <button class="textlink" id="seeOrder" aria-controls="orderJourney" aria-haspopup="dialog">Ver un pedido paso a paso <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
   </div>
-  <div>
-   <div class="eyebrow">El modelo operativo</div>
-   <h2 id="ot">Una persona<br><em>al frente.</em></h2>
-   <p class="lead">Samuel Acuña dirige las ventas y resuelve excepciones. Los agentes de IA que probamos se encargan de las tareas repetitivas.</p>
-   <ol class="flow">
-    <li><h3>Captación</h3><p>Diseñan estrategias comerciales, crean campañas y configuran los chatbots de venta.</p></li>
-    <li><h3>Confirmación</h3><p>Verifican pedidos por WhatsApp y registran las ventas en el ERP.</p></li>
-    <li><h3>Despacho</h3><p>Generan y envían las guías. Hacen seguimiento hasta que el cliente recibe el pedido.</p></li>
-    <li><h3>Posventa</h3><p>Reactivan compradores y gestionan garantías, peticiones, quejas, reclamos y sugerencias.</p></li>
+  <div class="agent-roles">
+   <ol aria-label="Funciones de los agentes de IA">
+    <li><button data-role-step="0"><span><b>Agente de estrategia y pauta</b>Crea campañas y compara el costo por pedido de cada anuncio.</span></button></li>
+    <li><button data-role-step="1"><span><b>Agente de ventas por WhatsApp</b>Configura el chatbot con los modelos, precios y opciones de envío.</span></button></li>
+    <li><button data-role-step="2"><span><b>Agente de confirmación</b>Confirma con el cliente el modelo, la dirección y el total a pagar.</span></button></li>
+    <li><button data-role-step="3"><span><b>Agente de registro en el ERP</b>Carga la venta confirmada y prepara la orden de despacho.</span></button></li>
+    <li><button data-role-step="4"><span><b>Agente de despacho</b>Genera la guía y envía el número de rastreo por WhatsApp.</span></button></li>
+    <li><button data-role-step="5"><span><b>Agente de seguimiento</b>Si falla la entrega, contacta al cliente y coordina otro intento.</span></button></li>
+    <li><button data-role-step="6"><span><b>Agente de garantías y PQRS</b>Abre el caso, reúne los soportes y gestiona la respuesta.</span></button></li>
+    <li><button data-role-step="7"><span><b>Agente de remarketing y venta cruzada</b>Retoma ventas pendientes y ofrece accesorios tras la entrega.</span></button></li>
    </ol>
-   <p class="fine">El modelo con un solo responsable se probará a mayor volumen. La fabricación y la entrega dependen de proveedores y transportadoras.</p>
+   <p class="fine">La capacidad de gestionar 1.500 pedidos al mes con una sola persona aún está por validar.</p>
   </div>
  </div>
+ <dialog id="orderJourney" aria-labelledby="orderTitle">
+  <div class="order-top">
+   <div><div class="eyebrow">Pedido de ejemplo</div><span>Medianoche · DEIMOS Esenciales</span></div>
+   <button id="closeOrder" aria-label="Cerrar ejemplo" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="order-body">
+   <figure><img src="/deimos/media/enteros/DM-A03-alfa.webp" alt="Reloj Medianoche de esfera azul" loading="lazy"><figcaption>DM-A03</figcaption></figure>
+   <div class="order-copy" aria-live="polite" aria-atomic="true">
+    <div id="orderPosition"></div>
+    <h3 id="orderTitle"></h3>
+    <p id="orderAction"></p>
+    <div class="order-sample"><strong id="orderChannel"></strong><p id="orderExample"></p></div>
+    <p id="orderOutcome"></p>
+   </div>
+  </div>
+  <div class="order-controls">
+   <button id="orderPrev"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> Anterior</button>
+   <button id="orderNext" class="primary"><span>Siguiente paso</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+ </dialog>
 </section>
 <section id="escala" data-name="La meta mensual" class="dark scale" aria-labelledby="st">
  <div class="wrap">
@@ -857,6 +964,92 @@ if(window.gsap){
  })
 }
 updateChrome();
+})();
+/* Operación DEIMOS */
+(()=>{
+ const section=document.getElementById('operacion');
+ const find=s=>section.querySelector(s), dialog=find('#orderJourney');
+ const actions=[
+  ['Agente de estrategia y pauta',
+   'Samuel fija el presupuesto para promocionar el Medianoche. El agente elige dos motivos de compra, prepara los anuncios y crea una campaña que lleva a los interesados a WhatsApp.',
+   'Dos motivos de compra',
+   'Un anuncio presenta el reloj como regalo de cumpleaños. El otro destaca su esfera azul para uso diario.',
+   'El agente divide el gasto de cada anuncio entre los pedidos confirmados que generó. Samuel compara ese costo por pedido y decide dónde invertir más.'],
+  ['Agente de ventas por WhatsApp',
+   'Una clienta abre el anuncio de regalo y pregunta si puede pagar al recibir. El agente ha configurado el chatbot con las referencias, los precios y las condiciones de envío.',
+   'Respuesta del chatbot',
+   '«Sí, puedes pagar al recibirlo. El Medianoche de esfera azul cuesta $185.000 con envío gratis. ¿En qué ciudad quieres recibirlo?»',
+   'La clienta elige el Medianoche y dice que vive en Medellín. La conversación pasa a confirmación con el modelo y la ciudad ya identificados.'],
+  ['Agente de confirmación',
+   'El agente solicita nombre, teléfono y dirección. Si falta el apartamento o el barrio, pide ese dato antes de generar el pedido. Luego envía un resumen.',
+   'Confirmación por WhatsApp',
+   '«¿Confirmas un Medianoche para la dirección que nos diste en Medellín? Pagas $185.000 al recibir. El envío está incluido».',
+   'Sin respuesta, el pedido queda pendiente. Cuando la clienta confirma, se genera el cobro de $4.000 por administración y los datos pasan al ERP. La clienta paga el reloj al recibirlo.'],
+  ['Agente de registro en el ERP',
+   'El agente pasa los datos confirmados de WhatsApp al ERP, el sistema donde se administran los pedidos. Así se evita volver a escribir la dirección y el valor a cobrar.',
+   'Ficha de la venta',
+   'Medianoche DM-A03 · 1 unidad · Medellín · $185.000 contraentrega · Pedido confirmado.',
+   'El número de pedido vincula la venta con la guía y la posventa. Si la referencia o el valor no coinciden con lo confirmado, Samuel revisa la diferencia antes del despacho.'],
+  ['Agente de despacho',
+   'El agente usa la dirección y el valor contraentrega del ERP para generar la guía. La vincula al pedido y envía el número a la clienta. Quien empaca el reloj pega la guía y entrega el paquete a la transportadora.',
+   'Aviso a la clienta',
+   '«Tu Medianoche ya tiene guía. Te comparto el número de seguimiento para que puedas consultar el envío».',
+   'El agente de seguimiento usa ese número para consultar el recorrido del paquete. Así la clienta puede pedir una actualización por WhatsApp sin volver a dar sus datos.'],
+  ['Agente de seguimiento',
+   'El agente consulta los cambios de estado de la guía. Si la transportadora informa que no encontró a la destinataria, el agente le escribe para verificar qué ocurrió.',
+   'Ejemplo de entrega fallida',
+   '«La transportadora intentó entregar tu pedido. ¿Me confirmas el número del apartamento para solicitar otro intento?»',
+   'Con la respuesta, el agente actualiza el caso y sigue el envío. Si no se resuelve, Samuel interviene. La entrega se registra cuando la transportadora la confirma.'],
+  ['Agente de garantías y PQRS',
+   'Si la clienta reporta un problema, el agente busca la venta y abre el caso. Distingue entre una garantía, una petición, una queja, un reclamo o una sugerencia.',
+   'Ejemplo de garantía',
+   '«Ya encontré tu pedido del Medianoche. ¿Puedes enviarme una foto del cierre y contarme qué pasó al usarlo?»',
+   'El agente adjunta las fotos y el historial del envío. Si hace falta autorizar un cambio, Samuel recibe el expediente completo y decide. El agente comunica la respuesta y sigue el caso hasta el cierre.'],
+  ['Agente de remarketing',
+   'El agente distingue entre quien preguntó y no compró y quien ya recibió el reloj. En el primer caso retoma la conversación pendiente. En el segundo puede ofrecer un producto complementario.',
+   'Venta cruzada después de la entrega',
+   '«¿Cómo te fue con el regalo? Si quieres combinar el Medianoche con una cartera de cuero, puedo mostrarte dos opciones».',
+   'La oferta se plantea una vez resuelta cualquier novedad. Si la clienta acepta, el nuevo pedido pasa por confirmación. Estas ventas adicionales quedan fuera de la proyección financiera.']
+ ];
+ const roles=[...section.querySelectorAll('[data-role-step]')];
+ let step=0;
+ function showStep(n){
+  if(n<0||n>=actions.length)return;
+  step=n;
+  const [title,action,channel,sample,outcome]=actions[n];
+  find('#orderPosition').textContent='Paso '+(n+1)+' de '+actions.length;
+  find('#orderTitle').textContent=title;
+  find('#orderAction').textContent=action;
+  find('#orderChannel').textContent=channel;
+  find('#orderExample').textContent=sample;
+  find('#orderOutcome').textContent=outcome;
+  find('#orderPrev').disabled=n===0;
+  find('#orderNext span').textContent=n===actions.length-1?'Finalizar':'Siguiente paso';
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+ }
+ roles.forEach((button,n)=>{
+  button.setAttribute('aria-controls','orderJourney');
+  button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-label','Ver ejemplo de '+button.querySelector('b').textContent);
+  button.insertAdjacentHTML('beforeend','<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>');
+  button.addEventListener('click',()=>showStep(n))
+ });
+ find('#seeOrder').onclick=()=>showStep(0);
+ find('#closeOrder').onclick=()=>dialog.close();
+ find('#orderPrev').onclick=()=>showStep(step-1);
+ find('#orderNext').onclick=()=>step===actions.length-1?dialog.close():showStep(step+1);
+ dialog.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();e.stopPropagation();showStep(step+(e.key==='ArrowLeft'?-1:1))
+  }
+ });
+ dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+ });
 })();
 </script>
 </body>
